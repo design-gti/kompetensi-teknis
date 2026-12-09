@@ -1080,6 +1080,17 @@ div.lvrow .input{flex:1}
 .beh-map{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .beh-map li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid var(--n3,#d8dde3);border-radius:8px;font-size:13px}
 .beh-map li>span:first-child{flex:1}
+.docgrid{display:grid;grid-template-columns:1fr 330px;gap:14px;align-items:start}
+@media (max-width:900px){.docgrid{grid-template-columns:1fr}}
+.dline{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--n3,#d8dde3);border-radius:8px;font-size:13px;background:#fff;cursor:pointer;text-align:left;width:100%}
+.dline[aria-pressed="true"]{background:#e8f1fb;border-color:#6aa2dc}
+.dline .box{width:16px;height:16px;border:1.5px solid #9aa5b1;border-radius:4px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1}
+.dline[aria-pressed="true"] .box{background:#1f6fd0;border-color:#1f6fd0;color:#fff}
+.dline .tx{flex:1}
+.dtool{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:#f5f7fa;border-radius:8px;margin-bottom:10px;font-size:13px}
+.agent{position:sticky;top:12px;border:1px solid var(--n3,#d8dde3);border-radius:12px;padding:12px;background:#fbfcfd;display:grid;gap:10px}
+.agent .sug{border:1px solid var(--n3,#d8dde3);border-radius:8px;padding:10px;background:#fff;font-size:13px;display:grid;gap:8px}
+.coreline{display:block;margin-top:2px;font-size:12px;color:#5b6773}
 
 </style>
 </head>
@@ -1224,7 +1235,7 @@ div.lvrow .input{flex:1}
   var METHODS = { sjt: "SJT (Situational Judgment)", bars: "BARS (Observation Level)", likert: "Likert (Frequency)" };
   var WHO = { self: "Self", sup: "Direct supervisor", peer: "Peer" };
 
-  var ui = { newJob: false, bl: {}, smeSkip: false, obj: {}, kbe: {}, scale: 5, hrx: {}, adj: {}, lvo: {}, cur: "map", noteOpen: false, asm: "a1", doc: 0, specsDone: false, allDone: false, confirm: false, example: false, typed: false,
+  var ui = { view: "list", sel: {}, agent: {}, newJob: false, bl: {}, smeSkip: false, obj: {}, kbe: {}, scale: 5, hrx: {}, adj: {}, lvo: {}, cur: "map", noteOpen: false, asm: "a1", doc: 0, specsDone: false, allDone: false, confirm: false, example: false, typed: false,
     ctx: { scope: "role", values: { Ownership: true, Kolaborasi: true, Keandalan: true, "Belajar Terus": false } },
     edit: {}, merge: { m1: "L3", m2: "accept" }, open: {}, hrMode: "quick", sme: {}, smeEdit: {}, pub: { spec: false, bank: false } };
 
@@ -1351,6 +1362,9 @@ div.lvrow .input{flex:1}
       rows.map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") + "</tbody></table></details>" +
       '<details class="card fold"><summary class="h2">' + I("list-check") + "Keputusan yang dipakai di wireflow ini</summary><ol class=\"decisions\">" +
       "<li>Narasumber: <b>SME</b> (wajib) dan <b>incumbent</b> (opsional). Pertanyaannya berbeda: ekspektasi vs pekerjaan aktual.</li>" +
+      "<li><b>Core vs key behaviour</b>: SME menulis key behaviour (inti + konteks); HR memetakannya ke core behaviour yang dibandingkan lintas job dan perusahaan.</li>" +
+      "<li>Setelah tugas disepakati, AI menurunkan <b>skill yang dibutuhkan</b>; SME mengecek tidak ada yang terlewat.</li>" +
+      "<li>Beberapa SME: behaviour digabung dengan penanda sumber; PIC merapikan lewat List view atau Document view dengan agen di samping.</li>" +
       "<li>SME me-review di tingkat <b>behaviour</b>. Aspek hanya pengelompokan; HR memetakan behaviour tanpa mengubahnya.</li>" +
       "<li><b>Library</b> menyimpan deskripsi level yang umum; behaviour spesifik job menjadi butir. Standar level boleh berbeda per job.</li>" +
       "<li><b>Skala level satu untuk semua aspek</b>: diusulkan AI saat membuat behaviour, direview SME lalu dikonfirmasi HR; terkunci setelah spesifikasi pertama terbit.</li>" +
@@ -1458,13 +1472,26 @@ div.lvrow .input{flex:1}
     }).join("") + "</div>";
   }
   var BLIB = { a3: { 0: { text: "Menelusuri log dan trace saat terjadi gangguan layanan", conf: 88 } }, a4: { 0: { text: "Membimbing rekan junior secara rutin lewat review", conf: 90 } } };
+  var CORE = {
+    a1: [{ c: "Menemukan titik rawan pada alur pemrosesan berbeban tinggi", x: "consumer Kafka, layanan Go", lib: false }, { c: "Menjaga proses yang diulang tetap aman", x: "penanda unik, transaksi", lib: true }, { c: "Memantau sistem dan bertindak sebelum gangguan meluas", x: "lag consumer, retry otomatis", lib: true }, { c: "Menjaga proses yang diulang tetap aman", x: "pencatatan transaksi", lib: true }],
+    a2: [{ c: "Memeriksa kondisi sistem sebelum bertindak", x: "versi deployment", lib: true }, { c: "Menjalankan prosedur pemulihan sesuai panduan", x: "rollback", lib: true }, { c: "Memastikan hasil tindakan sesuai harapan", x: "status layanan", lib: true }],
+    a3: [{ c: "Menelusuri penyebab gangguan secara mandiri", x: "log dan trace lintas layanan", lib: true }, { c: "Memilih tindakan pemulihan dan menjelaskan alasannya", x: "rollback atau hotfix", lib: false }, { c: "Mendokumentasikan pelajaran agar bisa dipakai orang lain", x: "post-mortem", lib: true }],
+    a4: [{ c: "Membimbing rekan yang lebih junior secara rutin", x: "review dan diskusi", lib: true }, { c: "Menjelaskan pertimbangan beserta konsekuensinya", x: "desain, waktu, risiko", lib: false }, { c: "Menyampaikan pilihan kepada orang di luar bidangnya", x: "tim non-teknis", lib: false }]
+  };
+  var CORETXT = {};
+  SK.forEach(function (q) { q.kb.forEach(function (t, i) { if (CORE[q.id] && CORE[q.id][i]) CORETXT[t] = CORE[q.id][i]; }); });
+  function coreLine(t) {
+    var c = CORETXT[t];
+    if (!c) return '<span class="coreline">Core: <i>to be assigned by HR</i></span>';
+    return '<span class="coreline">Core: <b>' + c.c + '</b> <span class="badge ' + (c.lib ? "success" : "outline") + '">' + (c.lib ? "In library" : "New core") + "</span> · Context: " + c.x + "</span>";
+  }
   function hrBeh(k) {
     var lib = BLIB[k.id] || {};
-    return '<div class="beh hr-beh"><div class="between" style="margin-bottom:6px"><p class="cap">Behaviours from the SME (' + k.kb.length + ')</p><span class="sub">HR maps them; the wording is the SME\'s</span></div><ul class="beh-map">' + k.kb.map(function (x, i) {
+    return '<div class="beh hr-beh"><div class="between" style="margin-bottom:6px"><p class="cap">Behaviours from the SME (' + k.kb.length + ')</p><span class="sub">Key behaviour = core behaviour + context. HR maps the core; the wording is the SME\'s</span></div><ul class="beh-map">' + k.kb.map(function (x, i) {
       var m = lib[i];
-      if (!m) return "<li><span>" + x + '</span><span class="badge outline">New behaviour</span></li>';
+      if (!m) return "<li><span>" + x + coreLine(x) + "</span></li>";
       var use = ui.bl[k.id + ":" + i] || (m.conf >= 85 ? "lib" : "sme");
-      return "<li><span>" + x + '<span class="sub" style="display:block">Library: “' + m.text + "” · " + m.conf + '% match</span></span><span class="seg sm">' + [["lib", "Use library"], ["sme", "Keep SME wording"]].map(function (o) { return '<button type="button" data-act="blink" data-id="' + k.id + '" data-i="' + i + '" data-v="' + o[0] + '" aria-pressed="' + (use === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span></li>";
+      return "<li><span>" + x + coreLine(x) + '<span class="sub" style="display:block">Library wording: “' + m.text + "” · " + m.conf + '% match</span></span><span class="seg sm">' + [["lib", "Use library wording"], ["sme", "Keep SME wording"]].map(function (o) { return '<button type="button" data-act="blink" data-id="' + k.id + '" data-i="' + i + '" data-v="' + o[0] + '" aria-pressed="' + (use === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span></li>";
     }).join("") + "</ul></div>";
   }
   function srcChips(k, j) {
@@ -1478,7 +1505,7 @@ div.lvrow .input{flex:1}
   function smeBanner() {
     return '<section class="card"><div class="between" style="gap:14px"><div><p class="cap">' + I("users", "sm") + "3 SMEs answered for this job</p>" +
       '<p style="margin:4px 0 0">Their behaviours are combined below, with who said what. You review as the PIC: merge duplicates, remove what does not fit, then approve.</p></div>' +
-      '<span class="row" style="gap:6px"><span class="badge gray">Iqbal · PIC</span><span class="badge gray">Rina</span><span class="badge gray">Doni</span></span></div></section>';
+      '<div class="stack" style="gap:8px;align-items:flex-end"><span class="row" style="gap:6px"><span class="badge gray">Iqbal · PIC</span><span class="badge gray">Rina</span><span class="badge gray">Doni</span></span><span class="seg sm">' + [["list", "List view"], ["doc", "Document view"]].map(function (o) { return '<button type="button" data-act="view" data-v="' + o[0] + '" aria-pressed="' + (ui.view === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span></div></div></section>";
   }
   function behList(k, canEdit) {
     var ed = ui.kbe[k.id] && canEdit;
@@ -1537,15 +1564,32 @@ div.lvrow .input{flex:1}
     return '<section class="card"><div class="between" style="gap:14px"><div><p class="cap">' + I("scale", "sm") + "Level scale</p>" +
       '<p style="margin:4px 0 0"><b>' + ui.scale + " levels</b>, the same for every aspect. " + (sme ? "Proposed by AI from the interview and company context. Change it if the work needs finer or coarser steps." : "Proposed by AI, checked by the SME. HR confirms it; it is locked once the first specification is published.") + "</p></div>" + scaleSeg() + "</div></section>";
   }
+  function kbsOf(q) { if (!q.kbs) q.kbs = q.kb.map(function () { return ["Iqbal"]; }); return q.kbs; }
+  function selKeys() { return Object.keys(ui.sel).filter(function (x) { return ui.sel[x]; }); }
+  function docView() {
+    var sel = selKeys(), ag = ui.agent, a1 = sk("a1"), a3 = sk("a3");
+    var left = '<div class="dtool"><b>' + sel.length + " selected</b><button type=\"button\" class=\"btn primary sm\" data-act=\"dmerge\" " + (sel.length >= 2 ? "" : "disabled") + ">" + I("compare", "sm") + 'Merge selected</button><button type="button" class="btn outline sm" data-act="ddel" ' + (sel.length ? "" : "disabled") + ">" + I("x", "sm") + 'Remove selected</button><button type="button" class="btn subtle sm" data-act="dclear" ' + (sel.length ? "" : "disabled") + '>Clear</button><span class="sub">Tap lines to select them, like highlighting in a document.</span></div>' +
+      SK.map(function (q) { var bs = kbsOf(q); return '<div class="stack" style="gap:6px;margin-bottom:12px"><p class="cap">' + esc(q.name) + "</p>" + q.kb.map(function (t, j) { var on = !!ui.sel[q.id + ":" + j]; return '<button type="button" class="dline" data-act="dsel" data-id="' + q.id + '" data-i="' + j + '" aria-pressed="' + on + '"><span class="box">' + (on ? "✓" : "") + '</span><span class="tx">' + t + "</span>" + srcChips(q, j) + "</button>"; }).join("") + "</div>"; }).join("");
+    var sugs = "";
+    if (a1.dup && !a1.dupDone) sugs += '<div class="sug"><span><b>Same thing, said twice.</b> “' + a1.kb[a1.dup.a] + '” (Iqbal, Rina) and “' + a1.kb[a1.dup.b] + '” (Rina).</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="dup-merge" data-id="a1">Merge them</button><button type="button" class="btn outline sm" data-act="dup-keep" data-id="a1">Keep both</button></span></div>';
+    var di = a3.kb.indexOf("Menulis post-mortem yang bisa dibaca tim lain");
+    if (di >= 0 && !ag.doni) sugs += '<div class="sug"><span><b>Only one SME said this.</b> “' + a3.kb[di] + '” came from Doni alone. Keep it, or check with Iqbal and Rina?</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="agent-keep">Keep it</button><button type="button" class="btn outline sm" data-act="agent-rm">Remove it</button></span></div>';
+    if (!ag.cov) sugs += '<div class="sug"><span><b>Thin coverage.</b> “' + esc(sk("a2").name) + '” has no behaviour from a second SME. A short follow-up question to Rina could confirm it.</span><span class="row" style="gap:6px"><button type="button" class="btn outline sm" data-act="agent-cov">Ask Rina</button><button type="button" class="btn subtle sm" data-act="agent-cov">Dismiss</button></span></div>';
+    if (!sugs) sugs = '<p class="sub">No more suggestions. Everything has been checked.</p>';
+    var right = '<aside class="agent"><div class="row" style="gap:8px"><span class="avatar ai">' + I("sparkles", "sm") + '</span><b>Agent</b><span class="sub">suggests; you decide</span></div>' + sugs +
+      '<div class="row" style="gap:6px"><input class="input" placeholder="Ask: merge these, reword, reorder…"><button type="button" class="btn outline sm" data-x="agent">Send</button></div></aside>';
+    return '<div class="docgrid"><section class="card">' + left + '<p class="sub">Levels and approval are set in List view.</p></section>' + right + "</div>";
+  }
+  var NEEDS = [["a1"], ["a3", "a2"], ["a4"], ["a4"]];
   function rS13() {
     var n = mgrCount(), ok = n === SK.length;
     var rows = [["Merawat service Go dan consumer Kafka berbeban tinggi", "New", "success"], ["Menelusuri dan menangani insiden saat on-call", "New", "success"], ["Meninjau PR dua engineer junior", "New", "success"], ["Menjelaskan pertimbangan desain ke tim produk", "New", "success"]];
     return stepper(STEPS1, 3) + '<div class="stack">' +
       '<section class="card"><div class="between"><div><h1 class="h1">Review · Backend</h1><p class="sub" style="margin-top:4px">Check each behaviour: approve it, or correct it for HR.</p></div>' +
       '<button type="button" class="btn ' + (ok ? "primary" : "") + '" ' + (ok ? 'data-go="s14"' : "disabled") + ">Send to HR (" + n + "/4) " + I("arrow-right", "sm") + "</button></div></section>" + smeBanner() + scaleCard("sme") +
-      '<section class="card"><h2 class="h2">Job description</h2><ul class="acts" style="margin-top:8px">' + rows.map(function (r) { return '<li class="row between" style="gap:10px"><span>' + r[0] + "</span>" + (r[1] ? '<span class="badge ' + r[2] + '">' + r[1] + "</span>" : "") + "</li>"; }).join("") + "</ul></section>" +
+      '<section class="card"><h2 class="h2">Job description and the skills it needs</h2><p class="sub" style="margin-top:4px">Once the tasks are agreed, the AI lists the skills a person needs to do them. Check that nothing is missing; HR turns these into one consistent skill dictionary.</p><ul class="acts" style="margin-top:8px">' + rows.map(function (r, ri) { return '<li class="row between" style="gap:10px;align-items:flex-start"><span><span>' + r[0] + '</span><span class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px"><span class="sub">needs:</span>' + (NEEDS[ri] || []).map(function (id) { return '<span class="badge outline">' + esc(sk(id).name) + "</span>"; }).join("") + "</span></span>" + (r[1] ? '<span class="badge ' + r[2] + '">' + r[1] + "</span>" : "") + "</li>"; }).join("") + "</ul></section>" +
       '<h2 class="h2" style="font-size:16px">Aspects <span class="sub" style="font-weight:400">' + n + " of " + SK.length + " reviewed</span></h2>" +
-      SK.map(mgrCard).join("") + "</div>";
+      (ui.view === "doc" ? "" : SK.map(mgrCard).join("")) + (ui.view === "doc" ? docView() : "") + "</div>";
   }
   function rS14() {
     return '<div class="stack"><section class="card ok-card"><span class="tile" style="background:var(--ok1);color:var(--ok5)">' + I("check-circle", "lg") + '</span><div class="min0"><h1 class="h1">Thank you, Iqbal</h1><p style="margin:6px 0 0;font-size:13px;line-height:1.7;max-width:70ch">Your review has been sent to HR. You do not need to do anything else unless HR has a question.</p>' +
@@ -1612,6 +1656,7 @@ div.lvrow .input{flex:1}
         (R.length ? '<div class="between" style="margin-top:8px"><h2 class="h2" style="font-size:15px">' + I("check-circle") + "Ready to accept (" + R.length + ") " + src("new") + "</h2>" + (R.some(function (k) { return k.hr !== "approved"; }) ? '<button type="button" class="btn outline sm" data-act="accept-ready">Accept all ready (' + R.length + ")</button>" : '<span class="badge success">All ready aspects accepted</span>') + "</div>" + R.map(hrRow).join("") : "");
     } else body = SK.map(hrCard).join("");
     return stepper(STEPS2, 1) + '<div class="stack">' + '<section class="card"><div class="between"><div><h1 class="h1">Library sync · Backend</h1><p class="sub" style="margin-top:4px">Map the behaviours from the SME to the library and confirm the standard for this job. Open only the aspects that need attention.</p>' + (draftStat() ? '<p class="sub" style="margin-top:2px">' + draftStat() + "</p>" : "") + '</div><span class="row" style="gap:8px"><button type="button" class="btn ' + (ok ? "primary" : "") + '" ' + (ok ? 'data-go="s23"' : "disabled") + ">Continue to Assessment (" + n + "/4) " + I("arrow-right", "sm") + "</button></span></div></section>" + scaleCard("hr") +
+      '<div class="alert">' + I("alert") + '<div class="grow"><b>Core behaviour vs key behaviour</b><br>The SME writes key behaviours: what is done <i>plus</i> the context (tool, domain, company). Strip the context and you get the <b>core behaviour</b>, for example “turn an idea into a quick test” is the same for a designer (Figma), a marketer (Canva) and an engineer (VS Code). Only core behaviours are compared across jobs and companies, so HR maps each key behaviour to a core one.</div></div>' +
       '<div class="alert orange">' + I("alert") + '<div class="grow"><b>1 behaviour used every day is not covered by any spec</b><br>“Menahan retry otomatis saat antrean menumpuk sebelum memeriksa penanda unik.” (from Iqbal\'s interview)</div><button type="button" class="btn outline sm" data-x="gap">Create spec from this evidence</button></div>' +
       body + "</div>";
   }
@@ -1729,7 +1774,7 @@ div.lvrow .input{flex:1}
     SK.length = 0; o.SK.forEach(function (x) { SK.push(x); });
     Object.keys(ASSESS).forEach(function (q) { delete ASSESS[q]; });
     Object.keys(o.ASSESS).forEach(function (q) { ASSESS[q] = o.ASSESS[q]; });
-    ui.newJob = false; ui.consult = false; ui.taker = { emp: true, cand: false }; ui.sme = {}; ui.smeEdit = {}; ui.pub = { spec: false, bank: false }; ui.hrMode = "quick"; ui.edit = {}; ui.open = {}; ui.adj = {}; ui.lvo = {}; ui.scale = 5; ui.hrx = {}; ui.kbe = {}; ui.obj = {}; ui.bl = {}; ui.smeSkip = false;
+    ui.newJob = false; ui.view = "list"; ui.sel = {}; ui.agent = {}; ui.consult = false; ui.taker = { emp: true, cand: false }; ui.sme = {}; ui.smeEdit = {}; ui.pub = { spec: false, bank: false }; ui.hrMode = "quick"; ui.edit = {}; ui.open = {}; ui.adj = {}; ui.lvo = {}; ui.scale = 5; ui.hrx = {}; ui.kbe = {}; ui.obj = {}; ui.bl = {}; ui.smeSkip = false;
     ui.merge = { m1: "L3", m2: "accept" }; ui.allDone = false; ui.confirm = false; ui.example = false; ui.typed = false; ui.asm = "a1"; ui.doc = 0;
   }
   function mgrDone() { SK.forEach(function (x) { if (x.mgr === "pending") x.mgr = "approved"; }); }
@@ -1761,14 +1806,14 @@ div.lvrow .input{flex:1}
       setup: function () { ui.example = false; ui.confirm = false; },
       spot: function () { return $q("mark.hl").concat($q(".mapping")); } },
     { scr: "s13", nodes: [1, 2], who: "mgr", title: "AI menyusun behaviour; SME memeriksa",
-      what: "Hasil interview muncul sebagai behaviour (perilaku kerja) yang dikelompokkan AI. SME memeriksa behaviour-nya: benar, atau perlu diubah. Itulah unit terkecil yang disetujui SME. Pengelompokan ke aspek hanya usulan; level yang diharapkan dipilih dari deskripsi level library. Kalau ada beberapa SME, behaviour mereka digabung dalam satu daftar dengan penanda siapa yang menyebutnya, dan AI menandai yang hampir sama supaya PIC bisa menggabungkannya (Merge) atau membiarkannya (Keep both).",
+      what: "Hasil interview muncul sebagai behaviour (perilaku kerja) yang dikelompokkan AI. SME memeriksa behaviour-nya: benar, atau perlu diubah. Itulah unit terkecil yang disetujui SME. Pengelompokan ke aspek hanya usulan; level yang diharapkan dipilih dari deskripsi level library. Setelah tugas disepakati, AI juga menurunkan skill yang dibutuhkan tiap tugas, dan SME mengecek tidak ada yang terlewat. Kalau ada beberapa SME, behaviour mereka digabung dalam satu daftar dengan penanda siapa yang menyebutnya, dan AI menandai yang hampir sama supaya PIC bisa menggabungkannya (Merge) atau membiarkannya (Keep both). Tersedia juga Document view: pilih beberapa baris lalu gabung atau hapus, dengan agen di samping yang memberi saran.",
       why: "Behaviour adalah unit terkecil; aspek hanya pengelompokan. SME menjaga isi behaviour, HR tidak mengubahnya dan hanya memetakannya. Setiap behaviour tertaut ke ucapan SME, jadi bisa ditelusuri.",
       spot: function () { return inArt(".beh").concat(inArt(".ctl-sum")); } },
     { scr: "s14", nodes: [], who: "mgr", title: "Kiriman SME diterima HR",
       what: "SME melihat konfirmasi dan apa yang terjadi berikutnya. Tugas SME di tahap ini selesai.",
       why: "SME tahu persis kapan perannya selesai dan kapan mungkin diminta memeriksa lagi (SME check, opsional)." },
     { scr: "s22", nodes: [2], who: "hr", actor: "HR", title: "HR menyinkronkan ke library perusahaan",
-      what: "HR melihat behaviour dari SME dan memetakannya ke library: pakai behaviour dan aspek yang sudah ada, atau biarkan sebagai yang baru. HR tidak mengubah isi behaviour. HR juga menetapkan standar level untuk job ini; satu aspek bisa dipakai banyak job dengan standar berbeda.",
+      what: "HR melihat behaviour dari SME dan memetakannya ke library: pakai behaviour dan aspek yang sudah ada, atau biarkan sebagai yang baru. HR tidak mengubah isi behaviour. Tiap key behaviour (inti + konteks) dipetakan ke core behaviour: bagian inti tanpa alat atau konteks, yang bisa dibandingkan antar-job dan antar-perusahaan. HR juga menetapkan standar level untuk job ini; satu aspek bisa dipakai banyak job dengan standar berbeda.",
       why: "Library dibuat untuk dipakai antar-job: deskripsi level bersifat umum, standar tiap job boleh berbeda, dan behaviour spesifik job menjadi butir di tahap berikutnya. HR yang punya pandangan menyeluruh atas library.",
       setup: function () { ui.hrMode = "quick"; mgrDone(); },
       spot: function () { return inArt(".hr-beh"); } },
@@ -1872,7 +1917,7 @@ div.lvrow .input{flex:1}
     if (b.dataset.nav) { var j = idx(ui.cur) + Number(b.dataset.nav); if (SCREENS[j]) go(SCREENS[j].id); return; }
     if (b.dataset.x) {
       var m = { newjob: "Prototype: a new job would be created and its specification started from scratch.", upload: "Prototype: a file picker would open here.", reminder: "Reminder sent by email.", send: "Prototype: the script of answers is fixed.", csv: "Prototype: CSV would download here.", gap: "Prototype: a new spec would be drafted from this evidence.", markall: "Prototype: all items would be marked reviewed.", ok: "Item approved.", regen: "Prototype: a new item would be generated.", newitem: "Prototype: a new item would be generated.", ref: "Prototype: opens the reference picker.", edit: "Prototype: inline editor opens here.", split: "Prototype: split dialog opens here.", merge2: "Prototype: merge dialog opens here." };
-      toast(m[b.dataset.x] || "Not part of this wireflow."); return;
+      toast(m[b.dataset.x] || (b.dataset.x === "agent" ? "Prototype: the agent would answer here." : "Not part of this wireflow.")); return;
     }
     var a = b.dataset.act, id = b.dataset.id, v = b.dataset.v, k = id ? sk(id) : null;
     switch (a) {
@@ -1907,6 +1952,23 @@ div.lvrow .input{flex:1}
         else if (q2.t === "split") { k.hrNote = "Split into 2 · draft"; toast("Prototype: the split is marked on this aspect; items would be created in the real product."); }
         else { k.hrNote = "Merged with " + sk(q2.with || SK.filter(function (x) { return x.id !== id; })[0].id).name + " · draft"; toast("Prototype: the merge is marked on this aspect."); }
         delete ui.hrx[id]; render(true); break;
+      case "view": ui.view = v; render(true); break;
+      case "dsel": var sk2 = b.dataset.id + ":" + b.dataset.i; ui.sel[sk2] = !ui.sel[sk2]; render(true); break;
+      case "dclear": ui.sel = {}; render(true); break;
+      case "dmerge": case "ddel": (function () {
+        var by = {}; selKeys().forEach(function (x) { var p = x.split(":"); (by[p[0]] = by[p[0]] || []).push(Number(p[1])); });
+        var did = false;
+        Object.keys(by).forEach(function (aid) {
+          var q = sk(aid), ix = by[aid].sort(function (m, n) { return m - n; }), bs = kbsOf(q);
+          if (a === "dmerge") { if (ix.length < 2) return; var keep = ix[0]; ix.slice(1).forEach(function (j) { bs[j].forEach(function (nm) { if (bs[keep].indexOf(nm) < 0) bs[keep].push(nm); }); }); ix = ix.slice(1); }
+          ix.slice().reverse().forEach(function (j) { q.kb.splice(j, 1); bs.splice(j, 1); });
+          q.kbEdited = true; if (q.dup && !q.dupDone) q.dupDone = a === "dmerge" ? "merged" : "kept"; did = true;
+        });
+        ui.sel = {}; if (did) toast(a === "dmerge" ? "Merged. All SMEs who said it stay credited." : "Removed."); render(true);
+      })(); break;
+      case "agent-keep": ui.agent.doni = "kept"; toast("Kept. It stays credited to Doni."); render(true); break;
+      case "agent-rm": var q3 = sk("a3"), i3 = q3.kb.indexOf("Menulis post-mortem yang bisa dibaca tim lain"); if (i3 >= 0) { kbsOf(q3).splice(i3, 1); q3.kb.splice(i3, 1); q3.kbEdited = true; } ui.agent.doni = "removed"; render(true); break;
+      case "agent-cov": ui.agent.cov = true; toast("Prototype: a follow-up question would be sent to Rina."); render(true); break;
       case "dup-merge": var d = k.dup; k.kbs[d.a] = k.kbs[d.a].concat(k.kbs[d.b].filter(function (n) { return k.kbs[d.a].indexOf(n) < 0; })); k.kb.splice(d.b, 1); k.kbs.splice(d.b, 1); k.dupDone = "merged"; k.kbEdited = true; toast("Merged. Both SMEs are credited."); render(true); break;
       case "dup-keep": k.dupDone = "kept"; render(true); break;
       case "kb-edit": ui.kbe[id] = true; render(true); break;
