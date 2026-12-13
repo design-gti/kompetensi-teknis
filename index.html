@@ -167,7 +167,7 @@
   .badge.success{background:var(--ok1);color:var(--ok5)}
   .badge.orange{background:var(--s1);color:var(--s8)}
   .badge.outline{background:#fff;border:1px solid var(--n3);color:var(--n7)}
-  .badge.critical{background:var(--s1);color:var(--s8);text-transform:uppercase;letter-spacing:.04em;font-size:10px}
+  .badge.critical{background:var(--s1);color:var(--s8);font-size:12px}
   button.badge{border:0;cursor:pointer}
   button.badge:focus-visible{outline:2px solid var(--p5);outline-offset:2px}
 
@@ -247,7 +247,7 @@
   .st[data-state="active"] .st-dot{background:#fff;border-color:var(--p5);color:var(--p5)}
   .st[data-state="done"] .st-dot{background:var(--p5);color:#fff}
   .st-lbl{display:flex;flex-direction:column;min-width:0}
-  .st-lbl small{font-size:10px;color:var(--n5);text-transform:uppercase;letter-spacing:.04em;font-weight:700;font-family:var(--f-title)}
+  .st-lbl small{font-size:12px;color:var(--n5);font-weight:700;font-family:var(--f-title)}
   .st-lbl span{font-family:var(--f-title);font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
   .st[data-state="active"] .st-lbl span,.st[data-state="done"] .st-lbl span{color:var(--n9)}
   .st.reach:hover .st-lbl span{color:var(--p5)}
@@ -283,7 +283,7 @@
   .bubble{border-radius:8px;padding:10px 13px;font-size:13px;line-height:1.6;color:var(--n9);min-width:0}
   .msg.ai .bubble{background:var(--n1);border-top-left-radius:2px}
   .msg.me .bubble{background:var(--p1);border-top-right-radius:2px}
-  .bubble .probe-tag{display:flex;align-items:center;gap:5px;font-family:var(--f-title);font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--p5);margin-bottom:5px}
+  .bubble .probe-tag{display:flex;align-items:center;gap:5px;font-family:var(--f-title);font-size:12px;font-weight:700;color:var(--p5);margin-bottom:5px}
   .bubble.skipped{background:transparent;border:1px dashed var(--n4);color:var(--muted);font-style:italic}
   .typing{display:inline-flex;gap:4px;padding:4px 2px}
   .typing span{width:6px;height:6px;border-radius:50%;background:var(--n5);animation:blink 1.2s infinite}
@@ -368,7 +368,7 @@
   .chip:focus-visible{outline:2px solid var(--p5);outline-offset:2px}
   .slot .empty-note.waiting{display:flex;align-items:center;gap:6px;color:var(--p5)}
   .whenai{margin:8px 0 0;padding-left:18px;font-size:12px;line-height:1.6;color:var(--n7)}
-  .probe-tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-title);font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--p5);margin-bottom:5px}
+  .probe-tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-title);font-size:12px;font-weight:700;color:var(--p5);margin-bottom:5px}
   .qprog{height:6px;border-radius:999px;background:var(--n2);overflow:hidden;margin-top:14px}
   .qprog i{display:block;height:100%;background:var(--p4);border-radius:999px;transition:width .4s}
   .pchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--n9)}
@@ -432,7 +432,7 @@
   .arow-b .item{margin-top:10px}
   .tipper>.i{opacity:.55;flex:0 0 auto}
   .defline{margin:0 0 12px;font-size:13px;color:var(--n9)}
-  .kv{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:14px}.kv .cap{margin-bottom:6px}
+  .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin-bottom:14px;padding:12px 14px;border:1px solid var(--n2);border-radius:8px}.kv>div{min-width:0}@media (max-width:760px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}.kv .cap{margin-bottom:6px}
   .bm{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;font-size:13px;color:var(--n9)}
   .bm>.cap{padding-bottom:6px}.bm-1,.bm-2{padding:8px 0;border-top:1px solid var(--n2);line-height:1.5}
   @media (max-width:640px){.bm{grid-template-columns:1fr}.bm-2{border-top:0;padding-top:0;color:var(--n6)}}
@@ -468,7 +468,7 @@
   @media (max-width:640px){.split{grid-template-columns:1fr}}
   .quote{background:var(--n1);border-left:3px solid var(--s5);border-radius:0 8px 8px 0;padding:12px 14px}
   .defn{background:var(--p1);border-radius:8px;padding:12px 14px}
-  .cap{display:flex;align-items:center;gap:5px;font-family:var(--f-title);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--n6);margin:0}
+  .cap{display:flex;align-items:center;gap:5px;font-family:var(--f-title);font-size:12px;font-weight:700;color:var(--n6);margin:0}
   .defn .cap{color:var(--p5)}
   .quote p,.defn p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--n9)}
   .quote p{font-style:italic;color:var(--n7)}
@@ -862,7 +862,7 @@
   .ix-bd.ok{background:var(--ok1);color:var(--ok5)}
   .ix-row,.ix-col-h{display:grid;grid-template-columns:minmax(0,1fr) 50px 92px;align-items:center;gap:10px}
   .ix-row{padding:7px 0;border-top:1px solid var(--n2)}
-  .ix-col-h{white-space:nowrap;padding:0 13px 6px;font:800 10px var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--n6)}
+  .ix-col-h{white-space:nowrap;padding:0 13px 6px;font:700 12px var(--f-title);color:var(--n6)}
   .ix-col-h span:last-child,.ix-col-h span:nth-child(2){text-align:left}
   .ix-nm{display:flex;align-items:center;gap:6px;min-width:0;font-weight:600;color:var(--n9);white-space:nowrap}
   .ix-t{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -999,7 +999,7 @@
   .wf-bar{position:sticky;top:52px;z-index:66;background:#fff;border-bottom:1px solid var(--n3);padding:8px 20px;display:flex;align-items:center;gap:12px}
   .wf-track{flex:1;min-width:0;display:flex;align-items:stretch;gap:6px;overflow-x:auto;padding:2px 0}
   .wf-phase{display:flex;flex-direction:column;gap:3px;padding:5px 8px 6px;border-radius:8px;background:var(--n1);flex:0 0 auto}
-  .wf-phase>small{font-family:var(--f-title);font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--n6);display:flex;align-items:center;gap:5px}
+  .wf-phase>small{font-family:var(--f-title);font-size:12px;font-weight:700;color:var(--n6);display:flex;align-items:center;gap:5px}
   .wf-phase[data-who="hr"]>small{color:var(--p5)} .wf-phase[data-who="mgr"]>small{color:var(--s8)}
   .wf-chips{display:flex;gap:4px}
   .wf-chip{height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--n3);background:#fff;font-family:var(--f-title);font-size:11px;font-weight:700;color:var(--n7);cursor:pointer;white-space:nowrap}
@@ -1038,7 +1038,7 @@
   .scr .d{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin:2px 0 5px}
   .scr .tg{display:flex;gap:4px;flex-wrap:wrap}
   .map-tbl{width:100%;border-collapse:collapse;font-size:12px}
-  .map-tbl th{text-align:left;font-family:var(--f-title);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--n6);padding:8px 10px;border-bottom:2px solid var(--n2)}
+  .map-tbl th{text-align:left;font-family:var(--f-title);font-size:12px;color:var(--n6);padding:8px 10px;border-bottom:2px solid var(--n2)}
   .map-tbl td{padding:10px;border-bottom:1px solid var(--n2);vertical-align:top;line-height:1.55}
   .map-tbl td:first-child{white-space:nowrap}
   .decisions{margin:8px 0 0;padding-left:18px;line-height:1.75;font-size:13px}
@@ -1074,7 +1074,7 @@
 
   /* Merge */
   .diff{width:100%;border-collapse:collapse;font-size:12px}
-  .diff th{text-align:left;font-family:var(--f-title);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--n6);padding:8px 12px;border-bottom:2px solid var(--n2)}
+  .diff th{text-align:left;font-family:var(--f-title);font-size:12px;color:var(--n6);padding:8px 12px;border-bottom:2px solid var(--n2)}
   .diff td{padding:12px;border-bottom:1px solid var(--n2);vertical-align:top;line-height:1.55}
   .diff tr.conf td{background:#fffaf3}
   .diff .who{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px;color:var(--muted)}
@@ -1143,9 +1143,9 @@
 .present .wf-bar{padding:8px 20px}
 .present .content{padding-bottom:250px}
 .thr{display:flex;align-items:stretch;gap:6px;width:100%;overflow:hidden}
-.thr-lbl{font-size:11px;font-weight:800;color:var(--n6);text-transform:uppercase;letter-spacing:.04em;align-self:center;white-space:nowrap;margin-right:4px}
+.thr-lbl{font-size:12px;font-weight:700;color:var(--n6);align-self:center;white-space:nowrap;margin-right:4px}
 .thr-n{flex:1 1 0;min-width:0;border:1px solid var(--n3);border-radius:8px;padding:6px 10px;background:#fff;opacity:.55}
-.thr-n small{display:block;font-size:10.5px;font-weight:800;color:var(--n6);text-transform:uppercase;letter-spacing:.03em}
+.thr-n small{display:block;font-size:12px;font-weight:700;color:var(--n6);}
 .thr-n b{display:block;font-size:12px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .thr-n.done{opacity:1;background:#f6faf6;border-color:#bfe0c4}
 .thr-n.now{opacity:1;background:#fff4ea;border-color:#f08a24;box-shadow:0 0 0 3px rgba(240,138,36,.18)}
@@ -2335,7 +2335,7 @@ div.lvrow .input{flex:1}
     if (open) {
       var foot = dec ? '<span class="sub">' + (k.hr === "approved" ? "Masuk ke spec." : "Tidak dimasukkan ke spec.") + '</span><button type="button" class="btn gray sm" data-act="hr-un" data-id="' + k.id + '">Batalkan keputusan</button>'
         : (pend ? '<span class="sub">' + pend + " item masih perlu dicek (tanda oranye).</span>" : "") + tip("Aspek ini tidak dimasukkan ke spec.", '<button type="button" class="btn gray sm" data-act="hr-rej" data-id="' + k.id + '">Tolak</button>', "tip-end") + tip("Masukkan ke spec dengan keputusan gabung/buat baru di atas.", '<button type="button" class="btn primary"' + (pend ? " disabled" : "") + ' data-act="hr-ok" data-id="' + k.id + '">' + I("check-circle", "sm") + "Setujui</button>", "tip-end");
-      body = '<div class="arow-b" style="padding:0"><div class="skill-body"><div class="alert info" style="margin-bottom:14px">' + I("sparkles") + '<div class="grow"><b>Ringkasan AI</b><br>' + aiSum(k) + "</div></div>" +
+      body = '<div class="arow-b" style="padding:0"><div class="skill-body">' +
         '<p class="defline">' + k.def + '</p><div class="kv"><div><p class="cap">Status vs library</p>' + (libOn() ? kindBadge(k) : '<span class="sub">—</span>') + '</div><div><p class="cap">Level dari tiap orang</p><span class="row" style="gap:6px;flex-wrap:wrap">' + PEOPLE.filter(function (p) { return d.lv[p.n] != null; }).map(function (p) { return '<span class="badge gray">' + p.n + " · L" + d.lv[p.n] + "</span>"; }).join("") + '</span></div><div><p class="cap">' + gl("Level untuk job ini", "std") + "</p>" + pips(k.level, k.scale) + ' <span class="sub" style="margin-left:6px">L' + k.level + " · " + names[k.level - 1] + '</span></div><div><p class="cap">' + gl("Dipakai di pekerjaan", "used") + '</p><span class="sub">' + fq + "</span></div></div>" +
         libBox(k) + kbTable(k) + '<details class="more" ' + (ui.open[k.id] ? "open" : "") + '><summary data-act="toggle" data-id="' + k.id + '">' + I("chevron-right", "sm") + "Ubah level</summary>" + levelLadder(k) + '</details></div><footer class="skill-foot" style="align-items:center">' + foot + "</footer></div>";
     }
@@ -2347,19 +2347,35 @@ div.lvrow .input{flex:1}
     return '<div class="stack" style="gap:10px"><div class="between" style="gap:10px;flex-wrap:wrap"><span class="seg sm">' + PEOPLE.map(function (x) { return '<button type="button" data-act="rp" data-v="' + x.n + '" aria-pressed="' + (p === x.n) + '">' + x.n + " · " + x.r + "</button>"; }).join("") + '</span><span class="sub">Jawaban mentah ' + p + ". Hanya dilihat; keputusan ada di “Ringkasan AI”.</span></div>" +
       list.map(function (k) { return '<article class="card" style="padding:14px 16px"><div class="between" style="gap:10px"><b class="t" style="font-size:14px;color:var(--n9)">' + k.name + '</b><span class="badge gray">Menilai level L' + INT[k.id].lv[p] + "</span></div>" + '<ul class="plain" style="margin-top:8px">' + k.kb.filter(function (x, j) { return kbsOf(k)[j].indexOf(p) >= 0; }).map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></article>"; }).join("") + "</div>";
   }
+  function asmModal() {
+    if (!ui.askAsm) return "";
+    return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:520px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Lanjut setup asesmen?</h2><p class="sub" style="margin:4px 0 0">Spec v1 sudah dipublish ke Kelola. Mau lanjut setup asesmen sekarang? Langkah ini opsional dan bisa dikerjakan kapan saja, tidak harus semua aspek sekaligus.</p></div><button type="button" class="ghost-icon" data-act="asm-no" aria-label="Tutup">' + I("x", "lg") + "</button></div>" +
+      '<div class="modal-foot"><button type="button" class="btn gray" data-act="asm-no">Tidak, lihat hasil spec</button><button type="button" class="btn primary" data-act="asm-yes">Ya, setup asesmen ' + I("arrow-right", "sm") + "</button></div></div></div>";
+  }
+  function specPreview() {
+    var list = SK.filter(function (k) { return k.hr === "approved"; });
+    return stepper(STEPS2, 1) + '<div class="stack"><section class="card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("file-desc", "sm") + 'Hasil spesifikasi · v1</p><h1 class="h1" style="margin-top:4px">Backend Engineer</h1><p class="sub" style="margin:4px 0 0">' + list.length + " aspek · sudah dipublish ke Kelola</p></div>" +
+      '<span class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn gray" data-act="prev-close">Kembali ke review</button><button type="button" class="btn outline" data-x="csv">' + I("download", "sm") + 'Unduh</button><button type="button" class="btn primary" data-go="s23">Setup asesmen (opsional) ' + I("arrow-right", "sm") + "</button></span></div></section>" +
+      list.map(function (k) {
+        var names = SCALES[k.scale], fq = ({ daily: "Setiap hari", monthly: "Beberapa kali sebulan", rare: "Hanya di kasus tertentu" })[k.freq];
+        return '<article class="card"><div class="between" style="gap:10px;flex-wrap:wrap"><div class="row" style="gap:10px"><span class="tile">' + I(k.icon) + '</span><div><b class="t" style="font-size:15px;color:var(--n9)">' + k.name + '</b><div class="row" style="gap:6px;margin-top:4px">' + kindBadge(k) + (libOn() && k.match && aDec(k) === "merge" ? '<span class="badge success">' + I("layers", "sm") + "Gabung: " + k.match.name + "</span>" : "") + "</div></div></div><span>" + pips(k.level, k.scale) + ' <span class="sub" style="margin-left:6px">' + names[k.level - 1] + " · " + fq + "</span></span></div>" +
+          '<p class="defline" style="margin-top:12px">' + k.def + '</p><div class="bm"><p class="cap">Key behaviour</p><p class="cap">Core behaviour</p>' + k.kb.map(function (x) { var c = CORETXT[x]; return '<div class="bm-1">' + x + '</div><div class="bm-2"><b>' + (c ? c.c : "—") + "</b></div>"; }).join("") + "</div></article>";
+      }).join("") + "</div>";
+  }
   function rS22() {
+    if (ui.prev) return specPreview();
     var n = SK.length, dec = SK.filter(function (k) { return k.hr !== "pending"; }).length, ap = SK.filter(function (k) { return k.hr === "approved"; }).length, done = ui.pub.spec, ready = dec === n && ap > 0;
     var cnt = function (kd) { return SK.filter(function (k) { return kindOf(k) === kd; }).length; };
     if (ui.acc === undefined) ui.acc = SK[0].id;
     var cta = done ? '<button type="button" class="btn primary" data-go="s23">Atur asesmen (opsional) ' + I("arrow-right", "sm") + "</button>" : ready ? '<button type="button" class="btn primary" data-act="confirm-spec">' + I("send", "sm") + "Publish spec v1 (" + ap + " aspek)</button>" : '<button type="button" class="btn" disabled>Putuskan ' + (n - dec) + " aspek lagi</button>";
     return stepper(STEPS2, 1) + '<div class="stack">' +
-      '<section class="card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 1 dari 2 · Review hasil intake</p><h1 class="h1" style="margin-top:4px">Backend Engineer</h1><p class="sub" style="margin:4px 0 0;max-width:62ch">Semua jawaban intake sudah digabung AI jadi satu ringkasan. Kamu yang memvalidasi dan memutuskan tiap aspek.</p></div><span class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn outline" data-act="up-open">' + I("upload", "sm") + "Upload library</button>" + cta + "</span></div>" +
+      '<section class="card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 1 dari 2 · Review hasil intake</p><h1 class="h1" style="margin-top:4px">Backend Engineer</h1><p class="sub" style="margin:4px 0 0;max-width:62ch">Semua jawaban intake sudah digabung AI jadi satu ringkasan. Kamu yang memvalidasi dan memutuskan tiap aspek, lalu klik <b>Next</b>.</p></div></div>' +
       '<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><span class="sub">' + I("users", "sm") + " 3 orang mengisi:</span>" + PEOPLE.map(function (p) { return '<span class="badge gray">' + p.n + " · " + p.r + "</span>"; }).join("") + "</div>" +
       '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">' + (libOn() ? '<span class="badge success">' + cnt("baru") + ' aspek baru</span><span class="badge orange">' + cnt("update") + ' update level</span><span class="badge gray">' + cnt("tetap") + " tidak berubah</span>" + (cnt("cek") ? '<span class="badge orange">' + cnt("cek") + " aspek perlu dicek</span>" : "") : "") + "<span class=\"badge " + (dec === n ? "success" : "outline") + '">' + dec + " dari " + n + " diputuskan</span>" + upBadges() + "</div></section>" +
       (libOn() ? "" : '<div class="alert info">' + I("upload") + '<div class="grow"><b>Belum ada library.</b> Upload library Aspect, Key Behaviour, dan Core Behaviour (opsional) supaya AI bisa membandingkan hasil intake: mana yang aspek baru, mana yang cuma update level, dan mana yang mirip sehingga bisa digabung. Sampai itu, kolom yang butuh library dibiarkan kosong.</div><button type="button" class="btn primary sm" data-act="up-open">' + I("upload", "sm") + "Upload library</button></div>") +
       impactCard() + (done ? '<div class="alert success">' + I("check-circle") + '<div class="grow"><b>Spec v1 sudah dipublish ke Kelola.</b><br>Memetakan aspek ke asesmen itu opsional. Boleh sekarang, boleh nanti, dan tidak perlu sekaligus.</div><button type="button" class="btn outline sm" data-go="s23">Atur asesmen</button></div>' : "") +
       '<div class="between" style="gap:10px;flex-wrap:wrap"><span class="seg sm">' + [["ai", "Ringkasan AI"], ["person", "Per orang"]].map(function (o) { return '<button type="button" data-act="rv" data-v="' + o[0] + '" aria-pressed="' + ((ui.rv || "ai") === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span>" + (!done && dec < n && (ui.rv || "ai") === "ai" ? '<button type="button" class="btn outline sm" data-act="ai-all">' + I("sparkles", "sm") + "Setujui semua saran AI</button>" : "") + "</div>" +
-      ((ui.rv || "ai") === "person" ? personView() : SK.map(aspRow).join("")) + upModal() + "</div>";
+      ((ui.rv || "ai") === "person" ? personView() : SK.map(aspRow).join("")) + upModal() + asmModal() + "</div>";
   }
 
   function itemHtml(a, it, i) {
@@ -2627,6 +2643,12 @@ div.lvrow .input{flex:1}
       if (ui.mode === "present") { var nx = PS[ui.step + 1]; if (nx && nx.scr === b.dataset.go) pgo(ui.step + 1); else toast("Gunakan tombol Next di bawah, atau “Lihat semua layar”."); return; }
       go(b.dataset.go); return;
     }
+    if (b.dataset.nav === "1" && ui.cur === "s22" && !ui.prev) {
+      var left = SK.filter(function (x) { return x.hr === "pending"; }).length;
+      if (left) { toast("Putuskan " + left + " aspek lagi (Setujui atau Tolak) sebelum lanjut."); return; }
+      if (!SK.some(function (x) { return x.hr === "approved"; })) { toast("Setujui minimal 1 aspek sebelum lanjut."); return; }
+      ui.pub.spec = true; ui.askAsm = true; render(true); return;
+    }
     if (b.dataset.nav) { var j = idx(ui.cur) + Number(b.dataset.nav); if (SCREENS[j]) go(SCREENS[j].id); return; }
     if (b.dataset.x) {
       var m = { newjob: "Prototype: a new job would be created and its specification started from scratch.", upload: "Prototype: a file picker would open here.", reminder: "Reminder sent by email.", send: "Prototype: the script of answers is fixed.", csv: "Prototype: CSV would download here.", gap: "Prototype: a new spec would be drafted from this evidence.", markall: "Prototype: all items would be marked reviewed.", ok: "Item approved.", regen: "Prototype: a new item would be generated.", newitem: "Prototype: a new item would be generated.", ref: "Prototype: opens the reference picker.", edit: "Prototype: inline editor opens here.", split: "Prototype: split dialog opens here.", merge2: "Prototype: merge dialog opens here." };
@@ -2728,7 +2750,10 @@ div.lvrow .input{flex:1}
       case "hr-ok": k.hr = "approved"; render(true); break;
       case "hr-un": k.hr = "pending"; render(true); break;
       case "asm": ui.asm = ui.asm === id ? "" : id; render(true); break;
-      case "confirm-spec": ui.pub.spec = true; toast("Terpublish: spesifikasi Backend v1 aktif di Kelola."); render(true); break;
+      case "confirm-spec": ui.pub.spec = true; ui.askAsm = true; render(true); break;
+      case "asm-yes": ui.askAsm = false; go("s23"); break;
+      case "asm-no": ui.askAsm = false; ui.prev = true; render(true); window.scrollTo(0, 0); break;
+      case "prev-close": ui.prev = false; render(true); break;
       case "hr-rej": k.hr = "rejected"; render(true); break;
       case "rv": ui.rv = v; render(true); break;
       case "rp": ui.rp = v; render(true); break;
