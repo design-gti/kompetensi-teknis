@@ -441,6 +441,13 @@
   .mctl{margin-top:8px;padding:8px 10px;border:1px solid var(--n2);border-radius:8px;background:var(--n1);display:flex;flex-direction:column;gap:6px;font-weight:400}
   .mctl.need{border-color:#f5c58f;background:#fff8ef}
   .imp p{margin:0;font-size:13px;color:var(--n9)}.imp .cap{margin-bottom:4px}
+  .card.hero-card{position:relative;overflow:hidden;color:#fff;border:0;background:radial-gradient(520px 220px at 100% 0,rgba(47,149,222,.45),transparent 65%),linear-gradient(120deg,var(--p5) 0%,var(--p6) 55%,var(--p7) 100%)}
+  .card.hero-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 1px,transparent 1px 14px)}
+  .card.hero-card>*{position:relative}
+  .hero-card .cap{color:rgba(255,255,255,.75)}
+  .hero-card .h1{color:#fff}
+  .hero-card .sub{color:rgba(255,255,255,.82)}
+  .hero-card .badge.gray,.hero-card .badge.outline{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
   ul.plain{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--n9)}
   .live-line{display:flex;align-items:center;gap:6px;margin:4px 0 0}
   .livedot{width:7px;height:7px;border-radius:50%;background:var(--ok5);animation:dotb 1.6s infinite}
@@ -1301,7 +1308,7 @@ div.lvrow .input{flex:1}
   };
   var PRI = { main: "Main", mid: "Medium", sup: "Supporting" };
   var DIR = { expected: "Expected", avoid: "To avoid", situational: "Situational" };
-  var REASONS = [["makna", "Meaning shifted"], ["tinggi", "Level too high"], ["rendah", "Level too low"], ["tidak", "Not needed"]];
+  var REASONS = [["makna", "Maknanya bergeser"], ["tinggi", "Level terlalu tinggi"], ["rendah", "Level terlalu rendah"], ["tidak", "Tidak diperlukan"]];
 
   var SK = [
     { id: "a1", freq: "daily", name: "Keandalan Pemrosesan Transaksi Berulang", cluster: "Teknikal", icon: "code", change: "New", level: 3, scale: 5, dir: "expected", pri: "main", cond: "",
@@ -1400,11 +1407,11 @@ div.lvrow .input{flex:1}
     { id: "s01", phase: "p0", no: "0.1", chip: "Job Profile", title: "Buat job baru", d: "Create the job manually (no job index outside Kelola). It starts with no aspects.", tags: ["js"] },
     { id: "s02", phase: "p0", no: "0.2", chip: "Invite", title: "Invite SME", d: "Invite the SME (required) and the incumbent (optional).", tags: ["js"] },
     { id: "s03", phase: "p0", no: "0.3", chip: "Status", title: "Invitations in Progress", d: "Track invitations per job; continue when the SMEs have responded.", tags: ["js"] },
-    { id: "s12", phase: "p1", no: "1.1", chip: "Interview", title: "Interview", d: "AI chat plus the Information Map.", tags: ["js", "xp"] },
-    { id: "s13", phase: "p1", no: "1.2", chip: "Review", title: "Review (SME)", d: "Approve or correct the behaviours; expected level and frequency.", tags: ["js", "xp", "new"] },
-    { id: "s14", phase: "p1", no: "1.3", chip: "Done", title: "Sent to HR", d: "Confirmation and what happens next.", tags: ["js"] },
-    { id: "s22", phase: "p2", no: "2.1", chip: "Spec", title: "Review & publish spec", d: "Confirm only what needs a decision; publish the specification.", tags: ["xp", "new"] },
-    { id: "s23", phase: "p2", no: "2.2", chip: "Assessment", title: "Assessment & item bank", d: "AI drafts the items; review, optional SME check, publish.", tags: ["xp", "new"] }
+    { id: "s12", phase: "p1", no: "1.1", chip: "Interview", title: "Interview", d: "Interview bersama SME dan incumbent, plus Information Map.", tags: ["js", "xp"] },
+    { id: "s13", phase: "p1", no: "1.2", chip: "Review", title: "Review (PIC)", d: "PIC menyetujui atau mengoreksi hasil intake tim.", tags: ["js", "xp", "new"] },
+    { id: "s14", phase: "p1", no: "1.3", chip: "Done", title: "Terkirim ke HR", d: "Konfirmasi dan langkah selanjutnya.", tags: ["js"] },
+    { id: "s22", phase: "p2", no: "2.1", chip: "Spec", title: "Review hasil intake", d: "HR memvalidasi hasil intake semua orang, mencocokkan dengan library, lalu publish.", tags: ["xp", "new"] },
+    { id: "s23", phase: "p2", no: "2.2", chip: "Assessment", title: "Asesmen (opsional)", d: "AI menyusun butir; review, cek SME opsional, publish.", tags: ["xp", "new"] }
   ];
   function scr(id) { return SCREENS.filter(function (s) { return s.id === id; })[0]; }
   function idx(id) { return SCREENS.indexOf(scr(id)); }
@@ -1414,8 +1421,8 @@ div.lvrow .input{flex:1}
     s01: { who: "hr", goal: "HR membuat job baru. Di luar Kelola tidak ada job index, dan job baru belum punya aspek sama sekali: spesifikasi dibangun dari nol.", tags: [["js", "Seluruh halaman memakai komponen job-spec apa adanya"]], pts: ["Tombol <b>Update Specification</b> adalah pintu masuk flow baru.", "Spec yang sudah ada tampil sebagai kartu aspek dengan level, sehingga HR dan SME punya titik pembanding."] },
     s02: { who: "hr", goal: "HR cukup mengundang satu orang, misalnya manager, lewat email dengan batas waktu. Manager yang mengundang timnya dari dalam sesi.", tags: [["js", "Modal undangan"], ["new", "Satu undangan; tim diundang manager lewat link"], ["new", "Incumbent opsional; pertanyaannya berbeda dari SME"]], pts: ["HR tidak perlu tahu siapa saja yang akan ikut menjawab. Orang pertama yang diundang menjadi <b>PIC</b>: ia membagikan link tim dari dalam sesi (layar 1.1) dan mereview di akhir.", "SME menjawab apa yang dibutuhkan jabatan; incumbent menjawab apa yang sebenarnya dikerjakan sehari-hari. Karena itu pertanyaan interview keduanya berbeda.", "<b>Terbuka:</b> cara HR membandingkan jawaban SME dan incumbent belum dirancang di wireflow ini."] },
     s03: { who: "hr", goal: "HR memantau semua undangan (SME dan incumbent) lintas job. Setelah SME selesai, HR lanjut ke sinkronisasi library.", tags: [["js", "Daftar undangan"]], pts: ["Satu daftar untuk semua job; tiap undangan punya peran (SME · PIC, Incumbent, SME).", "Gunakan tombol simulasi untuk mengubah status Backend jadi selesai lalu lanjut ke 2.1.", "Untuk melihat sisi SME, klik <b>Open as Iqbal</b> (fase 1)."] },
-    s12: { who: "mgr", goal: "Interview bersama. HR hanya mengundang satu orang (manager); manager mengundang timnya lewat link, dan siapa pun yang membuka link langsung masuk ke sesi ini. Semua menjawab pertanyaan AI di satu kolom jawaban yang sama.", tags: [["js", "Pertanyaan AI, Information Map 7 target, dikte suara"], ["xp", "'Bantu saya dengan contoh', gerbang cukup-bukti"], ["new", "Jawaban bersama dengan kursor tiap orang, konfirmasi sebelum kirim, undang tim lewat link"]], pts: ["<b>Mulai terbuka.</b> Pertanyaan pertama meminta tim menceritakan pekerjaan saat ini: tugas, skill, dan tools. Semua menulis di kolom yang sama dengan kursor bernama; teks diberi warna menurut penulisnya.", "<b>AI menggali lewat konfirmasi.</b> Dari jawaban itu AI menyusun pilihan yang sudah dicentang: multi-select (pilih semua yang sesuai), single-select, dan opsi <b>Lainnya</b> untuk menulis sendiri. Centang terlihat semua orang beserta siapa yang memilih. Tiap pertanyaan terhubung ke target di Information Map; butir putus-putus berarti masih perlu dikonfirmasi.", "<b>Kirim jawaban</b> bisa dilakukan siapa saja, selalu lewat modal konfirmasi. <b>Invite team</b> membuka link tim. Orang yang menerima link cukup mengisi nama lalu masuk ke sesi yang sama, tanpa akun. Hanya manager yang diundang HR yang bisa menekan Draft Recommendations.", "Untuk mencoba: buka halaman ini di dua tab, salin link dari <b>Invite team</b> ke tab kedua, lalu tulis di kolom jawaban dari kedua tab."] },
-    s13: { who: "mgr", goal: "SME memeriksa behaviour yang diusulkan AI: benar atau perlu diubah. Itu unit terkecil yang disetujui SME.", tags: [["js", "Kartu, Approve / Correct, badge New"], ["new", "Behaviour sebagai unit review; aspek hanya pengelompokan usulan"], ["new", "Tangga level library (umum) untuk memilih level yang diharapkan, plus seberapa sering dipakai"]], pts: ["Daftar <b>Behaviours for this job</b> adalah yang disetujui SME dan bisa diedit. HR tidak mengubahnya, hanya memetakannya ke library.", "Pengelompokan ke aspek hanya usulan (<i>Suggested group</i>); HR memutuskan di 2.1.", "<b>Library levels</b>: deskripsi level bersifat umum dan sama untuk semua job yang memakai aspek ini. SME memilih level yang jadi standar jabatan ini.", "Arah dan prioritas diturunkan dari satu pertanyaan: seberapa sering dipakai.", "Tombol kirim aktif setelah semua kartu di-Approve atau Correct."] },
+    s12: { who: "mgr", goal: "Interview bersama. HR hanya mengundang satu orang (manager); manager mengundang timnya (SME lain dan incumbent) lewat link, dan siapa pun yang membuka link langsung masuk ke sesi ini. Semua menjawab pertanyaan AI di satu kolom jawaban yang sama.", tags: [["js", "Pertanyaan AI, Information Map 7 target, dikte suara"], ["xp", "'Bantu saya dengan contoh', gerbang cukup-bukti"], ["new", "Jawaban bersama dengan kursor tiap orang, konfirmasi sebelum kirim, undang tim lewat link"]], pts: ["<b>Mulai terbuka.</b> Pertanyaan pertama meminta tim menceritakan pekerjaan saat ini: tugas, skill, dan tools. Semua menulis di kolom yang sama dengan kursor bernama; teks diberi warna menurut penulisnya.", "<b>AI menggali lewat konfirmasi.</b> Dari jawaban itu AI menyusun pilihan yang sudah dicentang: multi-select (pilih semua yang sesuai), single-select, dan opsi <b>Lainnya</b> untuk menulis sendiri. Centang terlihat semua orang beserta siapa yang memilih. Tiap pertanyaan terhubung ke target di Information Map; butir putus-putus berarti masih perlu dikonfirmasi.", "<b>Kirim jawaban</b> bisa dilakukan siapa saja, selalu lewat modal konfirmasi. <b>Invite team</b> membuka link tim. Orang yang menerima link mengisi nama dan memilih peran (<b>SME</b> atau <b>Incumbent</b>), lalu masuk ke sesi yang sama tanpa akun. Peran ini terbawa sampai review HR di 2.1. Hanya manager yang diundang HR yang bisa menekan Susun rekomendasi.", "Untuk mencoba: buka halaman ini di dua tab, salin link dari <b>Undang tim</b> ke tab kedua, lalu tulis di kolom jawaban dari kedua tab."] },
+    s13: { who: "mgr", goal: "PIC (manager) memeriksa hasil intake gabungan tim: key behaviour, siapa yang menyebutnya, dan level dari tiap orang. Setujui atau koreksi, lalu kirim ke HR.", tags: [["js", "Kartu, Approve / Correct, badge New"], ["new", "Behaviour sebagai unit review; aspek hanya pengelompokan usulan"], ["new", "Tangga level library (umum) untuk memilih level yang diharapkan, plus seberapa sering dipakai"]], pts: ["Daftar <b>Key behaviour</b> adalah kata-kata tim sendiri dan bisa diedit. HR tidak mengubahnya; di 2.1 HR mencocokkannya ke core behaviour dan library.", "Tiap aspek menampilkan <b>level dari tiap orang</b> (SME dan incumbent), sama seperti yang dilihat HR di 2.1.", "<b>Deskripsi level</b>: deskripsi level bersifat umum dan sama untuk semua job yang memakai aspek ini. SME memilih level yang jadi standar jabatan ini.", "Arah dan prioritas diturunkan dari satu pertanyaan: seberapa sering dipakai.", "Tombol kirim aktif setelah semua kartu di-Approve atau Correct."] },
     s14: { who: "mgr", goal: "Penutup yang singkat dan jelas tentang apa yang terjadi berikutnya.", tags: [["js", "Kartu terima kasih"]], pts: ["SME hanya diminta lagi bila pemeriksaan butir (opsional, di 2.2) diaktifkan, atau bila HR butuh klarifikasi."] },
     s22: { who: "hr", goal: "HR mereview semua hasil intake (SME/manager dan incumbent), lalu memvalidasi dan memutuskan tiap aspek. AI menggabungkan jawaban semua orang jadi satu ringkasan.", tags: [["new", "Ringkasan AI: aspek baru, update level, atau tidak berubah"], ["new", "Lihat jawaban per orang kapan saja"], ["new", "Upload library opsional untuk mencocokkan: gabung atau buat baru"]], pts: ["Awalnya ada ajakan upload library (opsional). Tanpa library, semua aspek dianggap baru.", "Tiap aspek berupa accordion: ringkasan AI, level dari tiap orang, kecocokan library, key behaviour dan core behaviour.", "HR memutuskan: <b>Setujui</b> atau <b>Tolak</b>. Jika mirip library, pilih Gabung atau Buat baru dulu.", "Setelah publish, pemetaan ke asesmen (2.2) bersifat opsional dan tidak harus sekaligus."] },
     s23: { who: "hr", goal: "AI memilih metode dan menyusun butir untuk tiap aspek. HR atau konsultan meninjau, memilih apakah SME ikut memeriksa, lalu menerbitkan bank butir.", tags: [["xp", "Likert, SJT, BARS, pedoman skor, jejak ke perilaku sumber (Langkah 5)"], ["new", "Default dari AI; pengecualian saja yang perlu perhatian"], ["new", "SME check menjadi opsi (toggle), bukan layar sendiri"], ["new", "Dokumen keluaran muncul setelah terbit"]], pts: ["Pelaku: HR dan/atau konsultan. Disarankan konsultan karena merancang asesmen butuh keahlian khusus; kalau dirancang sendiri, kualitas desain menjadi tanggung jawab perusahaan.", "Aspek utama (Main) wajib punya minimal satu butir skenario; aspek yang belum punya diberi tanda dan memblokir terbit.", "<b>Accept all AI drafts</b> menyetujui semua butir sekaligus; buka satu aspek untuk mengedit atau regenerate.", "<b>Technical check by the SME</b> bersifat opsional. Bila dinyalakan, bank butir terbit setelah SME memverifikasi (di prototipe disimulasikan).", "Setelah terbit, tiga dokumen keluaran (kamus, kisi-kisi, bank butir) bisa diunduh."] }
@@ -1571,13 +1578,13 @@ div.lvrow .input{flex:1}
      (always after a confirmation modal). Transport: /events + /send (server.js) or BroadcastChannel. */
   var PALETTE = ["#00875a", "#6741d9", "#c2255c", "#e8590c", "#0b7285", "#a61e4d"];
   var TARGETS = [
-    { k: "Main Tasks", ic: "briefcase" },
-    { k: "Skills & Knowledge", ic: "award" },
-    { k: "Tools & Tech", ic: "code" },
-    { k: "Depth & Frequency", ic: "scale" },
-    { k: "Goals & Expected Results", ic: "flag" },
-    { k: "Critical Situations", ic: "flame" },
-    { k: "Strong vs Weak Performers", ic: "compare" }
+    { k: "Tugas utama", ic: "briefcase" },
+    { k: "Skill & pengetahuan", ic: "award" },
+    { k: "Tools & teknologi", ic: "code" },
+    { k: "Kedalaman & frekuensi", ic: "scale" },
+    { k: "Tujuan & hasil yang diharapkan", ic: "flag" },
+    { k: "Situasi kritis", ic: "flame" },
+    { k: "Pembeda kinerja kuat vs lemah", ic: "compare" }
   ];
   var NQ = 10;
   var QTGT = { 0: [0, 1, 2], 1: [0], 2: [3], 3: [1], 4: [2], 5: [3], 6: [4], 7: [5], 8: [6], 9: [] };
@@ -1607,7 +1614,8 @@ div.lvrow .input{flex:1}
   function peerIds() { var now = Date.now(); return Object.keys(LV.peers).filter(function (k) { return now - LV.peers[k] < 9000; }).sort(); }
   function amHost() { return LV.me && [LV.me.id].concat(peerIds()).sort()[0] === LV.me.id; }
   function isOwner() { return !!LV.me && LV.me.r === "owner"; }
-  function profile() { return LV.me ? { n: LV.me.n, c: LV.me.c, r: LV.me.r } : null; }
+  function profile() { return LV.me ? { n: LV.me.n, c: LV.me.c, r: LV.me.r, ro: LV.me.ro } : null; }
+  function roleOf(id) { var p = person(id); return p.r === "owner" ? "Manager" : p.ro === "Incumbent" ? "Incumbent" : "SME"; }
   function rle(au) { var out = [], i = 0; while (i < au.length) { var j = i; while (j < au.length && au[j] === au[i]) j++; out.push([au[i], j - i]); i = j; } return out; }
   function unrle(r, len) { var au = []; (r || []).forEach(function (x) { for (var i = 0; i < x[1] && au.length < len; i++) au.push(String(x[0])); }); while (au.length < len) au.push(""); return au; }
   function summ(t, n) { t = String(t || "").replace(/\s+/g, " ").trim(); n = n || 90; return t.length > n ? t.slice(0, n - 1) + "…" : t; }
@@ -1837,7 +1845,7 @@ div.lvrow .input{flex:1}
     recv: function (m) {
       if (!m || m.cid === CO.cid || typeof m.cid !== "string") return;
       var before = peerIds().join(), need = false;
-      if (m.t !== "bye" && m.w && m.w.n) { LV.people[m.cid] = { n: String(m.w.n).slice(0, 40), c: /^#[0-9a-f]{6}$/i.test(m.w.c) ? m.w.c : "#868e96", r: m.w.r === "owner" ? "owner" : "member" }; LV.peers[m.cid] = Date.now(); }
+      if (m.t !== "bye" && m.w && m.w.n) { LV.people[m.cid] = { n: String(m.w.n).slice(0, 40), c: /^#[0-9a-f]{6}$/i.test(m.w.c) ? m.w.c : "#868e96", r: m.w.r === "owner" ? "owner" : "member", ro: m.w.ro === "Incumbent" ? "Incumbent" : "SME" }; LV.peers[m.cid] = Date.now(); }
       switch (m.t) {
         case "hello": ensureSel(); CO.send({ t: "sync", to: m.cid, qa: LV.qa.map(pack), dqn: LV.qa.length, dtext: LV.draft.text, dau: rle(LV.draft.au), dsel: LV.sel, doth: LV.other, people: LV.people }); break;
         case "sync":
@@ -1893,7 +1901,7 @@ div.lvrow .input{flex:1}
       if (!/^[a-z0-9_-]{1,32}$/.test(rm)) { rm = newRoomId(); sp.set("room", rm); try { history.replaceState(null, "", location.pathname + "?" + sp.toString() + location.hash); } catch (x) {} }
       LV.room = rm;
       if (sp.get("join")) LV.modal = "join";
-      else LV.me = { id: CO.cid, n: "Iqbal Maulana", c: "#016699", r: "owner" };
+      else LV.me = { id: CO.cid, n: "Iqbal Maulana", c: "#016699", r: "owner", ro: "Manager" };
       LV.people[CO.cid] = LV.me || { n: "", c: "#868e96", r: "member" };
       if (location.protocol === "file:" || !window.EventSource) return CO.useBC();
       var es = new EventSource("/events?room=" + LV.room), t = setTimeout(function () { if (!CO.on) { es.close(); CO.useBC(); } }, 2500);
@@ -1908,25 +1916,26 @@ div.lvrow .input{flex:1}
   function modalHtml() {
     var me = LV.me, link = joinLink();
     if (LV.modal === "join") {
-      return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:460px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Join the interview</h2><p class="sub" style="margin:4px 0 0">Your manager invited you to answer together for <b>Backend Engineer</b>.</p></div></div>' +
-        '<div class="modal-body"><div><label class="lbl" for="joinName">Your name</label><input class="input" id="joinName" placeholder="e.g. Rina Kusuma" maxlength="40" autocomplete="off"><p class="sub" style="margin-top:4px">Shown next to your cursor and on everything you write. No account needed.</p></div></div>' +
-        '<div class="modal-foot"><button type="button" class="btn primary" data-act="join">' + I("arrow-right", "sm") + "Join session</button></div></div></div>";
+      return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:460px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Gabung ke interview</h2><p class="sub" style="margin:4px 0 0">Kamu diundang untuk menjawab bersama tentang pekerjaan <b>Backend Engineer</b>.</p></div></div>' +
+        '<div class="modal-body"><div><label class="lbl" for="joinName">Nama kamu</label><input class="input" id="joinName" placeholder="mis. Rina Kusuma" maxlength="40" autocomplete="off"><p class="sub" style="margin-top:4px">Tampil di samping kursor dan di semua yang kamu tulis. Tidak perlu akun.</p></div>' +
+        '<div><label class="lbl">Peran kamu</label><span class="seg sm">' + [["SME", "SME · paham pekerjaan ini"], ["Incumbent", "Incumbent · sedang menjalankan jabatan ini"]].map(function (o) { return '<button type="button" data-act="jrole" data-v="' + o[0] + '" aria-pressed="' + ((LV.jr || "SME") === o[0]) + '">' + o[1] + "</button>"; }).join("") + '</span><p class="sub" style="margin-top:4px">Dipakai HR untuk membedakan jawaban SME dan incumbent saat review.</p></div></div>' +
+        '<div class="modal-foot"><button type="button" class="btn primary" data-act="join">' + I("arrow-right", "sm") + "Gabung</button></div></div></div>";
     }
     if (LV.modal === "invite") {
       var local = /^(localhost|127\.|\[::1\])/.test(location.hostname), others = peerIds();
-      return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:520px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Invite your team</h2><p class="sub" style="margin:4px 0 0">HR invited only you. Anyone you share this link with joins this same session and answers together with you.</p></div><button type="button" class="ghost-icon" data-act="modal-close" aria-label="Close">' + I("x", "lg") + "</button></div>" +
-        '<div class="modal-body"><div><label class="lbl">Team link</label><div class="row" style="gap:8px"><input class="input" readonly value="' + esc(link) + '" aria-label="Team link"><button type="button" class="btn primary" data-act="copy-link">' + I("copy", "sm") + "Copy</button></div>" +
-        (local ? '<p class="sub" style="margin-top:6px;color:var(--s8)">' + I("alert", "sm") + " You opened this through localhost, so the link only works on this computer. Open the page through the public address first.</p>" : "") + "</div>" +
-        '<div><label class="lbl">Or send it by email <span class="opt">optional</span></label><div class="row" style="gap:8px"><input class="input" id="inviteMail" placeholder="name@company.co.id"><button type="button" class="btn outline" data-act="send-invite">' + I("send", "sm") + "Send</button></div></div>" +
-        '<div><p class="cap" style="margin-bottom:6px">In this session (' + (1 + others.length) + ")</p><div class=\"row\" style=\"gap:8px;flex-wrap:wrap\">" + [me.id].concat(others).map(function (id) { return '<span class="pchip">' + pav(id, true) + "<b>" + esc(first(person(id).n)) + "</b>" + (person(id).r === "owner" ? '<em>Manager</em>' : "") + "</span>"; }).join("") + "</div></div></div>" +
-        '<div class="modal-foot"><button type="button" class="btn subtle" data-act="newroom">Prototype: start a fresh session</button><button type="button" class="btn gray" data-act="modal-close">Done</button></div></div></div>';
+      return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:520px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Undang tim kamu</h2><p class="sub" style="margin:4px 0 0">HR hanya mengundang kamu. Siapa pun yang menerima link ini, SME maupun incumbent, masuk ke sesi yang sama dan menjawab bersama kamu.</p></div><button type="button" class="ghost-icon" data-act="modal-close" aria-label="Close">' + I("x", "lg") + "</button></div>" +
+        '<div class="modal-body"><div><label class="lbl">Link tim</label><div class="row" style="gap:8px"><input class="input" readonly value="' + esc(link) + '" aria-label="Link tim"><button type="button" class="btn primary" data-act="copy-link">' + I("copy", "sm") + "Salin</button></div>" +
+        (local ? '<p class="sub" style="margin-top:6px;color:var(--s8)">' + I("alert", "sm") + " Halaman ini dibuka lewat localhost, jadi link hanya berfungsi di komputer ini. Buka dulu lewat alamat publik.</p>" : "") + "</div>" +
+        '<div><label class="lbl">Atau kirim lewat email <span class="opt">opsional</span></label><div class="row" style="gap:8px"><input class="input" id="inviteMail" placeholder="nama@perusahaan.co.id"><button type="button" class="btn outline" data-act="send-invite">' + I("send", "sm") + "Kirim</button></div></div>" +
+        '<div><p class="cap" style="margin-bottom:6px">Di sesi ini (' + (1 + others.length) + ")</p><div class=\"row\" style=\"gap:8px;flex-wrap:wrap\">" + [me.id].concat(others).map(function (id) { return '<span class="pchip">' + pav(id, true) + "<b>" + esc(first(person(id).n)) + "</b><em>" + roleOf(id) + "</em></span>"; }).join("") + "</div></div></div>" +
+        '<div class="modal-foot"><button type="button" class="btn subtle" data-act="newroom">Prototipe: mulai sesi baru</button><button type="button" class="btn gray" data-act="modal-close">Selesai</button></div></div></div>';
     }
     if (LV.modal === "confirm") {
       var q = question(LV.qa.length);
-      return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:520px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Submit this answer?</h2><p class="sub" style="margin:4px 0 0">Once submitted, the answer is locked and the AI uses it for the next question.</p></div><button type="button" class="ghost-icon" data-act="cf-no" aria-label="Close">' + I("x", "lg") + "</button></div>" +
-        '<div class="modal-body"><p class="sub" style="margin:0"><b style="color:var(--n9)">' + esc(q.prompt) + '</b></p><div class="cf-preview runs-box">' + previewHtml(q) + '</div><p class="sub" style="margin:0">From <span class="cf-by"></span></p>' +
-        '<div class="alert">' + I("alert") + '<div class="grow">Anyone in this session can submit, so check that your teammates are done. What you see above stays live until you confirm.</div></div></div>' +
-        '<div class="modal-foot"><button type="button" class="btn gray" data-act="cf-no">Keep editing</button><button type="button" class="btn primary" data-act="cf-yes">' + I("send", "sm") + "Yes, submit answer</button></div></div></div>";
+      return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:520px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Kirim jawaban ini?</h2><p class="sub" style="margin:4px 0 0">Setelah dikirim, jawaban dikunci dan AI memakainya untuk pertanyaan berikutnya.</p></div><button type="button" class="ghost-icon" data-act="cf-no" aria-label="Close">' + I("x", "lg") + "</button></div>" +
+        '<div class="modal-body"><p class="sub" style="margin:0"><b style="color:var(--n9)">' + esc(q.prompt) + '</b></p><div class="cf-preview runs-box">' + previewHtml(q) + '</div><p class="sub" style="margin:0">Dari <span class="cf-by"></span></p>' +
+        '<div class="alert">' + I("alert") + '<div class="grow">Siapa pun di sesi ini bisa mengirim, jadi pastikan rekanmu sudah selesai. Yang terlihat di atas tetap live sampai kamu konfirmasi.</div></div></div>' +
+        '<div class="modal-foot"><button type="button" class="btn gray" data-act="cf-no">Lanjut menulis</button><button type="button" class="btn primary" data-act="cf-yes">' + I("send", "sm") + "Ya, kirim jawaban</button></div></div></div>";
     }
     return "";
   }
@@ -1942,8 +1951,8 @@ div.lvrow .input{flex:1}
     return '<div class="opts" role="group" aria-label="' + esc(q.prompt) + '">' + rows + oth + "</div>";
   }
   function ansHtml(e) {
-    if (e.skipped) return '<p class="aa muted">Skipped.</p>';
-    if (e.kind === "open") return '<p class="aa">' + runsHtml(e.text, e.au) + '</p><p class="sub" style="margin:6px 0 0">Written by ' + by(contribs(e.au)) + "</p>";
+    if (e.skipped) return '<p class="aa muted">Dilewati.</p>';
+    if (e.kind === "open") return '<p class="aa">' + runsHtml(e.text, e.au) + '</p><p class="sub" style="margin:6px 0 0">Ditulis oleh ' + by(contribs(e.au)) + "</p>";
     var all = e.picks.concat(e.oth ? [e.oth] : []);
     return '<div class="apicks">' + all.map(function (x) { return '<span class="apick">' + esc(x.t) + " " + by([x.a]) + "</span>"; }).join("") + "</div>";
   }
@@ -1952,61 +1961,61 @@ div.lvrow .input{flex:1}
     var me = LV.me, n = LV.qa.length, q = n < NQ ? question(n) : null, others = peerIds(), now = Date.now();
     var live = slotsLive(), cov = live.filter(function (s) { return s.st === "full"; }).length, owner = isOwner();
     var online = me ? [me.id].concat(others) : others;
-    var people = online.slice(0, 6).map(function (id) { return '<span class="pchip">' + pav(id, true) + "<b>" + esc(first(person(id).n)) + "</b>" + (id === (me && me.id) ? "<em>You</em>" : person(id).r === "owner" ? "<em>Manager</em>" : "") + "</span>"; }).join("") + (online.length > 6 ? '<span class="sub">+' + (online.length - 6) + "</span>" : "");
-    var head = '<section class="card lv-head"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Step 1 · Interview</p><h1 class="h1" style="margin-top:4px">Backend Engineer</h1><p class="sub" style="margin:4px 0 0">One shared answer per question: answer together, submit once.</p></div>' +
-      '<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">' + people + '<button type="button" class="btn outline" data-act="invite"' + (me ? "" : " disabled") + ">" + I("users", "sm") + "Invite team</button></div></div>" +
-      '<div class="qprog" role="progressbar" aria-valuemin="0" aria-valuemax="' + NQ + '" aria-valuenow="' + n + '"><i style="width:' + Math.round(n / NQ * 100) + '%"></i></div><p class="sub" style="margin:6px 0 0">' + (q ? "Question " + (n + 1) + " of " + NQ + " · each question fills a target in the Information Map" : "All " + NQ + " questions answered") + "</p>" +
-      (me && !others.length && !n ? '<div class="alert info" style="margin-top:12px">' + I("info") + '<div class="grow"><b>Only you are here so far.</b> HR invited you; invite the people who know this job best so you can answer together.</div><button type="button" class="btn outline sm" data-act="invite">Invite team</button></div>' : "") + "</section>";
+    var people = online.slice(0, 6).map(function (id) { return '<span class="pchip">' + pav(id, true) + "<b>" + esc(first(person(id).n)) + "</b>" + "<em>" + (id === (me && me.id) ? "Kamu · " : "") + roleOf(id) + "</em>" + "</span>"; }).join("") + (online.length > 6 ? '<span class="sub">+' + (online.length - 6) + "</span>" : "");
+    var head = '<section class="card lv-head"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 1 · Interview</p><h1 class="h1" style="margin-top:4px">Backend Engineer</h1><p class="sub" style="margin:4px 0 0">Satu jawaban bersama per pertanyaan: SME dan incumbent menjawab bareng, kirim sekali.</p></div>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">' + people + '<button type="button" class="btn outline" data-act="invite"' + (me ? "" : " disabled") + ">" + I("users", "sm") + "Undang tim</button></div></div>" +
+      '<div class="qprog" role="progressbar" aria-valuemin="0" aria-valuemax="' + NQ + '" aria-valuenow="' + n + '"><i style="width:' + Math.round(n / NQ * 100) + '%"></i></div><p class="sub" style="margin:6px 0 0">' + (q ? "Pertanyaan " + (n + 1) + " dari " + NQ + " · tiap pertanyaan mengisi satu target di Information Map" : "Semua " + NQ + " pertanyaan terjawab") + "</p>" +
+      (me && !others.length && !n ? '<div class="alert info" style="margin-top:12px">' + I("info") + '<div class="grow"><b>Baru kamu di sini.</b> HR mengundang kamu; undang SME atau incumbent yang paling paham pekerjaan ini supaya bisa menjawab bersama.</div><button type="button" class="btn outline sm" data-act="invite">Undang tim</button></div>' : "") + "</section>";
     var conf = Object.keys(LV.confirming).filter(function (k) { return k !== (me && me.id) && now - LV.confirming[k] < 60000 && LV.peers[k]; });
     var card = "";
     if (LV.digging) {
       var last = LV.qa[LV.qa.length - 1];
-      card = '<section class="card qcard"><div class="digging"><span class="spin">' + I("loader") + '</span><div><h2 class="h2" style="margin:0">AI is reading the answer…</h2><p class="sub" style="margin:4px 0 0">Submitted by ' + esc(person(last.sb).n) + ". Updating the Information Map and preparing the next question.</p></div></div></section>";
+      card = '<section class="card qcard"><div class="digging"><span class="spin">' + I("loader") + '</span><div><h2 class="h2" style="margin:0">AI sedang membaca jawaban…</h2><p class="sub" style="margin:4px 0 0">Dikirim oleh ' + esc(person(last.sb).n) + ". Information Map diperbarui dan pertanyaan berikutnya disiapkan.</p></div></div></section>";
     } else if (q) {
-      var kindBadge = q.kind === "multi" ? "Pick all that apply" : q.kind === "single" ? "Pick one" : "Write your answer";
-      var tg = q.targets.length ? q.targets.map(function (i) { return TARGETS[i].k; }).join(" · ") : "Final check";
-      var ex = q.kind === "open" && LV.example && EX[n] ? '<div class="example-bubble exbox"><div class="probe-tag">' + I("bulb", "sm") + "AI example · edit it after adding</div>“" + esc(EX[n]) + '”<div class="row" style="margin-top:8px"><button type="button" class="btn subtle" data-act="use-example">' + I("plus", "sm") + "Add to the shared answer</button></div></div>" : "";
+      var kindBadge = q.kind === "multi" ? "Pilih semua yang sesuai" : q.kind === "single" ? "Pilih satu" : "Tulis jawaban";
+      var tg = q.targets.length ? q.targets.map(function (i) { return TARGETS[i].k; }).join(" · ") : "Cek akhir";
+      var ex = q.kind === "open" && LV.example && EX[n] ? '<div class="example-bubble exbox"><div class="probe-tag">' + I("bulb", "sm") + "Contoh dari AI · bisa diedit setelah ditambahkan</div>“" + esc(EX[n]) + '”<div class="row" style="margin-top:8px"><button type="button" class="btn subtle" data-act="use-example">' + I("plus", "sm") + "Tambahkan ke jawaban bersama</button></div></div>" : "";
       var body;
       if (q.kind === "open") {
-        body = '<label class="lbl" style="margin-top:14px" for="ans">Shared answer <span class="opt">everyone here writes in the same box and sees each other\'s cursor</span></label>' +
-          '<div class="edwrap"><textarea id="ans" class="ed" placeholder="Write in your own words. Your teammates see what you type.">' + esc(LV.draft.text) + '</textarea><div class="carets"></div></div>' +
+        body = '<label class="lbl" style="margin-top:14px" for="ans">Jawaban bersama <span class="opt">semua menulis di kotak yang sama dan melihat kursor masing-masing</span></label>' +
+          '<div class="edwrap"><textarea id="ans" class="ed" placeholder="Tulis dengan kata-kata sendiri. Rekanmu melihat yang kamu ketik.">' + esc(LV.draft.text) + '</textarea><div class="carets"></div></div>' +
           '<div class="contribs" aria-live="polite"></div>' + (n === 0 ? '<div class="hints" id="hints"></div>' : "") + ex;
       } else {
-        body = '<div style="margin-top:14px">' + optsHtml(q) + '</div><p class="sub" style="margin:10px 0 0">Everyone sees the same ticks. Whoever ticks an option is shown next to it.</p>';
+        body = '<div style="margin-top:14px">' + optsHtml(q) + '</div><p class="sub" style="margin:10px 0 0">Semua melihat centang yang sama. Nama yang mencentang tampil di sampingnya.</p>';
       }
-      card = '<section class="card qcard"><div class="qmeta"><span class="probe-tag" style="margin:0">' + I(q.targets.length ? TARGETS[q.targets[0]].ic : "check-circle", "sm") + "Exploring: " + esc(tg) + '</span><span class="badge' + (q.kind === "open" ? "" : " gray") + '">' + kindBadge + "</span></div>" +
+      card = '<section class="card qcard"><div class="qmeta"><span class="probe-tag" style="margin:0">' + I(q.targets.length ? TARGETS[q.targets[0]].ic : "check-circle", "sm") + "Menggali: " + esc(tg) + '</span><span class="badge' + (q.kind === "open" ? "" : " gray") + '">' + kindBadge + "</span></div>" +
         '<h2 class="qtext">' + esc(q.prompt) + '</h2><p class="sub" style="margin:6px 0 0">' + esc(q.sub) + "</p>" +
-        (conf.length ? '<div class="alert info" style="margin-top:12px">' + I("info") + '<div class="grow">' + conf.map(function (k) { return esc(first(person(k).n)); }).join(", ") + " is reviewing the answer to submit it.</div></div>" : "") + body +
-        '<div class="row qactions">' + (q.kind === "open" ? '<button type="button" class="btn gray sm" data-x="1">' + I("mic", "sm") + 'Voice Dictation</button>' + (EX[n] ? '<button type="button" class="btn subtle" data-act="example">' + I("bulb", "sm") + "Help me with an example</button>" : "") : "") + (n > 0 ? '<button type="button" class="btn subtle" data-act="skip">Skip this question</button>' : "") +
-        '<span class="push"><button type="button" class="btn primary" data-act="cf-open"' + (canSubmit() ? "" : " disabled") + ">" + I("send", "sm") + "Submit answer</button></span></div>" +
-        '<p class="sub" style="margin:8px 0 0">Anyone in this session can submit. You will be asked to confirm first.</p></section>';
+        (conf.length ? '<div class="alert info" style="margin-top:12px">' + I("info") + '<div class="grow">' + conf.map(function (k) { return esc(first(person(k).n)); }).join(", ") + " sedang meninjau jawaban untuk dikirim.</div></div>" : "") + body +
+        '<div class="row qactions">' + (q.kind === "open" ? '<button type="button" class="btn gray sm" data-x="1">' + I("mic", "sm") + 'Dikte suara</button>' + (EX[n] ? '<button type="button" class="btn subtle" data-act="example">' + I("bulb", "sm") + "Bantu dengan contoh</button>" : "") : "") + (n > 0 ? '<button type="button" class="btn subtle" data-act="skip">Lewati pertanyaan</button>' : "") +
+        '<span class="push"><button type="button" class="btn primary" data-act="cf-open"' + (canSubmit() ? "" : " disabled") + ">" + I("send", "sm") + "Kirim jawaban</button></span></div>" +
+        '<p class="sub" style="margin:8px 0 0">Siapa pun di sesi ini bisa mengirim. Akan ada konfirmasi dulu.</p></section>';
     } else {
-      card = '<section class="card qcard ok-card"><span class="tile" style="background:var(--ok1);color:var(--ok5)">' + I("check-circle", "lg") + '</span><div class="min0"><h2 class="h2" style="margin:0">All questions answered</h2><p class="sub" style="margin:4px 0 0">' + (owner ? "You can now draft recommendations from the Information Map." : "The manager can now draft recommendations from the Information Map.") + "</p></div></section>";
+      card = '<section class="card qcard ok-card"><span class="tile" style="background:var(--ok1);color:var(--ok5)">' + I("check-circle", "lg") + '</span><div class="min0"><h2 class="h2" style="margin:0">Semua pertanyaan terjawab</h2><p class="sub" style="margin:4px 0 0">' + (owner ? "Sekarang kamu bisa menyusun rekomendasi dari Information Map." : "Manager sekarang bisa menyusun rekomendasi dari Information Map.") + "</p></div></section>";
     }
     var done = LV.qa.slice().reverse().map(function (e) {
-      var qq = question(e.n), tgl = QTGT[e.n].length ? QTGT[e.n].map(function (i) { return TARGETS[i].k; }).join(" · ") : "Final check";
+      var qq = question(e.n), tgl = QTGT[e.n].length ? QTGT[e.n].map(function (i) { return TARGETS[i].k; }).join(" · ") : "Cek akhir";
       var cnt = e.ready && !e.skipped ? (e.n === 0 ? infer(e).length : e.kind === "open" ? sentences(e).length : e.picks.length + (e.oth ? 1 : 0)) : 0;
-      return '<article class="card acard"><div class="between" style="gap:10px;flex-wrap:wrap"><span class="probe-tag" style="margin:0">' + I(QTGT[e.n].length ? TARGETS[QTGT[e.n][0]].ic : "check-circle", "sm") + esc(tgl) + '</span><span class="sub">' + clock(e.ts) + " · submitted by " + esc(first(person(e.sb).n)) + "</span></div>" +
+      return '<article class="card acard"><div class="between" style="gap:10px;flex-wrap:wrap"><span class="probe-tag" style="margin:0">' + I(QTGT[e.n].length ? TARGETS[QTGT[e.n][0]].ic : "check-circle", "sm") + esc(tgl) + '</span><span class="sub">' + clock(e.ts) + " · dikirim oleh " + esc(first(person(e.sb).n)) + "</span></div>" +
         '<p class="aq">' + esc(qq.prompt) + "</p>" + ansHtml(e) +
-        (e.skipped ? "" : '<div class="aitems"><span class="cap">' + (e.ready ? "AI added " + cnt + " " + (e.n === 0 ? "items to the map, to be confirmed" : "confirmed items to the map") : "AI is reading…") + "</span></div>") + "</article>";
+        (e.skipped ? "" : '<div class="aitems"><span class="cap">' + (e.ready ? "AI menambahkan " + cnt + " " + (e.n === 0 ? "item ke map, perlu dikonfirmasi" : "item terkonfirmasi ke map") : "AI sedang membaca…") + "</span></div>") + "</article>";
     }).join("");
-    var main = '<div class="stack">' + head + card + (LV.qa.length ? '<h2 class="h2" style="margin-top:4px">' + I("check-circle") + "Answered (" + LV.qa.length + ")</h2>" + done : "") + "</div>";
+    var main = '<div class="stack">' + head + card + (LV.qa.length ? '<h2 class="h2" style="margin-top:4px">' + I("check-circle") + "Terjawab (" + LV.qa.length + ")</h2>" + done : "") + "</div>";
     var slots = live.map(function (s) {
       var ic = s.st === "full" ? "check-circle" : s.st === "partial" ? "circle-dashed" : "circle";
-      var lis = s.items.map(function (x) { return "<li" + (x.inf ? ' class="inf"' : "") + (LV.fresh === x.e ? ' data-new="1"' : "") + ">" + esc(x.t) + (x.a.length ? " " + by(x.a) : "") + (x.inf ? '<em class="inf-tag">to confirm</em>' : "") + "</li>"; }).join("");
-      var note = s.now && !LV.digging ? '<p class="empty-note waiting"><span class="livedot"></span>Being asked now</p>' : '<p class="empty-note">' + (s.asked ? "Waiting for confirmation" : "Not asked yet") + "</p>";
-      return '<li class="slot" data-s="' + s.st + '"><div class="slot-head"><span class="slot-ico">' + I(ic, "sm") + '</span><span class="slot-name">' + esc(s.T.k) + "</span>" + (s.st === "partial" ? '<span class="badge orange">To confirm</span>' : "") + "</div>" + (lis ? "<ul>" + lis + "</ul>" : note) + "</li>";
+      var lis = s.items.map(function (x) { return "<li" + (x.inf ? ' class="inf"' : "") + (LV.fresh === x.e ? ' data-new="1"' : "") + ">" + esc(x.t) + (x.a.length ? " " + by(x.a) : "") + (x.inf ? '<em class="inf-tag">perlu konfirmasi</em>' : "") + "</li>"; }).join("");
+      var note = s.now && !LV.digging ? '<p class="empty-note waiting"><span class="livedot"></span>Sedang ditanyakan</p>' : '<p class="empty-note">' + (s.asked ? "Menunggu konfirmasi" : "Belum ditanyakan") + "</p>";
+      return '<li class="slot" data-s="' + s.st + '"><div class="slot-head"><span class="slot-ico">' + I(ic, "sm") + '</span><span class="slot-name">' + esc(s.T.k) + "</span>" + (s.st === "partial" ? '<span class="badge orange">Perlu konfirmasi</span>' : "") + "</div>" + (lis ? "<ul>" + lis + "</ul>" : note) + "</li>";
     }).join("");
     var gaps = live.filter(function (s) { return s.st !== "full"; }).map(function (s) { return esc(s.T.k); });
     var canDraft = owner && LV.qa.some(function (e) { return e.ready && !e.skipped; });
     var action = ui.confirm
-      ? '<div class="confirm"><b class="t">' + gaps.length + ' targets are not fully covered:</b> ' + gaps.join(", ") + '. Recommendations for these will be more generic.<div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="btn gray sm" data-act="keep">Keep Exploring</button><button type="button" class="btn primary sm" data-go="s13">Draft Anyway</button></div></div>'
-      : '<button type="button" class="btn primary block" style="margin-top:14px" data-act="draft"' + (canDraft ? "" : " disabled") + ">" + I("sparkles", "sm") + 'Draft Recommendations</button><p class="sub" style="margin:8px 0 0">' + (!owner ? "Only the manager HR invited can draft." : canDraft ? "Your teammates get notified when you draft." : "Available after the first submitted answer.") + "</p>";
-    var how = '<details class="more" style="margin-top:12px"><summary>' + I("chevron-right", "sm") + "How the AI digs</summary><ul class=\"whenai\"><li><b>Starts open.</b> You describe the job in your own words: tasks, skills, tools.</li><li><b>Then confirms.</b> Tick-box questions built from what you wrote: pick all that apply, pick one, or “Lainnya” to write your own.</li><li><b>Each question has a target</b> in the Information Map. A target turns green once its question is answered.</li><li><b>Dashed items</b> are what the AI inferred from your text; they become solid when confirmed.</li><li><b>You can skip</b> any question after the first.</li></ul></details>";
-    var map = '<aside class="card mapping"><div class="between"><h2 class="h2">' + I("list-check") + 'Information Map</h2><span class="sub num"><b class="t" style="color:var(--n9)">' + cov + "</b> of " + TARGETS.length + " covered</span></div>" +
-      '<p class="sub live-line"><span class="livedot"></span>' + (LV.qa.length ? "Live · every item shows who gave it" : "Empty · fills in after the first submitted answer") + "</p>" +
+      ? '<div class="confirm"><b class="t">' + gaps.length + ' target belum terisi penuh:</b> ' + gaps.join(", ") + '. Rekomendasi untuk target ini akan lebih umum.<div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="btn gray sm" data-act="keep">Lanjut menggali</button><button type="button" class="btn primary sm" data-go="s13">Tetap susun</button></div></div>'
+      : '<button type="button" class="btn primary block" style="margin-top:14px" data-act="draft"' + (canDraft ? "" : " disabled") + ">" + I("sparkles", "sm") + 'Susun rekomendasi</button><p class="sub" style="margin:8px 0 0">' + (!owner ? "Hanya manager yang diundang HR yang bisa menyusun." : canDraft ? "Rekanmu akan diberi tahu saat kamu menyusun." : "Tersedia setelah jawaban pertama dikirim.") + "</p>";
+    var how = '<details class="more" style="margin-top:12px"><summary>' + I("chevron-right", "sm") + "Cara AI menggali</summary><ul class=\"whenai\"><li><b>Mulai terbuka.</b> Ceritakan pekerjaan dengan kata-kata sendiri: tugas, skill, tools.</li><li><b>Lalu mengonfirmasi.</b> Pertanyaan centang dibuat dari jawabanmu: pilih semua yang sesuai, pilih satu, atau “Lainnya” untuk menulis sendiri.</li><li><b>Tiap pertanyaan punya target</b> di Information Map. Target jadi hijau setelah pertanyaannya terjawab.</li><li><b>Item bergaris putus</b> adalah tebakan AI dari jawabanmu; jadi solid setelah dikonfirmasi.</li><li><b>Boleh dilewati</b> untuk pertanyaan setelah yang pertama.</li></ul></details>";
+    var map = '<aside class="card mapping"><div class="between"><h2 class="h2">' + I("list-check") + 'Information Map</h2><span class="sub num"><b class="t" style="color:var(--n9)">' + cov + "</b> dari " + TARGETS.length + " terisi</span></div>" +
+      '<p class="sub live-line"><span class="livedot"></span>' + (LV.qa.length ? "Live · tiap item menunjukkan siapa yang memberi" : "Kosong · terisi setelah jawaban pertama dikirim") + "</p>" +
       '<ul class="slots" style="margin-top:6px">' + slots + "</ul>" + action + how +
-      '<p class="sub" style="margin:12px 0 0;border-top:1px solid var(--n2);padding-top:10px">' + (CO.on ? (others.length ? "Live with " + others.map(function (k) { return esc(first(person(k).n)); }).join(", ") + "." : "Connected. Waiting for teammates to join.") : "Not connected to the live server.") + " Prototype: the AI’s questions are scripted and options come from keyword matching on your text.</p></aside>";
+      '<p class="sub" style="margin:12px 0 0;border-top:1px solid var(--n2);padding-top:10px">' + (CO.on ? (others.length ? "Live bersama " + others.map(function (k) { return esc(first(person(k).n)); }).join(", ") + "." : "Terhubung. Menunggu rekan bergabung.") : "Tidak terhubung ke server live.") + " Prototipe: pertanyaan AI sudah ditulis sebelumnya dan pilihan diambil dari kata kunci di jawabanmu.</p></aside>";
     return stepper(STEPS1, 1) + '<div class="stack"><div class="interview" style="grid-template-columns:minmax(0,1fr) 340px">' + main + map + "</div></div>" + modalHtml();
   }
 
@@ -2042,20 +2051,25 @@ div.lvrow .input{flex:1}
     return '<span class="row" style="gap:4px;flex:none">' + a.map(function (n) { return '<span class="badge gray">' + esc(n) + "</span>"; }).join("") + "</span>";
   }
   function dupBox(k) {
-    if (!k.dup || k.dupDone) return k.dupDone === "merged" ? '<p class="sub" style="margin:0 0 6px">' + I("check-circle", "sm") + " Merged by you: Iqbal and Rina said the same thing.</p>" : "";
-    return '<div class="alert orange" style="margin-bottom:8px">' + I("alert") + '<div class="grow"><b>2 SMEs said nearly the same thing</b><br>“' + k.kb[k.dup.a] + '” (Iqbal, Rina) and “' + k.kb[k.dup.b] + '” (Rina)</div><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="dup-merge" data-id="' + k.id + '">Merge into one</button><button type="button" class="btn outline sm" data-act="dup-keep" data-id="' + k.id + '">Keep both</button></span></div>';
+    if (!k.dup || k.dupDone) return k.dupDone === "merged" ? '<p class="sub" style="margin:0 0 6px">' + I("check-circle", "sm") + " Digabung olehmu: Iqbal dan Rina menyebut hal yang sama.</p>" : "";
+    return '<div class="alert orange" style="margin-bottom:8px">' + I("alert") + '<div class="grow"><b>2 orang menyebut hal yang hampir sama</b><br>“' + k.kb[k.dup.a] + '” (Iqbal, Rina) dan “' + k.kb[k.dup.b] + '” (Rina)</div><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="dup-merge" data-id="' + k.id + '">Gabung jadi satu</button><button type="button" class="btn outline sm" data-act="dup-keep" data-id="' + k.id + '">Biarkan keduanya</button></span></div>';
   }
   function smeBanner() {
-    return '<section class="card"><div class="between" style="gap:14px"><div><p class="cap">' + I("users", "sm") + "3 SMEs answered for this job</p>" +
-      '<p style="margin:4px 0 0">Their behaviours are combined below, with who said what. You review as the PIC: merge duplicates, remove what does not fit, then approve.</p></div>' +
-      '<div class="stack" style="gap:8px;align-items:flex-end"><span class="row" style="gap:6px"><span class="badge gray">Iqbal · PIC</span><span class="badge gray">Rina</span><span class="badge gray">Doni</span></span><span class="seg sm">' + [["list", "List view"], ["doc", "Document view"]].map(function (o) { return '<button type="button" data-act="view" data-v="' + o[0] + '" aria-pressed="' + (ui.view === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span></div></div></section>";
+    return '<section class="card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("users", "sm") + "3 orang mengisi intake untuk job ini</p>" +
+      '<p style="margin:4px 0 0;max-width:64ch">Jawaban semua orang sudah digabung, lengkap dengan siapa menyebut apa dan level dari tiap orang. Kamu mereview sebagai PIC: gabungkan yang dobel, hapus yang tidak sesuai, lalu setujui.</p></div>' +
+      '<div class="stack" style="gap:8px;align-items:flex-end"><span class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">' + PEOPLE.map(function (p) { return '<span class="badge gray">' + p.n + " · " + p.r + (p.n === "Iqbal" ? " · PIC" : "") + "</span>"; }).join("") + '</span><span class="seg sm">' + [["list", "Daftar"], ["doc", "Dokumen"]].map(function (o) { return '<button type="button" data-act="view" data-v="' + o[0] + '" aria-pressed="' + (ui.view === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span></div></div></section>";
+  }
+  function lvPeople(k) {
+    var d = INT[k.id];
+    if (!d) return "";
+    return '<span class="sub" style="margin-left:4px">Level tiap orang:</span>' + PEOPLE.filter(function (p) { return d.lv[p.n] != null; }).map(function (p) { return '<span class="badge gray">' + p.n + " · L" + d.lv[p.n] + "</span>"; }).join("");
   }
   function behList(k, canEdit) {
     var ed = ui.kbe[k.id] && canEdit;
-    var head = '<div class="between" style="margin-bottom:6px"><p class="cap">Behaviours for this job (' + k.kb.length + ")</p>" + (canEdit && !ed ? '<button type="button" class="btn subtle sm" data-act="kb-edit" data-id="' + k.id + '">' + I("pencil", "sm") + "Edit behaviours</button>" : "") + "</div>";
+    var head = '<div class="between" style="margin-bottom:6px"><p class="cap">' + gl("Key behaviour (" + k.kb.length + ")", "beh") + "</p>" + (canEdit && !ed ? '<button type="button" class="btn subtle sm" data-act="kb-edit" data-id="' + k.id + '">' + I("pencil", "sm") + "Ubah</button>" : "") + "</div>";
     if (!ed) return '<div class="beh">' + head + (canEdit ? dupBox(k) : "") + '<ul class="acts">' + k.kb.map(function (x, j) { return '<li class="row between" style="gap:10px"><span>' + x + "</span>" + srcChips(k, j) + "</li>"; }).join("") + "</ul></div>";
-    return '<div class="beh" data-kbs="' + k.id + '">' + head + k.kb.map(function (x, j) { return '<div class="row" style="gap:6px;margin-bottom:6px"><input class="input" data-kb="' + j + '" value="' + esc(x) + '"><button type="button" class="btn gray sm" data-act="kb-del" data-id="' + k.id + '" data-i="' + j + '" aria-label="Remove">' + I("x", "sm") + "</button></div>"; }).join("") +
-      '<div class="row" style="gap:8px;justify-content:space-between"><button type="button" class="btn subtle sm" data-act="kb-add" data-id="' + k.id + '">' + I("plus", "sm") + 'Add behaviour</button><button type="button" class="btn primary sm" data-act="kb-done" data-id="' + k.id + '">Done</button></div></div>';
+    return '<div class="beh" data-kbs="' + k.id + '">' + head + k.kb.map(function (x, j) { return '<div class="row" style="gap:6px;margin-bottom:6px"><input class="input" data-kb="' + j + '" value="' + esc(x) + '"><button type="button" class="btn gray sm" data-act="kb-del" data-id="' + k.id + '" data-i="' + j + '" aria-label="Hapus">' + I("x", "sm") + "</button></div>"; }).join("") +
+      '<div class="row" style="gap:8px;justify-content:space-between"><button type="button" class="btn subtle sm" data-act="kb-add" data-id="' + k.id + '">' + I("plus", "sm") + 'Tambah behaviour</button><button type="button" class="btn primary sm" data-act="kb-done" data-id="' + k.id + '">Selesai</button></div></div>';
   }
   function kbRead(id) {
     var el = document.querySelector('[data-kbs="' + id + '"]'), k = sk(id);
@@ -2076,70 +2090,70 @@ div.lvrow .input{flex:1}
     var ed = ui.edit[k.id], note = k.mgrNote;
     var corr = "";
     if (ed) {
-      corr = '<div class="correct"><div class="between"><p class="ttl">' + I("pencil", "sm") + 'Correction Note for HR</p><div class="row" style="gap:6px">' + REASONS.map(function (r) { return '<button type="button" class="reason" aria-pressed="' + (ed.reason === r[0]) + '" data-act="reason" data-id="' + k.id + '" data-v="' + r[0] + '">' + r[1] + "</button>"; }).join("") + '</div></div><textarea class="note" placeholder="Explain what it should be, in your own words."></textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn gray sm" data-act="cancel-corr" data-id="' + k.id + '">Cancel</button><button type="button" class="btn primary sm" data-act="save-corr" data-id="' + k.id + '"' + (ed.reason ? "" : " disabled") + ">Save Note</button></div></div>";
+      corr = '<div class="correct"><div class="between"><p class="ttl">' + I("pencil", "sm") + 'Catatan koreksi untuk HR</p><div class="row" style="gap:6px">' + REASONS.map(function (r) { return '<button type="button" class="reason" aria-pressed="' + (ed.reason === r[0]) + '" data-act="reason" data-id="' + k.id + '" data-v="' + r[0] + '">' + r[1] + "</button>"; }).join("") + '</div></div><textarea class="note" placeholder="Jelaskan seharusnya seperti apa, dengan kata-katamu."></textarea><div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn gray sm" data-act="cancel-corr" data-id="' + k.id + '">Batal</button><button type="button" class="btn primary sm" data-act="save-corr" data-id="' + k.id + '"' + (ed.reason ? "" : " disabled") + ">Simpan catatan</button></div></div>";
     } else if (k.mgr === "corrected" && note) {
-      corr = '<div class="correct"><p class="ttl">' + I("pencil", "sm") + 'Correction Note for HR <span class="badge orange">' + note + "</span></p></div>";
+      corr = '<div class="correct"><p class="ttl">' + I("pencil", "sm") + 'Catatan koreksi untuk HR <span class="badge orange">' + note + "</span></p></div>";
     }
     var ladder = levelLadder(k);
-    var FREQ = { daily: "Every day", monthly: "A few times a month", rare: "Only in specific cases" };
-    var sentence = (ui.lvo[k.id] ? "Used <b>" : "Needed at <b>Level " + k.level + " · " + names[k.level - 1] + "</b> · used <b>") + FREQ[k.freq].toLowerCase() + "</b>" + (k.freq === "rare" && k.cond ? " (" + k.cond + ")" : "") + (k.dir === "avoid" ? ' · <span class="badge orange">To avoid</span>' : "");
+    var FREQ = { daily: "Setiap hari", monthly: "Beberapa kali sebulan", rare: "Hanya di kasus tertentu" };
+    var sentence = (ui.lvo[k.id] ? "Dipakai <b>" : "Dibutuhkan di <b>Level " + k.level + " · " + names[k.level - 1] + "</b> · dipakai <b>") + FREQ[k.freq].toLowerCase() + "</b>" + (k.freq === "rare" && k.cond ? " (" + k.cond + ")" : "") + (k.dir === "avoid" ? ' · <span class="badge orange">Dihindari</span>' : "");
     var ctl;
     if (!ui.adj[k.id]) {
-      ctl = '<div class="ctl-sum"><p>' + sentence + '</p><button type="button" class="btn subtle sm" data-act="adj" data-id="' + k.id + '">' + I("pencil", "sm") + "Change</button></div>";
+      ctl = '<div class="ctl-sum"><p>' + sentence + '</p><button type="button" class="btn subtle sm" data-act="adj" data-id="' + k.id + '">' + I("pencil", "sm") + "Ubah</button></div>";
     } else {
       ctl = '<div class="ctl">' +
-        '<div><p class="cap" style="margin-bottom:6px">How often is it used in the work?</p><span class="seg sm">' + ["daily", "monthly", "rare"].map(function (f) { return '<button type="button" data-act="freq" data-id="' + k.id + '" data-v="' + f + '" aria-pressed="' + (k.freq === f) + '">' + FREQ[f] + "</button>"; }).join("") + "</span>" +
-        '<p class="sub" style="margin-top:6px"><button type="button" class="btn subtle sm" data-act="dir" data-id="' + k.id + '" data-v="' + (k.dir === "avoid" ? "expected" : "avoid") + '">' + (k.dir === "avoid" ? "This is expected after all" : "This is something to avoid, not to have") + '</button></p></div>' +
-        '<div class="row" style="justify-content:flex-end"><button type="button" class="btn gray sm" data-act="adj" data-id="' + k.id + '">Done</button></div></div>';
+        '<div><p class="cap" style="margin-bottom:6px">Seberapa sering dipakai di pekerjaan?</p><span class="seg sm">' + ["daily", "monthly", "rare"].map(function (f) { return '<button type="button" data-act="freq" data-id="' + k.id + '" data-v="' + f + '" aria-pressed="' + (k.freq === f) + '">' + FREQ[f] + "</button>"; }).join("") + "</span>" +
+        '<p class="sub" style="margin-top:6px"><button type="button" class="btn subtle sm" data-act="dir" data-id="' + k.id + '" data-v="' + (k.dir === "avoid" ? "expected" : "avoid") + '">' + (k.dir === "avoid" ? "Ternyata ini memang diharapkan" : "Ini justru harus dihindari") + '</button></p></div>' +
+        '<div class="row" style="justify-content:flex-end"><button type="button" class="btn gray sm" data-act="adj" data-id="' + k.id + '">Selesai</button></div></div>';
     }
-    return '<article class="skill"><header class="skill-head"><span class="tile">' + I(k.icon, "lg") + '</span><div class="min0" style="flex:1"><h3 class="h3">' + k.name + '</h3><div class="row" style="margin-top:6px;gap:6px"><span class="badge ' + (k.change.indexOf("New") === 0 ? "success" : "") + '">' + k.change + '</span><span class="sub">Suggested group · HR confirms the final grouping</span></div></div></header>' +
-      '<div class="skill-body"><p class="cap" style="margin-bottom:8px">Does this match what you meant?</p><div class="split"><div class="quote"><p class="cap">' + I("quote", "sm") + "Original Quote</p><p>“" + k.quote + '”</p></div><div class="defn"><p class="cap">' + I("book", "sm") + "What it means</p><p>" + k.def + "</p></div></div>" + behList(k, true) +
-      '<details class="more"' + (ui.adj[k.id] || ui.lvo[k.id] ? " open" : "") + '><summary data-act="lvo" data-id="' + k.id + '">' + I("chevron-right", "sm") + 'Library levels</summary>' + ladder + "</details>" +
+    return '<article class="skill"><header class="skill-head"><span class="tile">' + I(k.icon, "lg") + '</span><div class="min0" style="flex:1"><h3 class="h3">' + k.name + '</h3><div class="row" style="margin-top:6px;gap:6px"><span class="badge ' + (k.change.indexOf("New") === 0 ? "success" : "") + '">' + (k.change === "New" ? "Baru" : k.change) + "</span>" + lvPeople(k) + '</div></div></header>' +
+      '<div class="skill-body"><p class="cap" style="margin-bottom:8px">Apakah ini sesuai maksud tim?</p><div class="split"><div class="quote"><p class="cap">' + I("quote", "sm") + "Kutipan asli</p><p>“" + k.quote + '”</p></div><div class="defn"><p class="cap">' + I("book", "sm") + "Artinya</p><p>" + k.def + "</p></div></div>" + behList(k, true) +
+      '<details class="more"' + (ui.adj[k.id] || ui.lvo[k.id] ? " open" : "") + '><summary data-act="lvo" data-id="' + k.id + '">' + I("chevron-right", "sm") + 'Deskripsi level</summary>' + ladder + "</details>" +
       ctl + corr + "</div>" +
-      '<footer class="skill-foot"><button type="button" class="btn ' + (k.mgr === "corrected" ? "outline" : "gray") + '" data-act="correct" data-id="' + k.id + '">' + I("pencil", "sm") + (k.mgr === "corrected" ? "Edit Correction" : "Correct") + "</button>" +
-      (k.mgr === "approved" ? '<button type="button" class="btn success" data-act="unapprove" data-id="' + k.id + '">' + I("check-circle", "sm") + "Approved</button>" : '<button type="button" class="btn primary" data-act="approve" data-id="' + k.id + '">' + I("check-circle", "sm") + "Approve " + k.kb.length + " behaviours</button>") + "</footer></article>";
+      '<footer class="skill-foot"><button type="button" class="btn ' + (k.mgr === "corrected" ? "outline" : "gray") + '" data-act="correct" data-id="' + k.id + '">' + I("pencil", "sm") + (k.mgr === "corrected" ? "Ubah koreksi" : "Koreksi") + "</button>" +
+      (k.mgr === "approved" ? '<button type="button" class="btn success" data-act="unapprove" data-id="' + k.id + '">' + I("check-circle", "sm") + "Disetujui</button>" : '<button type="button" class="btn primary" data-act="approve" data-id="' + k.id + '">' + I("check-circle", "sm") + "Setujui " + k.kb.length + " behaviour</button>") + "</footer></article>";
   }
   function scaleSeg() {
-    return '<span class="seg sm">' + [3, 4, 5].map(function (n) { return '<button type="button" data-act="scale" data-v="' + n + '" aria-pressed="' + (ui.scale === n) + '">' + n + " levels</button>"; }).join("") + "</span>";
+    return '<span class="seg sm">' + [3, 4, 5].map(function (n) { return '<button type="button" data-act="scale" data-v="' + n + '" aria-pressed="' + (ui.scale === n) + '">' + n + " level</button>"; }).join("") + "</span>";
   }
   function scaleCard(who) {
     var sme = who === "sme";
     return '<section class="card"><div class="between" style="gap:14px"><div><p class="cap">' + I("scale", "sm") + "Skala level</p>" +
-      '<p style="margin:4px 0 0"><b>' + ui.scale + " levels</b>, the same for every aspect. " + (sme ? "Proposed by AI from the interview and company context. Change it if the work needs finer or coarser steps." : "Proposed by AI, checked by the SME. HR confirms it; it is locked once the first specification is published.") + "</p></div>" + scaleSeg() + "</div></section>";
+      '<p style="margin:4px 0 0"><b>' + ui.scale + " level</b>, sama untuk semua aspek. " + (sme ? "Diusulkan AI dari interview dan konteks perusahaan. Ubah kalau pekerjaan ini butuh tingkatan lebih rinci atau lebih sederhana." : "Diusulkan AI dan dicek SME. HR mengonfirmasi; terkunci setelah spesifikasi pertama dipublish.") + "</p></div>" + scaleSeg() + "</div></section>";
   }
   function kbsOf(q) { if (!q.kbs) q.kbs = q.kb.map(function () { return ["Iqbal"]; }); return q.kbs; }
   function selKeys() { return Object.keys(ui.sel).filter(function (x) { return ui.sel[x]; }); }
   function docView() {
     var sel = selKeys(), ag = ui.agent, a1 = sk("a1"), a3 = sk("a3");
-    var left = '<div class="dtool"><b>' + sel.length + " selected</b><button type=\"button\" class=\"btn primary sm\" data-act=\"dmerge\" " + (sel.length >= 2 ? "" : "disabled") + ">" + I("compare", "sm") + 'Merge selected</button><button type="button" class="btn outline sm" data-act="ddel" ' + (sel.length ? "" : "disabled") + ">" + I("x", "sm") + 'Remove selected</button><button type="button" class="btn subtle sm" data-act="dclear" ' + (sel.length ? "" : "disabled") + '>Clear</button><span class="sub">Tap lines to select them, like highlighting in a document.</span></div>' +
+    var left = '<div class="dtool"><b>' + sel.length + " dipilih</b><button type=\"button\" class=\"btn primary sm\" data-act=\"dmerge\" " + (sel.length >= 2 ? "" : "disabled") + ">" + I("compare", "sm") + 'Gabung yang dipilih</button><button type="button" class="btn outline sm" data-act="ddel" ' + (sel.length ? "" : "disabled") + ">" + I("x", "sm") + 'Hapus yang dipilih</button><button type="button" class="btn subtle sm" data-act="dclear" ' + (sel.length ? "" : "disabled") + '>Bersihkan</button><span class="sub">Ketuk baris untuk memilih, seperti menandai teks di dokumen.</span></div>' +
       SK.map(function (q) { var bs = kbsOf(q); return '<div class="stack" style="gap:6px;margin-bottom:12px"><p class="cap">' + esc(q.name) + "</p>" + q.kb.map(function (t, j) { var on = !!ui.sel[q.id + ":" + j]; return '<button type="button" class="dline" data-act="dsel" data-id="' + q.id + '" data-i="' + j + '" aria-pressed="' + on + '"><span class="box">' + (on ? "✓" : "") + '</span><span class="tx">' + t + "</span>" + srcChips(q, j) + "</button>"; }).join("") + "</div>"; }).join("");
     var sugs = "";
-    if (a1.dup && !a1.dupDone) sugs += '<div class="sug"><span><b>Same thing, said twice.</b> “' + a1.kb[a1.dup.a] + '” (Iqbal, Rina) and “' + a1.kb[a1.dup.b] + '” (Rina).</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="dup-merge" data-id="a1">Merge them</button><button type="button" class="btn outline sm" data-act="dup-keep" data-id="a1">Keep both</button></span></div>';
+    if (a1.dup && !a1.dupDone) sugs += '<div class="sug"><span><b>Hal yang sama disebut dua kali.</b> “' + a1.kb[a1.dup.a] + '” (Iqbal, Rina) dan “' + a1.kb[a1.dup.b] + '” (Rina).</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="dup-merge" data-id="a1">Gabungkan</button><button type="button" class="btn outline sm" data-act="dup-keep" data-id="a1">Biarkan keduanya</button></span></div>';
     var di = a3.kb.indexOf("Menulis post-mortem yang bisa dibaca tim lain");
-    if (di >= 0 && !ag.doni) sugs += '<div class="sug"><span><b>Only one SME said this.</b> “' + a3.kb[di] + '” came from Doni alone. Keep it, or check with Iqbal and Rina?</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="agent-keep">Keep it</button><button type="button" class="btn outline sm" data-act="agent-rm">Remove it</button></span></div>';
-    if (!ag.cov) sugs += '<div class="sug"><span><b>Thin coverage.</b> “' + esc(sk("a2").name) + '” has no behaviour from a second SME. A short follow-up question to Rina could confirm it.</span><span class="row" style="gap:6px"><button type="button" class="btn outline sm" data-act="agent-cov">Ask Rina</button><button type="button" class="btn subtle sm" data-act="agent-cov">Dismiss</button></span></div>';
-    if (!sugs) sugs = '<p class="sub">No more suggestions. Everything has been checked.</p>';
-    var right = '<aside class="agent"><div class="row" style="gap:8px"><span class="avatar ai">' + I("sparkles", "sm") + '</span><b>Agent</b><span class="sub">suggests; you decide</span></div>' + sugs +
-      '<div class="row" style="gap:6px"><input class="input" placeholder="Ask: merge these, reword, reorder…"><button type="button" class="btn outline sm" data-x="agent">Send</button></div></aside>';
-    return '<div class="docgrid"><section class="card">' + left + '<p class="sub">Levels and approval are set in List view.</p></section>' + right + "</div>";
+    if (di >= 0 && !ag.doni) sugs += '<div class="sug"><span><b>Hanya satu orang yang menyebut ini.</b> “' + a3.kb[di] + '” hanya dari Doni (incumbent). Pertahankan, atau cek ke Iqbal dan Rina?</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="agent-keep">Pertahankan</button><button type="button" class="btn outline sm" data-act="agent-rm">Hapus</button></span></div>';
+    if (!ag.cov) sugs += '<div class="sug"><span><b>Cakupan tipis.</b> “' + esc(sk("a2").name) + '” belum didukung orang kedua. Pertanyaan singkat ke Rina bisa mengonfirmasinya.</span><span class="row" style="gap:6px"><button type="button" class="btn outline sm" data-act="agent-cov">Tanya Rina</button><button type="button" class="btn subtle sm" data-act="agent-cov">Abaikan</button></span></div>';
+    if (!sugs) sugs = '<p class="sub">Tidak ada saran lagi. Semua sudah dicek.</p>';
+    var right = '<aside class="agent"><div class="row" style="gap:8px"><span class="avatar ai">' + I("sparkles", "sm") + '</span><b>Agent</b><span class="sub">memberi saran; kamu yang memutuskan</span></div>' + sugs +
+      '<div class="row" style="gap:6px"><input class="input" placeholder="Minta: gabungkan, ubah kalimat, urutkan…"><button type="button" class="btn outline sm" data-x="agent">Kirim</button></div></aside>';
+    return '<div class="docgrid"><section class="card">' + left + '<p class="sub">Level dan persetujuan diatur di tampilan Daftar.</p></section>' + right + "</div>";
   }
   var NEEDS = [["a1"], ["a3", "a2"], ["a4"], ["a4"]];
   function rS13() {
     var n = mgrCount(), ok = n === SK.length;
-    var rows = [["Merawat service Go dan consumer Kafka berbeban tinggi", "New", "success"], ["Menelusuri dan menangani insiden saat on-call", "New", "success"], ["Meninjau PR dua engineer junior", "New", "success"], ["Menjelaskan pertimbangan desain ke tim produk", "New", "success"]];
+    var rows = [["Merawat service Go dan consumer Kafka berbeban tinggi", "Baru", "success"], ["Menelusuri dan menangani insiden saat on-call", "Baru", "success"], ["Meninjau PR dua engineer junior", "Baru", "success"], ["Menjelaskan pertimbangan desain ke tim produk", "Baru", "success"]];
     return stepper(STEPS1, 2) + '<div class="stack">' +
-      '<section class="card"><div class="between"><div><h1 class="h1">Review · Backend</h1><p class="sub" style="margin-top:4px">Check each behaviour: approve it, or correct it for HR.</p></div>' +
-      '<button type="button" class="btn ' + (ok ? "primary" : "") + '" ' + (ok ? 'data-go="s14"' : "disabled") + ">Send to HR (" + n + "/4) " + I("arrow-right", "sm") + "</button></div></section>" + smeBanner() + scaleCard("sme") +
-      '<section class="card"><h2 class="h2">Job description and the skills it needs</h2><p class="sub" style="margin-top:4px">Once the tasks are agreed, the AI lists the skills a person needs to do them. Check that nothing is missing; HR turns these into one consistent skill dictionary.</p><ul class="acts" style="margin-top:8px">' + rows.map(function (r, ri) { return '<li class="row between" style="gap:10px;align-items:flex-start"><span><span>' + r[0] + '</span><span class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px"><span class="sub">needs:</span>' + (NEEDS[ri] || []).map(function (id) { return '<span class="badge outline">' + esc(sk(id).name) + "</span>"; }).join("") + "</span></span>" + (r[1] ? '<span class="badge ' + r[2] + '">' + r[1] + "</span>" : "") + "</li>"; }).join("") + "</ul></section>" +
-      '<h2 class="h2" style="font-size:16px">Aspects <span class="sub" style="font-weight:400">' + n + " of " + SK.length + " reviewed</span></h2>" +
+      '<section class="card"><div class="between"><div><h1 class="h1">Review · Backend Engineer</h1><p class="sub" style="margin-top:4px">Cek tiap aspek: setujui, atau koreksi untuk HR. Setelah semua direview, kirim ke HR.</p></div>' +
+      '<button type="button" class="btn ' + (ok ? "primary" : "") + '" ' + (ok ? 'data-go="s14"' : "disabled") + ">Kirim ke HR (" + n + "/4) " + I("arrow-right", "sm") + "</button></div></section>" + smeBanner() + scaleCard("sme") +
+      '<section class="card"><h2 class="h2">Tugas dan aspek yang dibutuhkan</h2><p class="sub" style="margin-top:4px">AI memetakan tiap tugas ke aspek yang dibutuhkan untuk mengerjakannya. Cek tidak ada yang terlewat; HR nanti mencocokkannya dengan library.</p><ul class="acts" style="margin-top:8px">' + rows.map(function (r, ri) { return '<li class="row between" style="gap:10px;align-items:flex-start"><span><span>' + r[0] + '</span><span class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px"><span class="sub">butuh:</span>' + (NEEDS[ri] || []).map(function (id) { return '<span class="badge outline">' + esc(sk(id).name) + "</span>"; }).join("") + "</span></span>" + (r[1] ? '<span class="badge ' + r[2] + '">' + r[1] + "</span>" : "") + "</li>"; }).join("") + "</ul></section>" +
+      '<h2 class="h2" style="font-size:16px">Aspek <span class="sub" style="font-weight:400">' + n + " dari " + SK.length + " direview</span></h2>" +
       (ui.view === "doc" ? "" : SK.map(mgrCard).join("")) + (ui.view === "doc" ? docView() : "") + "</div>";
   }
   function rS14() {
-    return '<div class="stack"><section class="card ok-card"><span class="tile" style="background:var(--ok1);color:var(--ok5)">' + I("check-circle", "lg") + '</span><div class="min0"><h1 class="h1">Thank you, Iqbal</h1><p style="margin:6px 0 0;font-size:13px;line-height:1.7;max-width:70ch">Your review has been sent to HR. You do not need to do anything else unless HR has a question.</p>' +
-      '<ol class="timeline"><li><span class="n">1</span><span><b>HR reviews</b> your input and designs the assessment items.</span></li><li><span class="n">2</span><span><b>You may be asked to check the technical items</b> (optional, about 10 minutes).</span></li><li><span class="n">3</span><span><b>The new version is published</b> and you are notified.</span></li></ol>' +
-      '<div class="row" style="margin-top:16px"><button type="button" class="btn primary" data-go="s22">' + I("arrow-right", "sm") + "Continue as HR: Review specs</button></div></div></section></div>";
+    return '<div class="stack"><section class="card ok-card"><span class="tile" style="background:var(--ok1);color:var(--ok5)">' + I("check-circle", "lg") + '</span><div class="min0"><h1 class="h1">Terima kasih, Iqbal</h1><p style="margin:6px 0 0;font-size:13px;line-height:1.7;max-width:70ch">Hasil intake tim kamu (2 SME dan 1 incumbent) sudah dikirim ke HR. Kamu tidak perlu melakukan apa-apa lagi kecuali HR punya pertanyaan.</p>' +
+      '<ol class="timeline"><li><span class="n">1</span><span><b>HR mereview hasil intake</b> semua orang dan mencocokkannya dengan library perusahaan.</span></li><li><span class="n">2</span><span><b>Spesifikasi job dipublish</b> dan kamu diberi tahu.</span></li><li><span class="n">3</span><span><b>Kalau HR menyiapkan asesmen</b>, kamu mungkin diminta mengecek butir teknis (opsional, sekitar 10 menit).</span></li></ol>' +
+      '<div class="row" style="margin-top:16px"><button type="button" class="btn primary" data-go="s22">' + I("arrow-right", "sm") + "Lanjut sebagai HR: Review hasil intake</button></div></div></section></div>";
   }
-  var STEPS2 = ["Review & publish spec", "Assessment & item bank"];
+  var STEPS2 = ["Review hasil intake", "Asesmen (opsional)"];
   function libBlock(k) {
     if (!k.match) return '<div class="refslot">' + I("plus", "sm") + "New aspect. It joins the aspect library once published.</div>";
     return '<div class="refslot" style="flex-wrap:wrap">' + I("layers", "sm") + "<span>Similar to <b>" + k.match.name + "</b> · used in " + k.match.used + " jobs · " + k.match.conf + "% match</span>" + (k.match.conf >= 85 && k.link === "linked" ? '<span class="badge success">Auto-linked</span>' : "") + "</div>" +
@@ -2369,7 +2383,7 @@ div.lvrow .input{flex:1}
     if (ui.acc === undefined) ui.acc = SK[0].id;
     var cta = done ? '<button type="button" class="btn primary" data-go="s23">Atur asesmen (opsional) ' + I("arrow-right", "sm") + "</button>" : ready ? '<button type="button" class="btn primary" data-act="confirm-spec">' + I("send", "sm") + "Publish spec v1 (" + ap + " aspek)</button>" : '<button type="button" class="btn" disabled>Putuskan ' + (n - dec) + " aspek lagi</button>";
     return stepper(STEPS2, 1) + '<div class="stack">' +
-      '<section class="card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 1 dari 2 · Review hasil intake</p><h1 class="h1" style="margin-top:4px">Backend Engineer</h1><p class="sub" style="margin:4px 0 0;max-width:62ch">Semua jawaban intake sudah digabung AI jadi satu ringkasan. Kamu yang memvalidasi dan memutuskan tiap aspek, lalu klik <b>Next</b>.</p></div></div>' +
+      '<section class="card hero-card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 1 dari 2 · Review hasil intake</p><h1 class="h1" style="margin-top:4px">Backend Engineer</h1><p style="display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;padding:6px 12px;border-radius:8px;background:var(--s1);border:1px solid var(--s2);color:var(--s9);font-size:13px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis">Semua jawaban intake sudah digabung AI jadi satu ringkasan. Kamu yang memvalidasi dan memutuskan tiap aspek, lalu klik <b>Next</b>.</p></div></div>' +
       '<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><span class="sub">' + I("users", "sm") + " 3 orang mengisi:</span>" + PEOPLE.map(function (p) { return '<span class="badge gray">' + p.n + " · " + p.r + "</span>"; }).join("") + "</div>" +
       '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">' + (libOn() ? '<span class="badge success">' + cnt("baru") + ' aspek baru</span><span class="badge orange">' + cnt("update") + ' update level</span><span class="badge gray">' + cnt("tetap") + " tidak berubah</span>" + (cnt("cek") ? '<span class="badge orange">' + cnt("cek") + " aspek perlu dicek</span>" : "") : "") + "<span class=\"badge " + (dec === n ? "success" : "outline") + '">' + dec + " dari " + n + " diputuskan</span>" + upBadges() + "</div></section>" +
       (libOn() ? "" : '<div class="alert info">' + I("upload") + '<div class="grow"><b>Belum ada library.</b> Upload library Aspect, Key Behaviour, dan Core Behaviour (opsional) supaya AI bisa membandingkan hasil intake: mana yang aspek baru, mana yang cuma update level, dan mana yang mirip sehingga bisa digabung. Sampai itu, kolom yang butuh library dibiarkan kosong.</div><button type="button" class="btn primary sm" data-act="up-open">' + I("upload", "sm") + "Upload library</button></div>") +
@@ -2670,16 +2684,17 @@ div.lvrow .input{flex:1}
       case "copy-link":
         var cu = joinLink();
         (navigator.clipboard ? navigator.clipboard.writeText(cu) : Promise.reject()).catch(function () { var ct = document.createElement("textarea"); ct.value = cu; document.body.appendChild(ct); ct.select(); try { document.execCommand("copy"); } catch (x) {} ct.remove(); });
-        toast("Team link copied."); break;
+        toast("Link tim disalin."); break;
       case "send-invite":
         var qim = document.getElementById("inviteMail"), qiv = qim ? qim.value.trim() : "";
         if (!/^\S+@\S+\.\S+$/.test(qiv)) { toast("Enter a valid email address."); break; }
-        toast("Prototype: invitation sent to " + qiv + "."); qim.value = ""; break;
+        toast("Prototipe: undangan dikirim ke " + qiv + "."); qim.value = ""; break;
       case "newroom": location.href = location.pathname + "?room=" + newRoomId() + location.hash; break;
+      case "jrole": LV.jr = v; [].forEach.call(document.querySelectorAll("[data-act=jrole]"), function (x) { x.setAttribute("aria-pressed", String(x.dataset.v === v)); }); break;
       case "join":
         var qjn = document.getElementById("joinName"), qjv = qjn ? qjn.value.trim().slice(0, 40) : "";
-        if (!qjv) { toast("Please enter your name."); break; }
-        LV.me = { id: CO.cid, n: qjv, c: PALETTE[Math.abs(+hash(CO.cid)) % PALETTE.length], r: "member" };
+        if (!qjv) { toast("Isi nama kamu dulu."); break; }
+        LV.me = { id: CO.cid, n: qjv, c: PALETTE[Math.abs(+hash(CO.cid)) % PALETTE.length], r: "member", ro: LV.jr || "SME" };
         LV.people[CO.cid] = LV.me; LV.modal = ""; CO.send({ t: "hello" }); render(true); break;
       case "example": LV.example = !LV.example; render(true); break;
       case "use-example":
@@ -2732,7 +2747,7 @@ div.lvrow .input{flex:1}
       })(); break;
       case "agent-keep": ui.agent.doni = "kept"; toast("Kept. It stays credited to Doni."); render(true); break;
       case "agent-rm": var q3 = sk("a3"), i3 = q3.kb.indexOf("Menulis post-mortem yang bisa dibaca tim lain"); if (i3 >= 0) { kbsOf(q3).splice(i3, 1); q3.kb.splice(i3, 1); q3.kbEdited = true; } ui.agent.doni = "removed"; render(true); break;
-      case "agent-cov": ui.agent.cov = true; toast("Prototype: a follow-up question would be sent to Rina."); render(true); break;
+      case "agent-cov": ui.agent.cov = true; toast("Prototipe: pertanyaan lanjutan akan dikirim ke Rina."); render(true); break;
       case "dup-merge": var d = k.dup; k.kbs[d.a] = k.kbs[d.a].concat(k.kbs[d.b].filter(function (n) { return k.kbs[d.a].indexOf(n) < 0; })); k.kb.splice(d.b, 1); k.kbs.splice(d.b, 1); k.dupDone = "merged"; k.kbEdited = true; toast("Merged. Both SMEs are credited."); render(true); break;
       case "dup-keep": k.dupDone = "kept"; render(true); break;
       case "kb-edit": ui.kbe[id] = true; render(true); break;
