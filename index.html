@@ -424,7 +424,22 @@
   .inf-tag{font-style:normal;font-size:10px;color:var(--muted);margin-left:6px}
   .empty-note.waiting{display:flex;align-items:center;gap:6px;color:var(--p5)}
   .arow{border:1px solid var(--n3);border-radius:10px;background:#fff;margin-bottom:8px;overflow:hidden}
+  .arow.same:not(.open){background:var(--n1)}
+  .badge.chg-lv{background:var(--p1);color:var(--p5)}
+  .badge.kbup{background:#fff;color:var(--p5);border:1px solid var(--p3)}
+  .ksec{margin:18px 0 8px;padding-left:10px;border-left:3px solid var(--n4)}
+  .ksec.ok{border-color:var(--ok5)} .ksec.blue{border-color:var(--p4)} .ksec.orange{border-color:var(--s6)} .ksec.gray{border-color:var(--n4)}
+  .ksec-h{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--n9)}
+  .ksec .sub{margin:2px 0 0}
+  .keepbox{margin-top:14px;padding:12px 14px;border:1px dashed var(--n3);border-radius:10px;background:var(--n1)}
+  .keepbox .bm{margin-top:0}
   .arow.open{border-color:var(--p4)}
+  .arow.rej:not(.open){background:var(--n1)}
+  .stamp{flex:none;display:inline-block;margin-right:6px;padding:3px 12px;border:2px solid var(--ok5);border-radius:6px;outline:1px solid var(--ok5);outline-offset:2px;color:var(--ok5);font:800 13px/1.2 var(--f-title);letter-spacing:.06em;transform:rotate(-8deg);opacity:.85;animation:stampIn .35s cubic-bezier(.2,1.4,.4,1) both}
+  .stamp.no{border-color:var(--n5);outline-color:var(--n5);color:var(--n6)}
+  @keyframes stampIn{from{transform:rotate(-8deg) scale(1.8);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:.85}}
+  @media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+  .arow.rej .arow-h b{color:var(--n6);text-decoration:line-through}
   button.arow-h{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:transparent;border:0;cursor:pointer;font:13px/1.4 var(--f-body);color:var(--n9);text-align:left}
   button.arow-h:hover{background:var(--n1)}
   .arow-h b{font-family:var(--f-title);font-size:13px;color:var(--n9)}
@@ -1300,7 +1315,7 @@ div.lvrow .input{flex:1}
   function src() { return ""; }
   function toast(m) { var t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 3200); }
 
-  /* ---------- data contoh: Backend ---------- */
+  /* ---------- data contoh: Product Designer (UI/UX) ---------- */
   var SCALES = {
     3: ["Dasar", "Cakap", "Ahli"],
     4: ["Dasar", "Berkembang", "Lanjut", "Ahli"],
@@ -1311,50 +1326,50 @@ div.lvrow .input{flex:1}
   var REASONS = [["makna", "Maknanya bergeser"], ["tinggi", "Level terlalu tinggi"], ["rendah", "Level terlalu rendah"], ["tidak", "Tidak diperlukan"]];
 
   var SK = [
-    { id: "a1", freq: "daily", name: "Keandalan Pemrosesan Transaksi Berulang", cluster: "Teknikal", icon: "code", change: "New", level: 3, scale: 5, dir: "expected", pri: "main", cond: "",
-      quote: "terbiasa merawat service Go berbeban tinggi dan consumer Kafka agar tidak terjadi double-debit saat retry",
-      def: "Merancang dan memelihara alur pesan berbeban tinggi agar eksekusi ulang tidak menimbulkan pencatatan ganda.",
-      low: "Menjalankan ulang proses yang gagal tanpa memeriksa apakah transaksinya sudah tercatat.",
-      high: "Memastikan setiap eksekusi ulang aman: penanda unik tersimpan sebelum efek transaksi, lag dipantau, retry ditahan saat antrean menumpuk.",
-      kb: ["Menemukan titik rawan pemrosesan ganda di alur consumer berbeban tinggi", "Menyimpan penanda unik sebelum efek transaksi dijalankan", "Memantau lag consumer dan menahan retry otomatis saat antrean menumpuk", "Memastikan retry otomatis tidak mencatat transaksi dua kali"],
+    { id: "a1", freq: "daily", name: "Perancangan Alur Berbasis Riset Pengguna", cluster: "Teknikal", icon: "bulb", change: "New", level: 3, scale: 5, dir: "expected", pri: "main", cond: "",
+      quote: "terbiasa menyusun user flow checkout dari hasil wawancara pengguna dan data funnel, lalu menguji prototipenya sebelum diserahkan ke developer",
+      def: "Menyusun alur dan antarmuka produk dari temuan riset dan data perilaku pengguna, lalu memvalidasinya sebelum dikembangkan.",
+      low: "Langsung membuat tampilan dari asumsi tanpa melihat data atau masukan pengguna.",
+      high: "Menyusun alur dari temuan riset dan data funnel, menguji prototipe ke pengguna, dan memperbaiki desain sebelum diserahkan ke developer.",
+      kb: ["Menemukan titik putus pengguna dari data funnel dan rekaman sesi", "Menguji prototipe ke pengguna sebelum diserahkan ke developer", "Menyusun user flow dari temuan wawancara pengguna", "Memvalidasi alur dengan pengguna sebelum masuk development"],
       kbs: [["Iqbal"], ["Iqbal", "Rina"], ["Iqbal"], ["Rina"]], dup: { a: 1, b: 3 },
-      ref: "Engineering Ladder Backend (internal) · Reliability", refOk: true, src: ["Iqbal"], hrEdited: false },
-    { id: "a2", freq: "rare", name: "Pemulihan Versi Rilis Dasar", cluster: "Teknikal", icon: "code", change: "New", level: 1, scale: 5, dir: "situational", pri: "mid", cond: "saat rilis bermasalah",
-      quote: "Untuk Kubernetes tidak harus mahir setup cluster dari nol, minimal paham cara mengembalikan versi deployment saat rilis bermasalah.",
-      def: "Menjalankan prosedur dasar pengembalian versi aplikasi ke kondisi stabil sebelumnya saat rilis bermasalah.",
-      low: "Menunggu orang lain mengembalikan versi ketika rilis bermasalah.",
-      high: "Mengembalikan versi sendiri mengikuti panduan dan memastikan layanan kembali normal.",
-      kb: ["Memeriksa riwayat versi deployment yang sedang aktif", "Menjalankan rollback mengikuti panduan tim", "Memastikan status layanan kembali normal sesudah rollback"],
+      ref: "Design Ladder (internal) · Research & Discovery", refOk: true, src: ["Iqbal"], hrEdited: false },
+    { id: "a2", freq: "rare", name: "Prototipe Interaksi Mikro Dasar", cluster: "Teknikal", icon: "layers", change: "New", level: 1, scale: 5, dir: "situational", pri: "mid", cond: "saat fitur butuh contoh gerakan",
+      quote: "Untuk animasi tidak harus mahir After Effects, minimal bisa bikin micro-interaction sederhana di Figma saat fitur butuh contoh gerakan.",
+      def: "Membuat prototipe interaksi sederhana untuk menunjukkan perilaku gerak komponen saat dibutuhkan developer.",
+      low: "Hanya menjelaskan gerakan lewat teks sehingga developer menebak sendiri.",
+      high: "Membuat prototipe interaksi sendiri mengikuti panduan dan memastikan hasil implementasinya sesuai.",
+      kb: ["Memeriksa komponen yang perlu contoh gerakan", "Membuat micro-interaction sederhana di Figma mengikuti panduan tim", "Memastikan hasil implementasi gerakan sesuai prototipe"],
       ref: "", refOk: false, src: ["Iqbal"], hrEdited: false },
-    { id: "a3", freq: "daily", name: "Penanganan Insiden Mandiri & Dokumentasi", cluster: "Teknikal", icon: "target", change: "New", level: 3, scale: 5, dir: "expected", pri: "main", cond: "", internal: true,
-      quote: "Kalau ada insiden di jam on-call, dia harus bisa telusuri log dan trace sendiri, putuskan rollback atau hotfix, lalu tulis post-mortem yang jelas.",
-      def: "Menelusuri jejak gangguan operasional secara mandiri, memilih pemulihan paling aman, dan menyusun laporan akar masalah.",
-      low: "Mengeskalasi setiap insiden ke senior tanpa menelusuri log sendiri.",
-      high: "Menelusuri log dan trace lintas layanan sendiri, memilih rollback atau hotfix beserta alasannya, lalu menulis post-mortem yang bisa dibaca tim lain.",
-      kb: ["Menelusuri log dan trace lintas layanan secara mandiri", "Memilih rollback atau hotfix beserta alasannya", "Menulis post-mortem yang bisa dibaca tim lain"],
+    { id: "a3", freq: "daily", name: "Pengelolaan Design System & Handoff", cluster: "Teknikal", icon: "target", change: "New", level: 3, scale: 5, dir: "expected", pri: "main", cond: "", internal: true,
+      quote: "Kalau butuh komponen baru, dia harus cek dulu di design system, putuskan pakai yang ada atau bikin varian, lalu tulis spesifikasi handoff yang jelas buat developer.",
+      def: "Menjaga konsistensi antarmuka lewat design system, memutuskan kapan membuat komponen baru, dan menyusun spesifikasi handoff yang jelas.",
+      low: "Membuat komponen baru di tiap layar tanpa mengecek design system.",
+      high: "Mengecek design system sebelum membuat komponen, memilih memakai yang ada atau membuat varian beserta alasannya, lalu menulis spesifikasi handoff yang dipahami developer.",
+      kb: ["Mengecek komponen dan token di design system sebelum mendesain", "Memilih memakai komponen yang ada atau membuat varian baru beserta alasannya", "Menulis spesifikasi handoff yang bisa dipahami developer"],
       kbs: [["Iqbal", "Rina"], ["Iqbal"], ["Doni"]],
-      ref: "Engineering Ladder Backend (internal) · Operations", refOk: true, src: ["Iqbal"], hrEdited: true },
+      ref: "Design Ladder (internal) · Craft & Systems", refOk: true, src: ["Iqbal"], hrEdited: true },
     { id: "a4", freq: "monthly", name: "Pembimbingan & Komunikasi Desain", cluster: "General", icon: "users", change: "New", level: 3, scale: 5, dir: "expected", pri: "sup", cond: "",
-      quote: "Juga diharapkan bisa review PR dua junior engineer dan jelaskan trade-off desain ke tim produk.",
-      def: "Memberi umpan balik membangun pada rekan junior serta menerjemahkan konsekuensi teknis bagi tim non-teknis.",
-      low: "Menyetujui atau menolak PR tanpa penjelasan; menjawab tim produk dengan istilah teknis.",
-      high: "Membimbing rutin lewat review dan diskusi; menjelaskan trade-off beserta konsekuensi waktu dan risikonya, dengan beberapa pilihan solusi.",
-      kb: ["Membimbing rutin dua junior lewat review dan diskusi", "Menjelaskan trade-off desain beserta konsekuensi waktu dan risikonya", "Menawarkan beberapa pilihan solusi kepada tim non-teknis"],
+      quote: "Juga diharapkan bisa review desain dua junior designer dan presentasikan alasan desain ke tim produk dan bisnis.",
+      def: "Memberi umpan balik membangun pada desainer junior serta menjelaskan alasan desain kepada tim produk dan bisnis.",
+      low: "Menyetujui atau menolak desain tanpa penjelasan; menjawab tim bisnis dengan istilah desain.",
+      high: "Membimbing rutin lewat design critique; menjelaskan trade-off desain beserta dampaknya ke pengguna dan bisnis, dengan beberapa pilihan solusi.",
+      kb: ["Membimbing rutin dua junior lewat design critique", "Menjelaskan trade-off desain beserta dampaknya ke pengguna dan bisnis", "Menawarkan beberapa pilihan solusi kepada tim non-desain"],
       ref: "Kamus Soft (Hay · DDI · FYI) · Developing Others", refOk: true, src: ["Iqbal"], hrEdited: false }
   ];
   var LV = {
-    a1: ["Memahami prinsip dasar keandalan dan mengikuti panduan untuk menjaga hasil tetap konsisten.", "Menerapkan praktik keandalan standar dengan arahan dan mengenali tanda masalah.", "Merancang dan menjaga keandalan secara mandiri pada sistem yang menjadi tanggung jawabnya.", "Merancang keandalan untuk sistem yang kompleks dan menjadi rujukan bagi beberapa tim.", "Menetapkan standar keandalan di seluruh organisasi dan membimbing para praktisi."],
-    a2: ["Menjalankan prosedur pemulihan dasar mengikuti panduan.", "Memilih langkah pemulihan yang tepat sesuai situasi tanpa panduan.", "Menyusun dan memperbarui prosedur pemulihan untuk tim.", "Merancang strategi pemulihan yang meminimalkan dampak ke pengguna.", "Menetapkan standar pemulihan lintas tim."],
-    a3: ["Melaporkan masalah dengan jelas dan mengeskalasi ke yang berwenang.", "Menelusuri penyebab di area sendiri dengan arahan dan menjalankan pemulihan standar.", "Menelusuri penyebab dan memulihkan secara mandiri, serta mendokumentasikannya untuk tim.", "Memimpin penanganan masalah lintas tim dan memperbaiki prosesnya.", "Membangun praktik ketahanan operasional dan membimbing banyak orang."],
-    a4: ["Memberi masukan singkat dan menjawab pertanyaan rekan.", "Memberi masukan yang disertai alasan dan menjelaskan isu teknis dengan bahasa sederhana.", "Membimbing rekan secara rutin dan menjelaskan pertimbangan beserta konsekuensinya.", "Mengembangkan beberapa orang sekaligus dan memfasilitasi keputusan lintas tim.", "Membentuk budaya belajar dan komunikasi di seluruh organisasi."]
+    a1: ["Memahami prinsip dasar desain berpusat pengguna dan mengikuti temuan riset yang sudah ada.", "Menerapkan metode riset dan validasi standar dengan arahan, serta mengenali masalah dari data.", "Merancang alur dari riset dan data secara mandiri, lalu memvalidasinya ke pengguna.", "Merancang pengalaman produk yang kompleks dan menjadi rujukan riset bagi beberapa tim.", "Menetapkan praktik riset dan desain di seluruh organisasi dan membimbing para praktisi."],
+    a2: ["Membuat prototipe interaksi dasar mengikuti panduan.", "Memilih teknik prototipe yang tepat sesuai kebutuhan tanpa panduan.", "Menyusun dan memperbarui panduan interaksi untuk tim.", "Merancang pola interaksi yang dipakai di banyak fitur.", "Menetapkan standar interaksi lintas produk."],
+    a3: ["Memakai komponen yang ada dan bertanya saat ragu.", "Memakai design system dengan benar dan menyiapkan handoff dengan arahan.", "Mengelola komponen dan handoff secara mandiri, serta mendokumentasikannya untuk tim.", "Memimpin pengembangan design system lintas tim dan memperbaiki prosesnya.", "Membangun praktik design system di organisasi dan membimbing banyak orang."],
+    a4: ["Memberi masukan singkat dan menjawab pertanyaan rekan.", "Memberi masukan yang disertai alasan dan menjelaskan keputusan desain dengan bahasa sederhana.", "Membimbing rekan secara rutin dan menjelaskan pertimbangan beserta dampaknya.", "Mengembangkan beberapa orang sekaligus dan memfasilitasi keputusan lintas tim.", "Membentuk budaya belajar dan komunikasi di seluruh organisasi."]
   };
   SK.forEach(function (k) { k.recLevel = k.level; k.recScale = k.scale; k.lv = LV[k.id].map(function (t) { return t || k.high; }); k.mgr = "pending"; k.hr = "pending"; k.mgrNote = null; });
   var EV = { strong: ["Strong", "success"], mod: ["Moderate", "orange"], weak: ["Weak", "weak"] };
   var EXTRA = {
-    a1: { ev: "strong", evWhy: "One concrete incident was described, with the consequence.", match: null, link: "new" },
-    a2: { ev: "weak", evWhy: "Mentioned once, in one sentence, without an example.", match: null, link: "new" },
-    a3: { ev: "mod", evWhy: "Level raised from 2 to 3 compared with the previous spec; one source (SME) only.", match: { name: "Penanganan Insiden", used: 3, conf: 71 }, link: null },
-    a4: { ev: "mod", evWhy: "One source (SME) with one concrete behaviour.", match: { name: "Pembimbingan Rekan Kerja", used: 5, conf: 92 }, link: "linked" }
+    a1: { ev: "strong", evWhy: "Satu kejadian konkret diceritakan, lengkap dengan dampaknya.", match: null, link: "new" },
+    a2: { ev: "weak", evWhy: "Disebut sekali, dalam satu kalimat, tanpa contoh.", match: { name: "Prototyping Interaksi", used: 4, conf: 95 }, link: "linked" },
+    a3: { ev: "mod", evWhy: "Level naik dari 2 ke 3 dibanding spec sebelumnya; behaviour-nya sama dengan library.", match: { name: "Konsistensi Antarmuka", used: 3, conf: 88 }, link: "linked" },
+    a4: { ev: "mod", evWhy: "Level sama dengan spec sebelumnya; ada behaviour baru dari intake.", match: { name: "Pembimbingan Rekan Kerja", used: 5, conf: 92 }, link: "linked" }
   };
   SK.forEach(function (k) { var e = EXTRA[k.id]; for (var q in e) k[q] = e[q]; });
   function evBadge(k) { var e = EV[k.ev]; return tip(k.evWhy, '<span class="badge ' + e[1] + '">' + e[0] + " evidence · " + k.src.length + (k.src.length > 1 ? " sources" : " source") + "</span>", "tip-start"); }
@@ -1369,26 +1384,26 @@ div.lvrow .input{flex:1}
   function sk(id) { return SK.filter(function (k) { return k.id === id; })[0]; }
 
   var ASSESS = {
-    a1: { method: "sjt", who: "self", n: 3, period: "—", why: "Keputusan teknis di situasi nyata lebih valid diuji lewat skenario daripada pernyataan frekuensi.",
+    a1: { method: "sjt", who: "self", n: 3, period: "—", why: "Keputusan desain di situasi nyata lebih valid diuji lewat skenario daripada pernyataan frekuensi.",
       items: [{ status: "AI draft", ind: "high", kb: [1, 2],
-        scen: "Consumer Kafka untuk pembayaran tertinggal 40 menit di hari gajian. Retry otomatis mulai menumpuk dan beberapa pesan yang sama terproses lagi.",
+        scen: "Data funnel menunjukkan 40% pengguna berhenti di langkah pembayaran setelah redesign checkout dirilis. PM meminta perbaikan untuk sprint depan.",
         q: "Apa langkah pertama Anda?",
-        opts: [["A", "Tahan retry otomatis, periksa apakah penanda unik sudah tersimpan untuk pesan yang diulang, lalu lanjutkan bertahap.", 4, "Mencegah pencatatan ganda sebelum memulihkan lag."],
-               ["B", "Tambah jumlah consumer agar lag cepat turun.", 3, "Mengatasi lag, tetapi risiko double-debit tetap terbuka."],
-               ["C", "Biarkan retry berjalan karena akan selesai sendiri.", 2, "Mengabaikan pesan yang sudah terproses."],
-               ["D", "Hapus pesan yang menumpuk dari antrean.", 1, "Berisiko menghilangkan transaksi."]] }] },
-    a2: { method: "bars", who: "sup", n: 2, period: "6 bulan terakhir", why: "Perilaku prosedural dasar paling mudah diamati atasan. Skala aspek ini 3 level.",
-      items: [{ status: "AI draft", ind: "both", dim: "Pemulihan versi saat rilis bermasalah", dd: "Seberapa mandiri engineer mengembalikan layanan ke versi stabil.", kb: [1, 2, 3],
-        anchors: [["Level 1", "Mengembalikan versi hanya dengan panduan langkah demi langkah dari rekan."], ["Level 2", "Mengembalikan versi sendiri mengikuti panduan tim dan memastikan layanan kembali normal."], ["Level 3", "Memilih antara rollback dan perbaikan maju berdasarkan dampak, lalu memperbarui panduan tim."]] }] },
-    a3: { objItem: { status: "AI draft", ind: "high", kb: [1, 2], scen: "Pukul 02.10 alarm menyala: latensi API pembayaran naik tajam setelah rilis sore tadi. Anda sedang on-call dan senior tidak bisa dihubungi.", q: "Apa langkah pertama Anda?", opts: [["A", "Periksa log dan trace lintas layanan untuk memastikan rilis penyebabnya, lalu putuskan rollback atau hotfix beserta alasannya.", 4, "Memastikan penyebab sebelum bertindak."], ["B", "Rollback rilis sore tadi tanpa memeriksa penyebab.", 3, "Cepat memulihkan, tetapi alasannya tidak jelas dan bisa menyembunyikan masalah lain."], ["C", "Restart semua layanan sampai alarm berhenti.", 2, "Menutup gejala tanpa mengetahui penyebab."], ["D", "Menunggu senior bisa dihubungi.", 1, "Layanan terganggu tanpa tindakan."]] }, method: "bars", who: "sup", n: 3, period: "6 bulan terakhir", why: "Penanganan insiden mandiri perlu dinilai atasan yang menyaksikan on-call.",
-      items: [{ status: "Approved", ind: "both", dim: "Kemandirian menangani insiden produksi", dd: "Dari menelusuri log sampai menulis post-mortem.", kb: [1, 2, 3],
-        anchors: [["Level 1", "Selalu meminta senior menelusuri penyebab insiden."], ["Level 2", "Menelusuri log sendiri, tetapi keputusan pemulihan tetap dikonsultasikan."], ["Level 3", "Menelusuri log dan trace lintas layanan sendiri dan memutuskan rollback atau hotfix."], ["Level 4", "Memimpin insiden berdampak luas dan menulis post-mortem yang diikuti tim."], ["Level 5", "Mencegah insiden berulang lewat perubahan desain dan standar tim."]] }] },
+        opts: [["A", "Lihat rekaman sesi dan data funnel untuk menemukan titik putusnya, susun perbaikan, lalu uji prototipe singkat ke beberapa pengguna.", 4, "Memastikan penyebab dan memvalidasi sebelum dikembangkan."],
+               ["B", "Kembalikan ke desain checkout yang lama.", 3, "Cepat, tetapi penyebabnya tidak diketahui."],
+               ["C", "Perbesar tombol bayar dan ganti warnanya agar lebih menonjol.", 2, "Menebak solusi tanpa data."],
+               ["D", "Tunggu data sebulan lagi sebelum bertindak.", 1, "Pengguna terus terganggu tanpa tindakan."]] }] },
+    a2: { method: "bars", who: "sup", n: 2, period: "6 bulan terakhir", why: "Keterampilan prototipe dasar paling mudah diamati atasan. Skala aspek ini 3 level.",
+      items: [{ status: "AI draft", ind: "both", dim: "Membuat prototipe interaksi saat dibutuhkan", dd: "Seberapa mandiri desainer menunjukkan gerakan komponen ke developer.", kb: [1, 2, 3],
+        anchors: [["Level 1", "Menjelaskan gerakan hanya lewat teks atau contoh dari rekan."], ["Level 2", "Membuat micro-interaction sederhana di Figma mengikuti panduan tim dan mengecek hasil implementasinya."], ["Level 3", "Memilih teknik prototipe yang tepat sesuai kompleksitas gerakan, lalu memperbarui panduan tim."]] }] },
+    a3: { objItem: { status: "AI draft", ind: "high", kb: [1, 2], scen: "Dua hari sebelum handoff, Anda butuh komponen tabel dengan filter yang belum ada di design system. Developer sudah menunggu dan pengelola design system sedang cuti.", q: "Apa langkah pertama Anda?", opts: [["A", "Cek komponen dan token yang ada, buat varian dari komponen tabel terdekat beserta alasannya, tulis spesifikasi handoff, lalu catat untuk ditinjau pengelola design system.", 4, "Tetap konsisten dan terdokumentasi."], ["B", "Buat komponen baru dari nol khusus untuk layar ini.", 3, "Cepat, tetapi menambah inkonsistensi."], ["C", "Kirim screenshot ke developer dan biarkan mereka menyesuaikan.", 2, "Spesifikasi tidak jelas."], ["D", "Tunda handoff sampai pengelola design system kembali.", 1, "Menghambat tim tanpa alasan kuat."]] }, method: "bars", who: "sup", n: 3, period: "6 bulan terakhir", why: "Konsistensi pemakaian design system perlu dinilai atasan yang meninjau hasil handoff.",
+      items: [{ status: "Approved", ind: "both", dim: "Kemandirian mengelola komponen dan handoff", dd: "Dari mengecek design system sampai menulis spesifikasi handoff.", kb: [1, 2, 3],
+        anchors: [["Level 1", "Selalu meminta senior memilih komponen yang dipakai."], ["Level 2", "Memakai komponen yang ada sendiri, tetapi keputusan membuat varian tetap dikonsultasikan."], ["Level 3", "Memilih memakai komponen yang ada atau membuat varian sendiri, lalu menulis spesifikasi handoff yang jelas."], ["Level 4", "Memimpin perubahan design system yang berdampak ke banyak fitur dan mendokumentasikannya untuk tim."], ["Level 5", "Mencegah inkonsistensi berulang lewat standar dan tata kelola design system."]] }] },
     a4: { method: "likert", who: "sup", n: 4, period: "3 bulan terakhir", why: "Perilaku interpersonal diamati langsung oleh atasan; frekuensi sudah cukup.",
-      items: [{ status: "AI draft", ind: "high", stmt: "Dalam 3 bulan terakhir, engineer ini memberi komentar PR yang disertai alasan dan saran perbaikan.", dir: "favorable", kb: [1] },
-              { status: "AI draft", ind: "low", stmt: "Dalam 3 bulan terakhir, engineer ini menjelaskan keputusan desain ke tim produk dengan istilah teknis yang sulit dipahami.", dir: "unfavorable", kb: [2] }] }
+      items: [{ status: "AI draft", ind: "high", stmt: "Dalam 3 bulan terakhir, desainer ini memberi masukan desain yang disertai alasan dan saran perbaikan.", dir: "favorable", kb: [1] },
+              { status: "AI draft", ind: "low", stmt: "Dalam 3 bulan terakhir, desainer ini menjelaskan keputusan desain ke tim bisnis dengan istilah desain yang sulit dipahami.", dir: "unfavorable", kb: [2] }] }
   };
-  var METHODS = { sjt: "SJT (Situational Judgment)", bars: "BARS (Observation Level)", likert: "Likert (Frequency)" };
-  var WHO = { self: "Self", sup: "Direct supervisor", peer: "Peer" };
+  var METHODS = { sjt: "SJT (penilaian situasi)", bars: "BARS (level hasil observasi)", likert: "Likert (frekuensi)" };
+  var WHO = { self: "Diri sendiri", sup: "Atasan langsung", peer: "Rekan kerja" };
 
   var ui = { seed: "empty", room: "demo", locked: false, share: false, view: "list", sel: {}, agent: {}, newJob: false, bl: {}, smeSkip: false, obj: {}, kbe: {}, scale: 5, hrx: {}, adj: {}, lvo: {}, cur: "map", noteOpen: false, asm: "a1", doc: 0, specsDone: false, allDone: false, confirm: false, example: false, typed: false, div: null, divBy: null, role: "iq", msgs: [], peers: {}, typingAt: {}, cursors: {}, draft: null,
     ctx: { scope: "role", values: { Ownership: true, Kolaborasi: true, Keandalan: true, "Belajar Terus": false } },
@@ -1420,12 +1435,12 @@ div.lvrow .input{flex:1}
     s00: { who: "hr", goal: "Langkah paling awal: HR mengisi konteks perusahaan. Selama alpha dan beta, flow ini berjalan di luar Kelola, jadi konteks tidak bisa diambil otomatis.", tags: [["xp", "Cakupan asesmen, deskripsi pekerjaan (Langkah 1 xplorr)"], ["new", "Konteks perusahaan diisi manual; di Kelola nanti terisi otomatis"]], pts: ["Konteks ini dipakai AI di seluruh flow: pertanyaan interview, bahasa indikator, dan butir.", "Setelah masuk Kelola, kolom yang sama terisi dari data perusahaan dan langkah ini menjadi cek singkat saja.", "SME tidak mengisi ulang: manager yang membuka link undangan langsung masuk ke interview (1.1), dan AI sudah memakai konteks ini."] },
     s01: { who: "hr", goal: "HR membuat job baru. Di luar Kelola tidak ada job index, dan job baru belum punya aspek sama sekali: spesifikasi dibangun dari nol.", tags: [["js", "Seluruh halaman memakai komponen job-spec apa adanya"]], pts: ["Tombol <b>Update Specification</b> adalah pintu masuk flow baru.", "Spec yang sudah ada tampil sebagai kartu aspek dengan level, sehingga HR dan SME punya titik pembanding."] },
     s02: { who: "hr", goal: "HR cukup mengundang satu orang, misalnya manager, lewat email dengan batas waktu. Manager yang mengundang timnya dari dalam sesi.", tags: [["js", "Modal undangan"], ["new", "Satu undangan; tim diundang manager lewat link"], ["new", "Incumbent opsional; pertanyaannya berbeda dari SME"]], pts: ["HR tidak perlu tahu siapa saja yang akan ikut menjawab. Orang pertama yang diundang menjadi <b>PIC</b>: ia membagikan link tim dari dalam sesi (layar 1.1) dan mereview di akhir.", "SME menjawab apa yang dibutuhkan jabatan; incumbent menjawab apa yang sebenarnya dikerjakan sehari-hari. Karena itu pertanyaan interview keduanya berbeda.", "<b>Terbuka:</b> cara HR membandingkan jawaban SME dan incumbent belum dirancang di wireflow ini."] },
-    s03: { who: "hr", goal: "HR memantau semua undangan (SME dan incumbent) lintas job. Setelah SME selesai, HR lanjut ke sinkronisasi library.", tags: [["js", "Daftar undangan"]], pts: ["Satu daftar untuk semua job; tiap undangan punya peran (SME · PIC, Incumbent, SME).", "Gunakan tombol simulasi untuk mengubah status Backend jadi selesai lalu lanjut ke 2.1.", "Untuk melihat sisi SME, klik <b>Open as Iqbal</b> (fase 1)."] },
+    s03: { who: "hr", goal: "HR memantau semua undangan (SME dan incumbent) lintas job. Setelah SME selesai, HR lanjut ke sinkronisasi library.", tags: [["js", "Daftar undangan"]], pts: ["Satu daftar untuk semua job; tiap undangan punya peran (SME · PIC, Incumbent, SME).", "Gunakan tombol simulasi untuk mengubah status Product Designer jadi selesai lalu lanjut ke 2.1.", "Untuk melihat sisi SME, klik <b>Open as Iqbal</b> (fase 1)."] },
     s12: { who: "mgr", goal: "Interview bersama. HR hanya mengundang satu orang (manager); manager mengundang timnya (SME lain dan incumbent) lewat link, dan siapa pun yang membuka link langsung masuk ke sesi ini. Semua menjawab pertanyaan AI di satu kolom jawaban yang sama.", tags: [["js", "Pertanyaan AI, Information Map 7 target, dikte suara"], ["xp", "'Bantu saya dengan contoh', gerbang cukup-bukti"], ["new", "Jawaban bersama dengan kursor tiap orang, konfirmasi sebelum kirim, undang tim lewat link"]], pts: ["<b>Mulai terbuka.</b> Pertanyaan pertama meminta tim menceritakan pekerjaan saat ini: tugas, skill, dan tools. Semua menulis di kolom yang sama dengan kursor bernama; teks diberi warna menurut penulisnya.", "<b>AI menggali lewat konfirmasi.</b> Dari jawaban itu AI menyusun pilihan yang sudah dicentang: multi-select (pilih semua yang sesuai), single-select, dan opsi <b>Lainnya</b> untuk menulis sendiri. Centang terlihat semua orang beserta siapa yang memilih. Tiap pertanyaan terhubung ke target di Information Map; butir putus-putus berarti masih perlu dikonfirmasi.", "<b>Kirim jawaban</b> bisa dilakukan siapa saja, selalu lewat modal konfirmasi. <b>Invite team</b> membuka link tim. Orang yang menerima link mengisi nama dan memilih peran (<b>SME</b> atau <b>Incumbent</b>), lalu masuk ke sesi yang sama tanpa akun. Peran ini terbawa sampai review HR di 2.1. Hanya manager yang diundang HR yang bisa menekan Susun rekomendasi.", "Untuk mencoba: buka halaman ini di dua tab, salin link dari <b>Undang tim</b> ke tab kedua, lalu tulis di kolom jawaban dari kedua tab."] },
     s13: { who: "mgr", goal: "PIC (manager) memeriksa hasil intake gabungan tim: key behaviour, siapa yang menyebutnya, dan level dari tiap orang. Setujui atau koreksi, lalu kirim ke HR.", tags: [["js", "Kartu, Approve / Correct, badge New"], ["new", "Behaviour sebagai unit review; aspek hanya pengelompokan usulan"], ["new", "Tangga level library (umum) untuk memilih level yang diharapkan, plus seberapa sering dipakai"]], pts: ["Daftar <b>Key behaviour</b> adalah kata-kata tim sendiri dan bisa diedit. HR tidak mengubahnya; di 2.1 HR mencocokkannya ke core behaviour dan library.", "Tiap aspek menampilkan <b>level dari tiap orang</b> (SME dan incumbent), sama seperti yang dilihat HR di 2.1.", "<b>Deskripsi level</b>: deskripsi level bersifat umum dan sama untuk semua job yang memakai aspek ini. SME memilih level yang jadi standar jabatan ini.", "Arah dan prioritas diturunkan dari satu pertanyaan: seberapa sering dipakai.", "Tombol kirim aktif setelah semua kartu di-Approve atau Correct."] },
     s14: { who: "mgr", goal: "Penutup yang singkat dan jelas tentang apa yang terjadi berikutnya.", tags: [["js", "Kartu terima kasih"]], pts: ["SME hanya diminta lagi bila pemeriksaan butir (opsional, di 2.2) diaktifkan, atau bila HR butuh klarifikasi."] },
     s22: { who: "hr", goal: "HR mereview semua hasil intake (SME/manager dan incumbent), lalu memvalidasi dan memutuskan tiap aspek. AI menggabungkan jawaban semua orang jadi satu ringkasan.", tags: [["new", "Ringkasan AI: aspek baru, update level, atau tidak berubah"], ["new", "Lihat jawaban per orang kapan saja"], ["new", "Upload library opsional untuk mencocokkan: gabung atau buat baru"]], pts: ["Awalnya ada ajakan upload library (opsional). Tanpa library, semua aspek dianggap baru.", "Tiap aspek berupa accordion: ringkasan AI, level dari tiap orang, kecocokan library, key behaviour dan core behaviour.", "HR memutuskan: <b>Setujui</b> atau <b>Tolak</b>. Jika mirip library, pilih Gabung atau Buat baru dulu.", "Setelah publish, pemetaan ke asesmen (2.2) bersifat opsional dan tidak harus sekaligus."] },
-    s23: { who: "hr", goal: "AI memilih metode dan menyusun butir untuk tiap aspek. HR atau konsultan meninjau, memilih apakah SME ikut memeriksa, lalu menerbitkan bank butir.", tags: [["xp", "Likert, SJT, BARS, pedoman skor, jejak ke perilaku sumber (Langkah 5)"], ["new", "Default dari AI; pengecualian saja yang perlu perhatian"], ["new", "SME check menjadi opsi (toggle), bukan layar sendiri"], ["new", "Dokumen keluaran muncul setelah terbit"]], pts: ["Pelaku: HR dan/atau konsultan. Disarankan konsultan karena merancang asesmen butuh keahlian khusus; kalau dirancang sendiri, kualitas desain menjadi tanggung jawab perusahaan.", "Aspek utama (Main) wajib punya minimal satu butir skenario; aspek yang belum punya diberi tanda dan memblokir terbit.", "<b>Accept all AI drafts</b> menyetujui semua butir sekaligus; buka satu aspek untuk mengedit atau regenerate.", "<b>Technical check by the SME</b> bersifat opsional. Bila dinyalakan, bank butir terbit setelah SME memverifikasi (di prototipe disimulasikan).", "Setelah terbit, tiga dokumen keluaran (kamus, kisi-kisi, bank butir) bisa diunduh."] }
+    s23: { who: "hr", goal: "AI memilih metode dan menyusun butir untuk tiap aspek. HR atau konsultan meninjau, memilih apakah SME ikut memeriksa, lalu menerbitkan bank butir.", tags: [["xp", "Likert, SJT, BARS, pedoman skor, jejak ke perilaku sumber (Langkah 5)"], ["new", "Default dari AI; pengecualian saja yang perlu perhatian"], ["new", "SME check menjadi opsi (toggle), bukan layar sendiri"], ["new", "Dokumen keluaran muncul setelah terbit"]], pts: ["Pelaku: HR dan/atau konsultan. Disarankan konsultan karena merancang asesmen butuh keahlian khusus; kalau dirancang sendiri, kualitas desain menjadi tanggung jawab perusahaan.", "Aspek utama (Main) wajib punya minimal satu butir skenario; aspek yang belum punya diberi tanda dan memblokir terbit.", "<b>Setujui semua draf AI</b> menyetujui semua butir sekaligus; buka satu aspek untuk mengedit atau regenerate.", "<b>Cek teknis oleh SME</b> bersifat opsional. Bila dinyalakan, bank butir terbit setelah SME memverifikasi (di prototipe disimulasikan).", "Setelah terbit, tiga dokumen keluaran (kamus, kisi-kisi, bank butir) bisa diunduh."] }
   };
 
   /* ---------- komponen bersama ---------- */
@@ -1440,18 +1455,18 @@ div.lvrow .input{flex:1}
     return '<nav class="stepper" aria-label="Steps">' + steps.map(function (st, i) {
       var k = i + 1 === cur ? "active" : i + 1 < cur ? "done" : "todo";
       return (i ? '<span class="st-line' + (i + 1 <= cur ? " done" : "") + '"></span>' : "") +
-        '<span class="st" data-state="' + k + '"><span class="st-dot">' + (k === "done" ? I("check-circle", "sm") : i + 1) + '</span><span class="st-lbl"><small>Step ' + (i + 1) + "</small><span>" + st + "</span></span></span>";
+        '<span class="st" data-state="' + k + '"><span class="st-dot">' + (k === "done" ? I("check-circle", "sm") : i + 1) + '</span><span class="st-lbl"><small>Langkah ' + (i + 1) + "</small><span>" + st + "</span></span></span>";
     }).join("") + "</nav>";
   }
   function simBar() { return ""; }
   function jobHead() {
-    return '<section class="card"><div class="profile-head" style="align-items:center;display:flex;justify-content:space-between"><div class="row" style="gap:8px 10px"><h1 class="h1" style="font-size:18px">Backend</h1><span class="badge gray">' + I("award", "sm") + 'Grade 4</span></div><button type="button" class="ghost-icon" aria-label="More">' + I("dots") + "</button></div></section>";
+    return '<section class="card"><div class="profile-head" style="align-items:center;display:flex;justify-content:space-between"><div class="row" style="gap:8px 10px"><h1 class="h1" style="font-size:18px">Product Designer</h1><span class="badge gray">' + I("award", "sm") + 'Grade 4</span></div><button type="button" class="ghost-icon" aria-label="More">' + I("dots") + "</button></div></section>";
   }
   var V2 = [
     { n: "Koordinasi Lintas Fungsi", c: "General", l: 2, d: "Menyelaraskan tindakan diri dengan tindakan orang lain untuk mencapai hasil bersama.", t: "Wawancara Perilaku (BEI)", u: 8 },
-    { n: "Rekayasa Perangkat Lunak", c: "Teknikal", l: 3, d: "Menulis, menguji, dan merawat kode yang benar, mudah dibaca, dan tahan terhadap perubahan.", t: "Uji Kerja Coding", u: 4 },
-    { n: "Pengelolaan Data", c: "Teknikal", l: 2, d: "Menyiapkan, menganalisis, dan menjaga mutu data agar layak dipakai untuk pengambilan keputusan.", t: "Tes Pengetahuan Teknis", u: 2 },
-    { n: "Penanganan Insiden", c: "Teknikal", l: 2, d: "Menangani gangguan layanan produksi sesuai prosedur eskalasi tim.", t: "Wawancara Perilaku (BEI)", u: 3 }
+    { n: "Desain Antarmuka", c: "Teknikal", l: 3, d: "Merancang tampilan yang jelas, mudah dipakai, dan sesuai kebutuhan pengguna.", t: "Uji Kerja Desain", u: 4 },
+    { n: "Riset Pengguna", c: "Teknikal", l: 2, d: "Menggali kebutuhan dan perilaku pengguna lewat wawancara, observasi, dan data.", t: "Wawancara Perilaku (BEI)", u: 2 },
+    { n: "Konsistensi Antarmuka", c: "Teknikal", l: 2, d: "Menjaga komponen dan tampilan tetap seragam di seluruh produk.", t: "Tes Pengetahuan Teknis", u: 3 }
   ];
   function v2card(k) {
     return '<div class="aspect-card" style="cursor:default"><span class="between" style="align-items:flex-start;gap:10px;display:flex"><b class="t">' + k.n + "</b>" + pips(k.l, 5) + '</span><span class="desc">' + k.d + '</span><span class="foot" style="display:flex;justify-content:space-between"><span class="row" style="gap:5px">' + I("file-desc", "sm") + k.t + '</span><span class="sub">Used in <span class="pill num">' + k.u + "</span> jobs</span></span></div>";
@@ -1471,12 +1486,12 @@ div.lvrow .input{flex:1}
   function jobPick() {
     var nj = ui.newJob;
     var note = nj
-      ? '<div class="alert success">' + I("check-circle") + '<div class="grow"><b>New job created: Backend Engineer (pilot)</b><br>No specification yet, so the interview starts from scratch and every aspect will be New.</div><button type="button" class="btn outline sm" data-act="newjob" data-v="0">Use the existing job instead</button></div>'
-      : '<div class="alert">' + I("alert") + '<div class="grow"><b>A similar job already exists: Backend Engineer</b><br>Specification v2, 8 months old. Using it keeps versions together (v3 will follow v2).</div><button type="button" class="btn outline sm" data-act="newjob" data-v="1">Create as a new job instead</button></div>';
-    return '<section class="card stack" style="gap:12px"><div><label class="lbl">Job</label><div class="row" style="gap:10px"><input class="input" style="max-width:320px" value="Backend Engineer" aria-label="Job title"><span class="badge gray">Grade 4</span></div>' +
+      ? '<div class="alert success">' + I("check-circle") + '<div class="grow"><b>New job created: Product Designer (pilot)</b><br>No specification yet, so the interview starts from scratch and every aspect will be New.</div><button type="button" class="btn outline sm" data-act="newjob" data-v="0">Use the existing job instead</button></div>'
+      : '<div class="alert">' + I("alert") + '<div class="grow"><b>A similar job already exists: Product Designer</b><br>Specification v2, 8 months old. Using it keeps versions together (v3 will follow v2).</div><button type="button" class="btn outline sm" data-act="newjob" data-v="1">Create as a new job instead</button></div>';
+    return '<section class="card stack" style="gap:12px"><div><label class="lbl">Job</label><div class="row" style="gap:10px"><input class="input" style="max-width:320px" value="Product Designer" aria-label="Job title"><span class="badge gray">Grade 4</span></div>' +
       '<p class="sub" style="margin-top:6px">Outside Kelola there is no job index. Type the job title; we match it against jobs already created in this pilot.</p></div>' + note +
       (nj ? "" : '<details><summary class="h2" style="font-size:14px;cursor:pointer">' + I("plus", "sm") + "Job not in the list? Create a new job</summary>" +
-      '<div class="ctx-grid" style="margin-top:10px"><div><label class="lbl">Job title</label><input class="input" placeholder="e.g. Site Reliability Engineer"></div><div><label class="lbl">Department</label><input class="input" placeholder="e.g. Engineering"></div>' +
+      '<div class="ctx-grid" style="margin-top:10px"><div><label class="lbl">Job title</label><input class="input" placeholder="e.g. UX Researcher"></div><div><label class="lbl">Department</label><input class="input" placeholder="e.g. Product & Design"></div>' +
       '<div><label class="lbl">Grade / seniority</label><input class="input" placeholder="e.g. Grade 4 · Senior"></div><div><label class="lbl">Purpose of the job <span class="opt">optional</span></label><input class="input" placeholder="One or two sentences"></div>' +
       '<div style="grid-column:1/-1"><label class="lbl">Existing job description <span class="opt">optional</span></label><div class="row" style="gap:8px"><button type="button" class="btn outline sm" data-x="upload">' + I("upload", "sm") + 'Upload file</button><span class="sub">or paste text. If given, the AI uses it as a starting point for the interview questions.</span></div></div></div>' +
       '<div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn primary sm" data-act="newjob" data-v="1">Create job</button></div></details>') + "</section>";
@@ -1524,12 +1539,12 @@ div.lvrow .input{flex:1}
       "<li><b>Selalu job baru dari nol</b>: job belum punya aspek sama sekali, jadi semua aspek berstatus New dan spesifikasi pertama terbit sebagai v1.</li>" +
       "<li><b>Flow di luar Kelola</b>: job diketik atau dibuat manual (dengan peringatan job mirip), dipetakan ke job index Kelola nanti, undangan lewat email, konteks perusahaan diisi HR dan hanya baca untuk SME.</li>" +
       "<li><b>Jalur cepat HR</b>: aspek tanpa masalah di-accept sekaligus.</li>" +
-      "<li>Fidelitas mid-fi: layar statis dengan interaksi seperlunya, data contoh Backend.</li></ol></details></div>";
+      "<li>Fidelitas mid-fi: layar statis dengan interaksi seperlunya, data contoh Product Designer.</li></ol></details></div>";
   }
 
   function rS01() {
     return crumbs([{ t: "Job & Position", go: "s01" }, { t: "New job" }]) + '<div class="stack"><section class="card stack" style="gap:12px"><div><h1 class="h1">Create job</h1><p class="sub" style="margin-top:4px">Outside Kelola there is no job index, so HR creates the job here. A new job has no aspects yet: the specification is built from scratch from the SME interview.</p></div>' +
-      '<div class="ctx-grid"><div><label class="lbl">Job title</label><input class="input" value="Backend Engineer"></div><div><label class="lbl">Department</label><input class="input" value="Engineering"></div>' +
+      '<div class="ctx-grid"><div><label class="lbl">Job title</label><input class="input" value="Product Designer"></div><div><label class="lbl">Department</label><input class="input" value="Product & Design"></div>' +
       '<div><label class="lbl">Grade / seniority</label><input class="input" value="Grade 4"></div><div><label class="lbl">Purpose of the job <span class="opt">optional</span></label><input class="input" placeholder="One or two sentences"></div>' +
       '<div style="grid-column:1/-1"><label class="lbl">Existing job description <span class="opt">optional</span></label><div class="row" style="gap:8px"><button type="button" class="btn outline sm" data-x="upload">' + I("upload", "sm") + 'Upload file</button><span class="sub">or paste text. If given, the AI uses it as a starting point for the interview questions.</span></div></div></div>' +
       '<div class="row" style="justify-content:flex-end"><button type="button" class="btn primary" data-go="s02">Create job and invite SME ' + I("arrow-right", "sm") + "</button></div></section></div>";
@@ -1538,7 +1553,7 @@ div.lvrow .input{flex:1}
     var modal = '<div class="modal-back"><div class="modal" role="dialog" style="max-width:520px"><div class="modal-head"><h2 class="h1" style="font-size:18px">Invite SME</h2><button type="button" class="ghost-icon" data-go="s01" aria-label="Close">' + I("x", "lg") + "</button></div>" +
       '<div class="modal-body"><div><label class="lbl">SME\'s email</label><input class="input" value="iqbal.maulana@gti.co.id"><p class="sub" style="margin-top:4px">Knows what the job needs. You only need to invite one person, for example the manager. They become the PIC and can invite their team from inside the interview.</p></div>' +
       '<div><label class="lbl">Incumbent\'s email <span class="opt">optional</span></label><input class="input" placeholder="name@company.co.id"><p class="sub" style="margin-top:4px">Asked about the work they do day to day, not about expectations.</p></div>' +
-      '<div><label class="lbl">Message <span class="opt">optional</span></label><textarea class="msgbox">Please help us describe the current work of Backend. It takes about 15 minutes.</textarea></div>' +
+      '<div><label class="lbl">Message <span class="opt">optional</span></label><textarea class="msgbox">Please help us describe the current work of Product Designer. It takes about 15 minutes.</textarea></div>' +
       '<div><p class="lbl">Due date</p><div class="row"><span class="seg"><button type="button" aria-pressed="false">3 days</button><button type="button" aria-pressed="true">7 days</button><button type="button" aria-pressed="false">14 days</button></span><span class="sub">until 14 December 2026</span></div></div></div>' +
       '<div class="modal-foot"><button type="button" class="btn gray" data-go="s01">Cancel</button><button type="button" class="btn primary" data-go="s03">' + I("send", "sm") + "Send invitation</button></div></div></div>";
     return profileShell(specTab()) + modal;
@@ -1552,21 +1567,21 @@ div.lvrow .input{flex:1}
         : '<button type="button" class="btn gray sm" data-x="reminder">' + I("bell", "sm") + "Send reminder</button>" + (live ? '<button type="button" class="btn subtle" data-go="s12">' + I("arrow-right", "sm") + "Open as " + name.split(" ")[0] + "</button>" : "");
       return '<li class="inv"><span class="who">' + av(name) + '<span class="min0"><b>' + job + '</b><span class="sub">' + role + " · " + name + " · due " + due + "</span></span></span>" + badge + '<span class="acts-r">' + act + "</span></li>";
     }
-    var list = '<ul class="invites">' + inv("Backend", "SME · PIC", "Iqbal Maulana", "14 Dec", d ? "done" : "sent", true) + inv("Backend", "Incumbent", "Dewi Anggraini", "14 Dec", "sent") + inv("Data Analyst", "SME", "Sinta Dewi", "10 Dec", "late") + inv("Product Designer", "SME", "Raka Pratama", "16 Dec", "sent") + inv("Finance Staff", "SME", "Maya Lestari", "5 Dec", "done") + "</ul>";
-    var foot = d ? "" : '<div class="between" style="margin-top:4px;padding-top:12px;border-top:1px solid var(--n2)"><span class="sub">Prototype: simulate a response on Backend.</span><button type="button" class="btn gray sm" data-act="all-done">' + I("check-circle", "sm") + "Simulate: SME responded</button></div>";
+    var list = '<ul class="invites">' + inv("Product Designer", "SME · PIC", "Iqbal Maulana", "14 Dec", d ? "done" : "sent", true) + inv("Product Designer", "Incumbent", "Dewi Anggraini", "14 Dec", "sent") + inv("Data Analyst", "SME", "Sinta Dewi", "10 Dec", "late") + inv("UX Writer", "SME", "Raka Pratama", "16 Dec", "sent") + inv("Finance Staff", "SME", "Maya Lestari", "5 Dec", "done") + "</ul>";
+    var foot = d ? "" : '<div class="between" style="margin-top:4px;padding-top:12px;border-top:1px solid var(--n2)"><span class="sub">Prototype: simulate a response on Product Designer.</span><button type="button" class="btn gray sm" data-act="all-done">' + I("check-circle", "sm") + "Simulate: SME responded</button></div>";
     return crumbs([{ t: "Job & Position", go: "s01" }, { t: "Invitations" }]) +
       '<div class="stack"><section class="card stack" style="gap:12px"><div class="between"><h1 class="h1">Invitations</h1><button type="button" class="btn primary sm" data-go="s01">' + I("plus", "sm") + "Add another job</button></div>" + list + foot + "</section></div>";
   }
 
   var STEPS1 = ["Interview", "Review"];
   function mgrHeaderCard() {
-    return '<div class="job-context"><span class="tile">' + I("briefcase", "lg") + '</span><div class="grow"><p class="sub">JOB</p><div class="row" style="gap:8px"><b class="t" style="font-size:16px;color:var(--n9)">Backend</b><span class="badge gray">Grade 4</span><span class="badge gray">' + I("armchair", "sm") + '4 positions</span></div><p class="sub" style="margin-top:2px">No specification yet: this job is new.</p></div></div>';
+    return '<div class="job-context"><span class="tile">' + I("briefcase", "lg") + '</span><div class="grow"><p class="sub">JOB</p><div class="row" style="gap:8px"><b class="t" style="font-size:16px;color:var(--n9)">Product Designer</b><span class="badge gray">Grade 4</span><span class="badge gray">' + I("armchair", "sm") + '4 positions</span></div><p class="sub" style="margin-top:2px">No specification yet: this job is new.</p></div></div>';
   }
   function rS00() {
     var c = ui.ctx, vals = Object.keys(c.values);
     return '<div class="stack"><section class="card stack" style="gap:16px"><div><h1 class="h1">Company context</h1><p class="sub" style="margin-top:4px">Used by the AI throughout. Entered manually while the pilot runs outside Kelola; in Kelola it is prefilled.</p></div>' +
-      '<div class="ctx-grid"><div><label class="lbl">Company &amp; industry</label><input class="input" value="TE · Fintech (payments)"></div><div><label class="lbl">Company size</label><input class="input" value="250 employees · 40 engineers"></div>' +
-      '<div style="grid-column:1/-1"><label class="lbl">Business context</label><input class="input" value="High daily transaction volume, strict regulation, 24/7 on-call"></div>' +
+      '<div class="ctx-grid"><div><label class="lbl">Company &amp; industry</label><input class="input" value="TE · Fintech (payments)"></div><div><label class="lbl">Company size</label><input class="input" value="250 employees · 12 designers"></div>' +
+      '<div style="grid-column:1/-1"><label class="lbl">Business context</label><input class="input" value="Consumer payment app with millions of users, strict regulation, releases every 2 weeks"></div>' +
       '</div>' +
       '<div class="row" style="justify-content:flex-end"><button type="button" class="btn primary" data-go="s01">Continue ' + I("arrow-right", "sm") + "</button></div></section></div>";
   }
@@ -1589,17 +1604,17 @@ div.lvrow .input{flex:1}
   var NQ = 10;
   var QTGT = { 0: [0, 1, 2], 1: [0], 2: [3], 3: [1], 4: [2], 5: [3], 6: [4], 7: [5], 8: [6], 9: [] };
   var DED = { 0: [1], 1: [3], 2: [4], 3: [2, 5], 4: [6], 5: [7], 6: [8] };
-  var TOOLDB = ["Go", "Golang", "Kafka", "Kubernetes", "K8s", "Docker", "Postgres", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "RabbitMQ", "AWS", "GCP", "Azure", "Grafana", "Prometheus", "Datadog", "Jenkins", "GitHub", "GitLab", "Git", "Jira", "Terraform", "Linux", "Python", "Java", "Node.js", "React", "Figma", "Excel", "SQL", "Tableau", "Power BI", "Looker"];
+  var TOOLDB = ["Figma", "FigJam", "Maze", "Hotjar", "Mixpanel", "Amplitude", "Lottie", "ProtoPie", "Miro", "Notion", "Zeplin", "Framer", "Sketch", "Adobe XD", "Go", "Golang", "Kafka", "Kubernetes", "K8s", "Docker", "Postgres", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "RabbitMQ", "AWS", "GCP", "Azure", "Grafana", "Prometheus", "Datadog", "Jenkins", "GitHub", "GitLab", "Git", "Jira", "Terraform", "Linux", "Python", "Java", "Node.js", "React", "Figma", "Excel", "SQL", "Tableau", "Power BI", "Looker"];
   var TOOLNORM = { golang: "Go", k8s: "Kubernetes", postgres: "PostgreSQL" };
-  var SKILLDB = [["debugging", "Debugging"], ["code review", "Code review"], ["meninjau pr", "Code review"], ["on-call", "Penanganan insiden"], ["insiden", "Penanganan insiden"], ["post-mortem", "Menulis post-mortem"], ["mentoring", "Mentoring"], ["membimbing", "Mentoring"], ["desain sistem", "Desain sistem"], ["optimasi", "Optimasi performa"], ["testing", "Testing"], ["dokumentasi", "Dokumentasi"], ["komunikasi", "Komunikasi dengan tim lain"], ["koordinasi", "Koordinasi lintas tim"], ["analisis", "Analisis masalah"], ["presentasi", "Presentasi"], ["negosiasi", "Negosiasi"]];
-  var SKILL_SUG = ["Debugging", "Code review", "Penanganan insiden", "Desain sistem", "Optimasi performa", "Komunikasi dengan tim lain", "Mentoring", "Dokumentasi"];
-  var TOOL_SUG = ["Go", "Kafka", "Kubernetes", "Docker", "PostgreSQL", "Redis", "Grafana", "Git"];
-  var TASK_SUG = ["Mengembangkan fitur baru", "Merawat sistem yang sudah berjalan", "Menangani insiden", "Meninjau pekerjaan rekan", "Berkoordinasi dengan tim lain"];
-  var CRIT_OPTS = ["Beban puncak atau lonjakan trafik", "Insiden di luar jam kerja", "Permintaan mendadak dari bisnis", "Rilis bermasalah dan perlu rollback", "Data tidak konsisten antar sistem", "Prioritas bentrok antar tim"];
-  var SVW_OPTS = ["Menelusuri masalah sendiri sebelum bertanya", "Komunikasi jelas ke pihak non-teknis", "Mengantisipasi risiko sebelum terjadi", "Kualitas konsisten saat di bawah tekanan", "Cepat belajar hal baru"];
+  var SKILLDB = [["riset", "Riset pengguna"], ["wawancara", "Riset pengguna"], ["usability", "Usability testing"], ["prototipe", "Prototyping"], ["prototype", "Prototyping"], ["user flow", "User flow"], ["wireframe", "Wireframing"], ["design system", "Design system"], ["handoff", "Handoff ke developer"], ["critique", "Design critique"], ["meninjau desain", "Design critique"], ["debugging", "Debugging"], ["code review", "Code review"], ["meninjau pr", "Code review"], ["on-call", "Penanganan insiden"], ["insiden", "Penanganan insiden"], ["post-mortem", "Menulis post-mortem"], ["mentoring", "Mentoring"], ["membimbing", "Mentoring"], ["desain sistem", "Desain sistem"], ["optimasi", "Optimasi performa"], ["testing", "Testing"], ["dokumentasi", "Dokumentasi"], ["komunikasi", "Komunikasi dengan tim lain"], ["koordinasi", "Koordinasi lintas tim"], ["analisis", "Analisis masalah"], ["presentasi", "Presentasi"], ["negosiasi", "Negosiasi"]];
+  var SKILL_SUG = ["Riset pengguna", "Usability testing", "User flow", "Prototyping", "Design system", "Handoff ke developer", "Design critique", "Presentasi desain"];
+  var TOOL_SUG = ["Figma", "FigJam", "Maze", "Hotjar", "Mixpanel", "ProtoPie", "Notion", "Jira"];
+  var TASK_SUG = ["Mendesain fitur baru", "Memperbaiki alur yang sudah berjalan", "Melakukan riset pengguna", "Meninjau desain rekan", "Berkoordinasi dengan PM dan developer"];
+  var CRIT_OPTS = ["Deadline rilis yang mepet", "Masukan stakeholder saling bertentangan", "Permintaan mendadak dari bisnis", "Hasil implementasi tidak sesuai desain", "Data pengguna bertentangan dengan asumsi tim", "Prioritas bentrok antar tim"];
+  var SVW_OPTS = ["Mengambil keputusan desain berdasarkan data", "Komunikasi jelas ke pihak non-desain", "Mengantisipasi risiko sebelum terjadi", "Kualitas konsisten saat di bawah tekanan", "Cepat belajar hal baru"];
   var DEPTH_OPTS = ["Paham dasar", "Mandiri", "Jadi rujukan tim", "Bisa membimbing orang lain"];
   var CONFIRM_OPTS = ["Sudah sesuai", "Ada yang kurang atau salah"];
-  var EX = { 0: "Saya merawat service Go dan consumer Kafka berbeban tinggi, ikut on-call, dan meninjau PR dua engineer junior. Saya harus bisa debugging, menulis post-mortem, dan menjelaskan keputusan ke tim produk. Tools harian: Go, Kafka, Kubernetes, Grafana.", 6: "Debit ganda akibat retry turun ke nol. Insiden saat payday tertangani tanpa eskalasi ke senior lain. Dua engineer junior bisa merge PR dengan revisi minimal." };
+  var EX = { 0: "Saya mendesain alur checkout dan onboarding aplikasi pembayaran, melakukan wawancara pengguna dan usability test, lalu menyiapkan handoff ke developer. Saya juga meninjau desain dua junior designer dan mempresentasikan alasan desain ke tim produk. Tools harian: Figma, FigJam, Maze, Mixpanel.", 6: "Drop-off di langkah pembayaran turun dari 40% ke 15%. Komponen baru tercatat di design system tanpa duplikasi. Dua junior designer bisa mempresentasikan desainnya sendiri ke PM." };
   var LV = { room: "demo", base: "", me: null, people: { ai: { n: "AI", c: "#2f95de", r: "ai" } }, peers: {}, qa: [], draft: { text: "", au: [] }, sel: {}, other: "", selQ: -1, carets: {}, typing: {}, confirming: {}, mis: {}, lastSnap: 0, digging: "", fresh: "", example: false, modal: "" };
 
   function qs(s) { return document.querySelector(s); }
@@ -1916,7 +1931,7 @@ div.lvrow .input{flex:1}
   function modalHtml() {
     var me = LV.me, link = joinLink();
     if (LV.modal === "join") {
-      return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:460px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Gabung ke interview</h2><p class="sub" style="margin:4px 0 0">Kamu diundang untuk menjawab bersama tentang pekerjaan <b>Backend Engineer</b>.</p></div></div>' +
+      return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:460px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Gabung ke interview</h2><p class="sub" style="margin:4px 0 0">Kamu diundang untuk menjawab bersama tentang pekerjaan <b>Product Designer</b>.</p></div></div>' +
         '<div class="modal-body"><div><label class="lbl" for="joinName">Nama kamu</label><input class="input" id="joinName" placeholder="mis. Rina Kusuma" maxlength="40" autocomplete="off"><p class="sub" style="margin-top:4px">Tampil di samping kursor dan di semua yang kamu tulis. Tidak perlu akun.</p></div>' +
         '<div><label class="lbl">Peran kamu</label><span class="seg sm">' + [["SME", "SME · paham pekerjaan ini"], ["Incumbent", "Incumbent · sedang menjalankan jabatan ini"]].map(function (o) { return '<button type="button" data-act="jrole" data-v="' + o[0] + '" aria-pressed="' + ((LV.jr || "SME") === o[0]) + '">' + o[1] + "</button>"; }).join("") + '</span><p class="sub" style="margin-top:4px">Dipakai HR untuk membedakan jawaban SME dan incumbent saat review.</p></div></div>' +
         '<div class="modal-foot"><button type="button" class="btn primary" data-act="join">' + I("arrow-right", "sm") + "Gabung</button></div></div></div>";
@@ -1962,7 +1977,7 @@ div.lvrow .input{flex:1}
     var live = slotsLive(), cov = live.filter(function (s) { return s.st === "full"; }).length, owner = isOwner();
     var online = me ? [me.id].concat(others) : others;
     var people = online.slice(0, 6).map(function (id) { return '<span class="pchip">' + pav(id, true) + "<b>" + esc(first(person(id).n)) + "</b>" + "<em>" + (id === (me && me.id) ? "Kamu · " : "") + roleOf(id) + "</em>" + "</span>"; }).join("") + (online.length > 6 ? '<span class="sub">+' + (online.length - 6) + "</span>" : "");
-    var head = '<section class="card lv-head"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 1 · Interview</p><h1 class="h1" style="margin-top:4px">Backend Engineer</h1><p class="sub" style="margin:4px 0 0">Satu jawaban bersama per pertanyaan: SME dan incumbent menjawab bareng, kirim sekali.</p></div>' +
+    var head = '<section class="card lv-head"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 1 · Interview</p><h1 class="h1" style="margin-top:4px">Product Designer</h1><p class="sub" style="margin:4px 0 0">Satu jawaban bersama per pertanyaan: SME dan incumbent menjawab bareng, kirim sekali.</p></div>' +
       '<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">' + people + '<button type="button" class="btn outline" data-act="invite"' + (me ? "" : " disabled") + ">" + I("users", "sm") + "Undang tim</button></div></div>" +
       '<div class="qprog" role="progressbar" aria-valuemin="0" aria-valuemax="' + NQ + '" aria-valuenow="' + n + '"><i style="width:' + Math.round(n / NQ * 100) + '%"></i></div><p class="sub" style="margin:6px 0 0">' + (q ? "Pertanyaan " + (n + 1) + " dari " + NQ + " · tiap pertanyaan mengisi satu target di Information Map" : "Semua " + NQ + " pertanyaan terjawab") + "</p>" +
       (me && !others.length && !n ? '<div class="alert info" style="margin-top:12px">' + I("info") + '<div class="grow"><b>Baru kamu di sini.</b> HR mengundang kamu; undang SME atau incumbent yang paling paham pekerjaan ini supaya bisa menjawab bersama.</div><button type="button" class="btn outline sm" data-act="invite">Undang tim</button></div>' : "") + "</section>";
@@ -2026,12 +2041,12 @@ div.lvrow .input{flex:1}
       return '<button type="button" class="lvrow" aria-pressed="' + (k.level === i + 1) + '" data-act="level" data-id="' + k.id + '" data-v="' + (i + 1) + '"><b>L' + (i + 1) + " · " + n + "</b><span>" + lvDesc(k, i) + "</span></button>";
     }).join("") + "</div>";
   }
-  var BLIB = { a3: { 0: { text: "Menelusuri log dan trace saat terjadi gangguan layanan", conf: 88 } }, a4: { 0: { text: "Membimbing rekan junior secara rutin lewat review", conf: 90 } } };
+  var BLIB = { a3: { 0: { text: "Mengecek komponen di design system sebelum membuat layar baru", conf: 88 } }, a4: { 0: { text: "Membimbing desainer junior secara rutin lewat critique", conf: 90 } } };
   var CORE = {
-    a1: [{ c: "Menemukan titik rawan pada alur pemrosesan berbeban tinggi", x: "consumer Kafka, layanan Go", lib: false }, { c: "Menjaga proses yang diulang tetap aman", x: "penanda unik, transaksi", lib: true }, { c: "Memantau sistem dan bertindak sebelum gangguan meluas", x: "lag consumer, retry otomatis", lib: true }, { c: "Menjaga proses yang diulang tetap aman", x: "pencatatan transaksi", lib: true }],
-    a2: [{ c: "Memeriksa kondisi sistem sebelum bertindak", x: "versi deployment", lib: true }, { c: "Menjalankan prosedur pemulihan sesuai panduan", x: "rollback", lib: true }, { c: "Memastikan hasil tindakan sesuai harapan", x: "status layanan", lib: true }],
-    a3: [{ c: "Menelusuri penyebab gangguan secara mandiri", x: "log dan trace lintas layanan", lib: true }, { c: "Memilih tindakan pemulihan dan menjelaskan alasannya", x: "rollback atau hotfix", lib: false }, { c: "Mendokumentasikan pelajaran agar bisa dipakai orang lain", x: "post-mortem", lib: true }],
-    a4: [{ c: "Membimbing rekan yang lebih junior secara rutin", x: "review dan diskusi", lib: true }, { c: "Menjelaskan pertimbangan beserta konsekuensinya", x: "desain, waktu, risiko", lib: false }, { c: "Menyampaikan pilihan kepada orang di luar bidangnya", x: "tim non-teknis", lib: false }]
+    a1: [{ c: "Menemukan masalah dari data perilaku pengguna", x: "data funnel, rekaman sesi", lib: false }, { c: "Menguji solusi ke pengguna sebelum diterapkan", x: "prototipe, usability test", lib: true }, { c: "Menyusun solusi berdasarkan temuan riset", x: "user flow, wawancara pengguna", lib: true }, { c: "Menguji solusi ke pengguna sebelum diterapkan", x: "validasi alur", lib: true }],
+    a2: [{ c: "Memeriksa kebutuhan sebelum membuat solusi", x: "komponen interaktif", lib: true }, { c: "Membuat contoh solusi mengikuti panduan", x: "prototipe Figma", lib: true }, { c: "Memastikan hasil akhir sesuai rancangan", x: "implementasi developer", lib: true }],
+    a3: [{ c: "Memakai standar yang ada sebelum membuat yang baru", x: "design system, token", lib: true }, { c: "Memilih solusi dan menjelaskan alasannya", x: "komponen atau varian baru", lib: false }, { c: "Mendokumentasikan hasil agar bisa dipakai orang lain", x: "spesifikasi handoff", lib: true }],
+    a4: [{ c: "Membimbing rekan yang lebih junior secara rutin", x: "design critique", lib: true }, { c: "Menjelaskan pertimbangan beserta konsekuensinya", x: "pengguna, bisnis", lib: false }, { c: "Menyampaikan pilihan kepada orang di luar bidangnya", x: "tim non-desain", lib: false }]
   };
   var CORETXT = {};
   SK.forEach(function (q) { q.kb.forEach(function (t, i) { if (CORE[q.id] && CORE[q.id][i]) CORETXT[t] = CORE[q.id][i]; }); });
@@ -2129,7 +2144,7 @@ div.lvrow .input{flex:1}
       SK.map(function (q) { var bs = kbsOf(q); return '<div class="stack" style="gap:6px;margin-bottom:12px"><p class="cap">' + esc(q.name) + "</p>" + q.kb.map(function (t, j) { var on = !!ui.sel[q.id + ":" + j]; return '<button type="button" class="dline" data-act="dsel" data-id="' + q.id + '" data-i="' + j + '" aria-pressed="' + on + '"><span class="box">' + (on ? "✓" : "") + '</span><span class="tx">' + t + "</span>" + srcChips(q, j) + "</button>"; }).join("") + "</div>"; }).join("");
     var sugs = "";
     if (a1.dup && !a1.dupDone) sugs += '<div class="sug"><span><b>Hal yang sama disebut dua kali.</b> “' + a1.kb[a1.dup.a] + '” (Iqbal, Rina) dan “' + a1.kb[a1.dup.b] + '” (Rina).</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="dup-merge" data-id="a1">Gabungkan</button><button type="button" class="btn outline sm" data-act="dup-keep" data-id="a1">Biarkan keduanya</button></span></div>';
-    var di = a3.kb.indexOf("Menulis post-mortem yang bisa dibaca tim lain");
+    var di = a3.kb.indexOf("Menulis spesifikasi handoff yang bisa dipahami developer");
     if (di >= 0 && !ag.doni) sugs += '<div class="sug"><span><b>Hanya satu orang yang menyebut ini.</b> “' + a3.kb[di] + '” hanya dari Doni (incumbent). Pertahankan, atau cek ke Iqbal dan Rina?</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="agent-keep">Pertahankan</button><button type="button" class="btn outline sm" data-act="agent-rm">Hapus</button></span></div>';
     if (!ag.cov) sugs += '<div class="sug"><span><b>Cakupan tipis.</b> “' + esc(sk("a2").name) + '” belum didukung orang kedua. Pertanyaan singkat ke Rina bisa mengonfirmasinya.</span><span class="row" style="gap:6px"><button type="button" class="btn outline sm" data-act="agent-cov">Tanya Rina</button><button type="button" class="btn subtle sm" data-act="agent-cov">Abaikan</button></span></div>';
     if (!sugs) sugs = '<p class="sub">Tidak ada saran lagi. Semua sudah dicek.</p>';
@@ -2140,9 +2155,9 @@ div.lvrow .input{flex:1}
   var NEEDS = [["a1"], ["a3", "a2"], ["a4"], ["a4"]];
   function rS13() {
     var n = mgrCount(), ok = n === SK.length;
-    var rows = [["Merawat service Go dan consumer Kafka berbeban tinggi", "Baru", "success"], ["Menelusuri dan menangani insiden saat on-call", "Baru", "success"], ["Meninjau PR dua engineer junior", "Baru", "success"], ["Menjelaskan pertimbangan desain ke tim produk", "Baru", "success"]];
+    var rows = [["Mendesain alur checkout dari hasil riset pengguna", "Baru", "success"], ["Menjaga konsistensi komponen dan menyiapkan handoff", "Baru", "success"], ["Meninjau desain dua junior designer", "Baru", "success"], ["Mempresentasikan alasan desain ke tim produk", "Baru", "success"]];
     return stepper(STEPS1, 2) + '<div class="stack">' +
-      '<section class="card"><div class="between"><div><h1 class="h1">Review · Backend Engineer</h1><p class="sub" style="margin-top:4px">Cek tiap aspek: setujui, atau koreksi untuk HR. Setelah semua direview, kirim ke HR.</p></div>' +
+      '<section class="card"><div class="between"><div><h1 class="h1">Review · Product Designer</h1><p class="sub" style="margin-top:4px">Cek tiap aspek: setujui, atau koreksi untuk HR. Setelah semua direview, kirim ke HR.</p></div>' +
       '<button type="button" class="btn ' + (ok ? "primary" : "") + '" ' + (ok ? 'data-go="s14"' : "disabled") + ">Kirim ke HR (" + n + "/4) " + I("arrow-right", "sm") + "</button></div></section>" + smeBanner() + scaleCard("sme") +
       '<section class="card"><h2 class="h2">Tugas dan aspek yang dibutuhkan</h2><p class="sub" style="margin-top:4px">AI memetakan tiap tugas ke aspek yang dibutuhkan untuk mengerjakannya. Cek tidak ada yang terlewat; HR nanti mencocokkannya dengan library.</p><ul class="acts" style="margin-top:8px">' + rows.map(function (r, ri) { return '<li class="row between" style="gap:10px;align-items:flex-start"><span><span>' + r[0] + '</span><span class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px"><span class="sub">butuh:</span>' + (NEEDS[ri] || []).map(function (id) { return '<span class="badge outline">' + esc(sk(id).name) + "</span>"; }).join("") + "</span></span>" + (r[1] ? '<span class="badge ' + r[2] + '">' + r[1] + "</span>" : "") + "</li>"; }).join("") + "</ul></section>" +
       '<h2 class="h2" style="font-size:16px">Aspek <span class="sub" style="font-weight:400">' + n + " dari " + SK.length + " direview</span></h2>" +
@@ -2185,7 +2200,7 @@ div.lvrow .input{flex:1}
     if (!k.match) return '<span class="badge gray">Aspek baru</span>';
     return '<span class="sub">Sama dengan <b>' + k.match.name + '</b> (' + k.match.conf + '%)</span><span class="seg sm" style="margin-left:8px">' + [["linked", "Pakai itu"], ["new", "Tetap baru"]].map(function (o) { return '<button type="button" data-act="link" data-id="' + k.id + '" data-v="' + o[0] + '" aria-pressed="' + (k.link === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span>";
   }
-  var REFS = ["SFIA · Incident management, level 3", "ITIL 4 · Incident management", "Runbook internal tim SRE"];
+  var REFS = ["Nielsen Norman Group · Usability heuristics", "Material Design 3 · Components", "Design system internal tim Produk"];
   function refBlock(k) {
     if (k.refOk) return '<p class="sub" style="margin:12px 0 0">' + gl("Referensi", "ref") + ": <b>" + esc(k.ref) + "</b></p>";
     var G0 = tip("Standar atau dokumen yang menjelaskan seperti apa kemampuan yang baik untuk aspek ini, misalnya SFIA, ITIL, atau runbook internal. Dengan ini level bisa dicek terhadap sesuatu di luar interview.", "<b>Referensi teknis</b>" + I("info", "sm"), "tip-start");
@@ -2210,7 +2225,7 @@ div.lvrow .input{flex:1}
   }
   function hrCount() { return SK.filter(function (k) { return k.hr === "approved"; }).length; }
   function consultBar() { return ""; }
-  function consultBtn() { return ui.consult ? '<span class="badge gray">Sent to consultant</span>' : '<button type="button" class="btn gray sm" data-act="consult">Send to consultant</button>'; }
+  function consultBtn() { return ui.consult ? '<span class="badge gray">Dikirim ke konsultan</span>' : '<button type="button" class="btn gray sm" data-act="consult">Kirim ke konsultan</button>'; }
   function takerCard() {
     return '<section class="card"><p class="cap">' + I("users-group", "sm") + 'Siapa yang mengerjakan asesmen ini?</p><div class="chips" style="margin-top:8px">' + [["emp", "Karyawan internal di posisi ini"], ["cand", "Kandidat rekrutmen"]].map(function (o) { return '<button type="button" class="chip-in" data-act="taker" data-v="' + o[0] + '" aria-pressed="' + !!ui.taker[o[0]] + '">' + o[1] + "</button>"; }).join("") + '</div><p class="sub" style="margin-top:8px">Yang mengerjakan adalah orang yang dinilai, bukan SME. Berlaku untuk semua butir di bawah.</p></section>';
   }
@@ -2232,9 +2247,9 @@ div.lvrow .input{flex:1}
     return '<article class="arow' + (open ? " open" : "") + '"><button type="button" class="arow-h" data-act="xtog" data-id="' + k.id + '" aria-expanded="' + open + '"><span class="tile">' + I(k.icon) + '</span><span class="min0" style="flex:1;display:flex;flex-direction:column;gap:4px;text-align:left"><b>' + k.name + '</b><span class="row" style="gap:6px;flex-wrap:wrap">' + st + (k.match ? '<span class="badge success">' + I("layers", "sm") + (k.link === "linked" ? "Tertaut: " : "Mirip: ") + k.match.name + "</span>" : '<span class="badge gray">Aspek baru</span>') + "</span>" + (at.length && k.hr !== "approved" ? '<span class="sub">' + reasonDesc(at[0]) + "</span>" : "") + "</span>" + pips(k.level, k.scale) + I(open ? "chevron-up" : "chevron-down", "sm") + "</button>" + body + "</article>";
   }
   var LIBUP = {
-    aspect: { label: "Aspect", hint: "Nama, definisi, dan deskripsi level tiap aspek.", cols: ["Aspek", "Definisi", "Level"], rows: [["Keandalan Sistem", "Menjaga layanan tetap berjalan", "5"], ["Penanganan Insiden", "Memulihkan layanan saat gangguan", "5"], ["Mentoring", "Membimbing rekan lain", "5"]], n: 42 },
-    kb: { label: "Key Behaviour", hint: "Behaviour beserta konteksnya (tools, bidang), terkait ke satu aspek.", cols: ["Aspek", "Key behaviour", "Konteks"], rows: [["Keandalan Sistem", "Menjaga proses yang diulang tetap aman", "Kafka, transaksi"], ["Penanganan Insiden", "Menelusuri log dan trace", "Observability"], ["Mentoring", "Membimbing lewat code review", "Tim engineering"]], n: 186 },
-    cb: { label: "Core Behaviour", hint: "Perilaku umum tanpa konteks, bisa dibandingkan antar-job.", cols: ["Aspek", "Core behaviour", "Level"], rows: [["Keandalan Sistem", "Menjaga proses yang diulang tetap aman", "3"], ["Penanganan Insiden", "Menelusuri penyebab gangguan secara mandiri", "3"], ["Mentoring", "Membimbing rekan secara rutin", "4"]], n: 94 }
+    aspect: { label: "Aspect", hint: "Nama, definisi, dan deskripsi level tiap aspek.", cols: ["Aspek", "Definisi", "Level"], rows: [["Prototyping Interaksi", "Menunjukkan perilaku gerak komponen lewat prototipe", "5"], ["Konsistensi Antarmuka", "Menjaga komponen tetap seragam di seluruh produk", "5"], ["Pembimbingan Rekan Kerja", "Membimbing rekan lain", "5"]], n: 42 },
+    kb: { label: "Key Behaviour", hint: "Behaviour beserta konteksnya (tools, bidang), terkait ke satu aspek.", cols: ["Aspek", "Key behaviour", "Konteks"], rows: [["Desain Antarmuka", "Menguji prototipe ke pengguna", "Figma, usability test"], ["Konsistensi Antarmuka", "Mengecek komponen di design system", "Figma, token"], ["Mentoring", "Membimbing lewat design critique", "Tim desain"]], n: 186 },
+    cb: { label: "Core Behaviour", hint: "Perilaku umum tanpa konteks, bisa dibandingkan antar-job.", cols: ["Aspek", "Core behaviour", "Level"], rows: [["Desain Antarmuka", "Menguji solusi ke pengguna sebelum diterapkan", "3"], ["Konsistensi Antarmuka", "Memakai standar yang ada sebelum membuat yang baru", "3"], ["Mentoring", "Membimbing rekan secara rutin", "4"]], n: 94 }
   };
   function upModal() {
     var u = ui.up;
@@ -2254,20 +2269,27 @@ div.lvrow .input{flex:1}
     return t.length ? '<span class="badge success">' + I("check-circle", "sm") + "Library diupload: " + t.map(function (x) { return u.done[x] + " " + LIBUP[x].label; }).join(" · ") + "</span>" : "";
   }
   var PEOPLE = [{ n: "Iqbal", r: "Manager · SME" }, { n: "Rina", r: "SME" }, { n: "Doni", r: "Incumbent" }];
-  var INT = { a1: { lv: { Iqbal: 3, Rina: 3 } }, a2: { lv: { Rina: 1, Doni: 1 } }, a3: { prev: 2, lv: { Iqbal: 3, Rina: 3, Doni: 2 } }, a4: { prev: 3, lv: { Iqbal: 3, Doni: 3 } } };
+  var INT = { a1: { lv: { Iqbal: 3, Rina: 3 } }, a2: { prev: 1, lv: { Rina: 1, Doni: 1 } }, a3: { prev: 2, lv: { Iqbal: 3, Rina: 3, Doni: 2 } }, a4: { prev: 3, lv: { Iqbal: 3, Doni: 3 } } };
   (function () { var X = { a2: [["Rina"], ["Rina", "Doni"], ["Doni"]], a3: [["Iqbal", "Rina"], ["Iqbal"], ["Doni"]], a4: [["Iqbal"], ["Iqbal", "Doni"], ["Doni"]] }; SK.forEach(function (k) { if (X[k.id]) k.kbs = X[k.id]; }); })();
   /* Library matches (prototype data, shown only after a library is uploaded) */
   var CBM = {
-    a1: [null, { n: "Menjaga proses yang diulang tetap aman", conf: 94 }, { n: "Memantau sistem dan bertindak sebelum gangguan meluas", conf: 89 }, { n: "Menjaga proses yang diulang tetap aman", conf: 91 }],
-    a2: [{ n: "Memeriksa kondisi sistem sebelum bertindak", conf: 90 }, { n: "Menjalankan prosedur pemulihan sesuai panduan", conf: 87 }, { n: "Memastikan hasil tindakan sesuai harapan", conf: 88 }],
-    a3: [{ n: "Menelusuri penyebab gangguan secara mandiri", conf: 93 }, null, { n: "Mendokumentasikan pelajaran agar bisa dipakai orang lain", conf: 86 }],
-    a4: [{ n: "Membimbing rekan yang lebih junior secara rutin", conf: 95 }, { n: "Menyampaikan pertimbangan teknis kepada pemangku kepentingan", conf: 68 }, null]
+    a1: [null, { n: "Menguji solusi ke pengguna sebelum diterapkan", conf: 94 }, { n: "Menyusun solusi berdasarkan temuan riset", conf: 89 }, { n: "Menguji solusi ke pengguna sebelum diterapkan", conf: 91 }],
+    a2: [{ n: "Memeriksa kebutuhan sebelum membuat solusi", conf: 90 }, { n: "Membuat contoh solusi mengikuti panduan", conf: 87 }, { n: "Memastikan hasil akhir sesuai rancangan", conf: 88 }],
+    a3: [{ n: "Memakai standar yang ada sebelum membuat yang baru", conf: 93 }, { n: "Memilih solusi dan menjelaskan alasannya", conf: 89 }, { n: "Mendokumentasikan hasil agar bisa dipakai orang lain", conf: 86 }],
+    a4: [{ n: "Membimbing rekan yang lebih junior secara rutin", conf: 95 }, { n: "Menyampaikan pertimbangan kepada pemangku kepentingan", conf: 68 }, null]
   };
   var KBM = {
-    a1: [null, null, { n: "Memantau lag antrean pesan dan menahan proses saat menumpuk", job: "Data Engineer", conf: 91 }, null],
-    a3: [{ n: "Menelusuri log dan trace saat terjadi gangguan layanan", job: "SRE Engineer", conf: 88 }, null, null],
-    a4: [{ n: "Membimbing rekan junior secara rutin lewat review", job: "Tech Lead", conf: 90 }, null, null]
+    a2: [{ n: "Mengecek komponen yang butuh contoh gerakan", job: "UI Designer", conf: 93 }, { n: "Membuat micro-interaction di Figma sesuai panduan", job: "UI Designer", conf: 91 }, { n: "Mengecek hasil implementasi animasi bersama developer", job: "UI Designer", conf: 87 }],
+    a1: [null, null, { n: "Menyusun user flow dari hasil riset pengguna", job: "UX Researcher", conf: 91 }, null],
+    a3: [{ n: "Mengecek komponen di design system sebelum membuat layar baru", job: "UI Designer", conf: 88 }, { n: "Memilih komponen yang ada atau membuat varian beserta alasannya", job: "UI Designer", conf: 90 }, { n: "Menulis spesifikasi handoff untuk developer", job: "UI Designer", conf: 89 }],
+    a4: [{ n: "Membimbing desainer junior secara rutin lewat critique", job: "Design Lead", conf: 90 }, null, null]
   };
+  var LIBKEEP = {
+    a2: [["Menyiapkan prototipe yang bisa diklik untuk usability test", "Menyiapkan contoh solusi untuk diuji"]],
+    a3: [["Melaporkan komponen yang tidak konsisten ke pengelola design system", "Melaporkan ketidaksesuaian standar ke pemiliknya"]],
+    a4: [["Memberi kesempatan junior mempresentasikan desainnya sendiri", "Memberi kesempatan rekan untuk belajar langsung"]]
+  };
+  function keepOf(k) { return libOn() && k.match && aDec(k) === "merge" ? (LIBKEEP[k.id] || []) : []; }
   function libOn() { return Object.keys(ui.up.done).length > 0; }
   function recOf(conf) { return conf == null ? "new" : conf >= 85 ? "merge" : conf >= 60 ? null : "new"; }
   function dget(key, conf) { if (!ui.dc) ui.dc = {}; return ui.dc[key] != null ? ui.dc[key] : recOf(conf); }
@@ -2280,21 +2302,35 @@ div.lvrow .input{flex:1}
     k.kb.forEach(function (x, j) { var c = cbm(k, j), m = kbm(k, j); if (c && dget("C:" + k.id + ":" + j, c.conf) == null) p++; if (m && dget("K:" + k.id + ":" + j, m.conf) == null) p++; });
     return p;
   }
-  function kindOf(k) { if (!libOn()) return ""; var a = aDec(k); if (a == null) return "cek"; if (a === "new" || !k.match) return "baru"; return k.level === INT[k.id].prev ? "tetap" : "update"; }
+  /* what changed vs the library: level, and how many KB / CB are new */
+  function chgOf(k) {
+    var c = { lv: k.level !== INT[k.id].prev, kb: 0, cb: 0 };
+    k.kb.forEach(function (x, j) { var m = kbm(k, j), b = cbm(k, j); if ((m ? dget("K:" + k.id + ":" + j, m.conf) : "new") === "new") c.kb++; if ((b ? dget("C:" + k.id + ":" + j, b.conf) : "new") === "new") c.cb++; });
+    return c;
+  }
+  function kindOf(k) { if (!libOn()) return ""; var a = aDec(k); if (a == null) return "cek"; if (a === "new" || !k.match) return "baru"; var c = chgOf(k); return c.lv || c.kb || c.cb ? "update" : "tetap"; }
   function whoOf(k) { return PEOPLE.filter(function (p) { return INT[k.id].lv[p.n] != null; }).map(function (p) { return p.n; }); }
   function pchips(arr) { return '<span class="row" style="gap:4px;flex-wrap:wrap">' + arr.map(function (n) { return '<span class="badge gray">' + esc(n) + "</span>"; }).join("") + "</span>"; }
   function kindBadge(k) {
     var t = kindOf(k);
-    return t === "baru" ? '<span class="badge success">' + I("plus", "sm") + "Aspek baru</span>" : t === "update" ? '<span class="badge orange">' + I("arrow-right", "sm") + "Update level L" + INT[k.id].prev + " → L" + k.level + "</span>" : t === "tetap" ? '<span class="badge gray">Tidak berubah</span>' : t === "cek" ? '<span class="badge orange">' + I("alert", "sm") + "Perlu dicek</span>" : "";
+    if (t === "baru") return '<span class="badge success">' + I("plus", "sm") + "Aspek baru</span>";
+    if (t === "cek") return '<span class="badge orange">' + I("alert", "sm") + "Perlu dicek</span>";
+    if (t === "tetap") return '<span class="badge gray">' + I("check-circle", "sm") + "Sudah ada · tidak berubah</span>";
+    if (t !== "update") return "";
+    var c = chgOf(k), p = [];
+    if (c.kb) p.push("+" + c.kb + " KB");
+    if (c.cb) p.push("+" + c.cb + " CB");
+    return (c.lv ? '<span class="badge chg-lv">' + I("arrow-right", "sm") + "Update level L" + INT[k.id].prev + " → L" + k.level + "</span>" : "") + (p.length ? '<span class="badge kbup">' + I("plus", "sm") + "Update KB/CB · " + p.join(", ") + "</span>" : "");
   }
   function aiSum(k) {
     var d = INT[k.id], v = Object.keys(d.lv).map(function (x) { return d.lv[x]; }), diff = Math.min.apply(null, v) !== Math.max.apply(null, v), t = kindOf(k);
-    return whoOf(k).length + " dari 3 orang menyebut aspek ini. " + (!libOn() ? "Belum dibandingkan dengan library, jadi belum diketahui apakah ini aspek baru atau hanya update level." : t === "cek" ? "Ada aspek yang mirip di library, tapi AI tidak cukup yakin. Pilih gabung atau buat baru." : t === "baru" ? "Akan dibuat sebagai aspek baru di library." : t === "update" ? "Digabung ke aspek library; yang berubah hanya levelnya, dari L" + d.prev + " ke L" + k.level + "." : "Digabung ke aspek library, tidak ada yang berubah.") + (diff ? " Penilaian level berbeda antar orang; AI memakai yang paling banyak." : " Semua sepakat di level yang sama.");
+    return whoOf(k).length + " dari 3 orang menyebut aspek ini. " + (!libOn() ? "Belum dibandingkan dengan library, jadi belum diketahui apakah ini aspek baru atau hanya update level." : t === "cek" ? "Ada aspek yang mirip di library, tapi AI tidak cukup yakin. Pilih gabung atau buat baru." : t === "baru" ? "Akan dibuat sebagai aspek baru di library." : t === "update" ? (function () { var c = chgOf(k), p = []; if (c.lv) p.push("level naik dari L" + d.prev + " ke L" + k.level); if (c.kb) p.push(c.kb + " key behaviour baru"); if (c.cb) p.push(c.cb + " core behaviour baru"); return "Aspek ini sudah ada di library. Yang berubah: " + p.join(", ") + "."; })() : "Aspek ini sudah ada di library dan masih relevan. Level dan behaviour-nya sama, tidak ada yang berubah.") + (diff ? " Penilaian level berbeda antar orang; AI memakai yang paling banyak." : " Semua sepakat di level yang sama.");
   }
   /* one merge/new control: key, library item text, its origin, similarity */
   function mctl(key, txt, from, conf) {
-    var d = dget(key, conf), auto = ui.dc[key] == null && d != null;
-    return '<div class="mctl' + (d == null ? " need" : "") + '"><span class="sub">Library: “' + esc(txt) + "”" + (from ? " · dari " + esc(from) : "") + " · " + conf + "%</span>" +
+    var d = dget(key, conf), auto = ui.dc[key] == null && d != null, w = key.charAt(0) === "K" ? "KB" : "CB";
+    var mk = d === "merge" ? '<span class="badge gray">' + I("check-circle", "sm") + "Sudah ada di library</span>" : d === "new" ? '<span class="badge success">' + I("plus", "sm") + w + " baru</span>" : "";
+    return '<div class="mctl' + (d == null ? " need" : "") + '">' + (mk ? '<span class="row" style="gap:6px">' + mk + "</span>" : "") + '<span class="sub">Library: “' + esc(txt) + "”" + (from ? " · dari " + esc(from) : "") + " · " + conf + "%</span>" +
       '<span class="row" style="gap:6px;flex-wrap:wrap"><span class="seg sm">' + [["merge", "Gabung"], ["new", "Buat baru"]].map(function (o) { return '<button type="button" data-act="dc" data-id="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (d === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span>" +
       (d == null ? '<span class="badge orange">' + I("alert", "sm") + "Perlu dicek</span>" : auto ? '<span class="sub">' + I("sparkles", "sm") + " Saran AI</span>" : "") + "</span></div>";
   }
@@ -2302,10 +2338,16 @@ div.lvrow .input{flex:1}
     var bs = kbsOf(k), lib = libOn();
     return '<div class="bm"><p class="cap">' + gl("Key behaviour (" + k.kb.length + ")", "beh") + '</p><p class="cap">' + gl("Core behaviour", "core") + "</p>" + k.kb.map(function (x, j) {
       var c = CORETXT[x], cm = cbm(k, j), km = kbm(k, j);
-      var kbCtl = !lib ? "" : km ? mctl("K:" + k.id + ":" + j, km.n, km.job, km.conf) : '<span class="badge outline" style="margin-top:6px">KB baru</span>';
-      var cbCtl = !lib ? "" : cm ? mctl("C:" + k.id + ":" + j, cm.n, "", cm.conf) : '<span class="badge outline" style="margin-top:6px">CB baru</span>';
+      var kbCtl = !lib ? "" : km ? mctl("K:" + k.id + ":" + j, km.n, km.job, km.conf) : '<span class="badge success" style="margin-top:6px">' + I("plus", "sm") + "KB baru · belum ada di library</span>";
+      var cbCtl = !lib ? "" : cm ? mctl("C:" + k.id + ":" + j, cm.n, "", cm.conf) : '<span class="badge success" style="margin-top:6px">' + I("plus", "sm") + "CB baru · belum ada di library</span>";
       return '<div class="bm-1">' + x + '<span style="display:block;margin-top:4px">' + pchips(bs[j]) + "</span>" + kbCtl + '</div><div class="bm-2">' + (c ? "<b>" + c.c + "</b>" : '<span class="badge gray">Belum dicocokkan</span>') + (cbCtl ? '<span style="display:block">' + cbCtl + "</span>" : "") + "</div>";
-    }).join("") + "</div>";
+    }).join("") + "</div>" + keepBox(k);
+  }
+  function keepBox(k) {
+    var ks = keepOf(k);
+    if (!ks.length) return "";
+    return '<div class="keepbox"><p class="cap">' + I("layers", "sm") + "Sudah ada di library, tetap dipakai (" + ks.length + ')</p><p class="sub" style="margin:2px 0 8px">Tidak disebut di intake, tapi masih relevan untuk aspek ini. Ikut masuk ke spec tanpa perubahan.</p><div class="bm">' +
+      ks.map(function (x) { return '<div class="bm-1">' + x[0] + '<span style="display:block;margin-top:6px"><span class="badge gray">' + I("check-circle", "sm") + 'Tetap</span></span></div><div class="bm-2"><b>' + x[1] + "</b></div>"; }).join("") + "</div></div>";
   }
   function libBox(k) {
     if (!libOn()) return "";
@@ -2341,7 +2383,7 @@ div.lvrow .input{flex:1}
   }
   function aspRow(k) {
     var open = ui.acc === k.id, d = INT[k.id], names = SCALES[k.scale], dec = k.hr !== "pending", fq = ({ daily: "Setiap hari", monthly: "Beberapa kali sebulan", rare: "Hanya di kasus tertentu" })[k.freq], pend = pendOf(k);
-    var st = k.hr === "approved" ? '<span class="badge success">' + I("check-circle", "sm") + "Disetujui</span>" : k.hr === "rejected" ? '<span class="badge gray">' + I("x", "sm") + "Ditolak</span>" : "";
+    var st = "", stamp = k.hr === "approved" ? '<span class="stamp">Disetujui</span>' : k.hr === "rejected" ? '<span class="stamp no">Ditolak</span>' : "";
     var a = libOn() ? aDec(k) : null;
     var lb = libOn() && k.match && a === "merge" ? '<span class="badge success">' + I("layers", "sm") + "Gabung: " + k.match.name + "</span>" : "";
     var pb = pend && kindOf(k) !== "cek" ? '<span class="badge orange">' + I("alert", "sm") + pend + " perlu dicek</span>" : "";
@@ -2353,7 +2395,21 @@ div.lvrow .input{flex:1}
         '<p class="defline">' + k.def + '</p><div class="kv"><div><p class="cap">Status vs library</p>' + (libOn() ? kindBadge(k) : '<span class="sub">—</span>') + '</div><div><p class="cap">Level dari tiap orang</p><span class="row" style="gap:6px;flex-wrap:wrap">' + PEOPLE.filter(function (p) { return d.lv[p.n] != null; }).map(function (p) { return '<span class="badge gray">' + p.n + " · L" + d.lv[p.n] + "</span>"; }).join("") + '</span></div><div><p class="cap">' + gl("Level untuk job ini", "std") + "</p>" + pips(k.level, k.scale) + ' <span class="sub" style="margin-left:6px">L' + k.level + " · " + names[k.level - 1] + '</span></div><div><p class="cap">' + gl("Dipakai di pekerjaan", "used") + '</p><span class="sub">' + fq + "</span></div></div>" +
         libBox(k) + kbTable(k) + '<details class="more" ' + (ui.open[k.id] ? "open" : "") + '><summary data-act="toggle" data-id="' + k.id + '">' + I("chevron-right", "sm") + "Ubah level</summary>" + levelLadder(k) + '</details></div><footer class="skill-foot" style="align-items:center">' + foot + "</footer></div>";
     }
-    return '<article class="arow' + (open ? " open" : "") + '"><button type="button" class="arow-h" data-act="xtog" data-id="' + k.id + '" aria-expanded="' + open + '"><span class="tile">' + I(k.icon) + '</span><span class="min0" style="flex:1;display:flex;flex-direction:column;gap:4px;text-align:left"><b>' + k.name + '</b><span class="row" style="gap:6px;flex-wrap:wrap">' + kindBadge(k) + lb + pb + st + '<span class="sub">' + whoOf(k).join(", ") + "</span></span></span>" + pips(k.level, k.scale) + I(open ? "chevron-up" : "chevron-down", "sm") + "</button>" + body + "</article>";
+    return '<article class="arow' + (open ? " open" : "") + (kindOf(k) === "tetap" ? " same" : "") + (k.hr === "approved" ? " ok" : k.hr === "rejected" ? " rej" : "") + '"><button type="button" class="arow-h" data-act="xtog" data-id="' + k.id + '" aria-expanded="' + open + '"><span class="tile">' + I(k.icon) + '</span><span class="min0" style="flex:1;display:flex;flex-direction:column;gap:4px;text-align:left"><b>' + k.name + '</b><span class="row" style="gap:6px;flex-wrap:wrap">' + kindBadge(k) + lb + pb + st + '<span class="sub">' + whoOf(k).join(", ") + "</span></span></span>" + stamp + pips(k.level, k.scale) + I(open ? "chevron-up" : "chevron-down", "sm") + "</button>" + body + "</article>";
+  }
+  var KSEC = [
+    ["cek", "Perlu dicek", "Ada aspek yang mirip di library, tapi AI belum yakin. Putuskan gabung atau buat baru.", "orange"],
+    ["baru", "Aspek baru", "Belum ada di library. Akan dibuat sebagai aspek kompetensi teknis baru.", "ok"],
+    ["update", "Aspek yang sudah ada, diperbarui", "Sudah ada di library. Yang berubah hanya level, atau ada KB/CB baru yang ditambahkan.", "blue"],
+    ["tetap", "Aspek yang sudah ada, tidak berubah", "Sudah ada di library dan masih relevan. Tetap masuk ke spec apa adanya.", "gray"]
+  ];
+  function aspList() {
+    if (!libOn()) return SK.map(aspRow).join("");
+    return KSEC.map(function (sc) {
+      var ks = SK.filter(function (k) { return kindOf(k) === sc[0]; });
+      if (!ks.length) return "";
+      return '<div class="ksec ' + sc[3] + '"><div class="ksec-h"><b>' + sc[1] + '</b><span class="pill num">' + ks.length + '</span></div><p class="sub">' + sc[2] + "</p></div>" + ks.map(aspRow).join("");
+    }).join("");
   }
   function personView() {
     var p = ui.rp || "Iqbal", who = PEOPLE.filter(function (x) { return x.n === p; })[0];
@@ -2368,12 +2424,12 @@ div.lvrow .input{flex:1}
   }
   function specPreview() {
     var list = SK.filter(function (k) { return k.hr === "approved"; });
-    return stepper(STEPS2, 1) + '<div class="stack"><section class="card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("file-desc", "sm") + 'Hasil spesifikasi · v1</p><h1 class="h1" style="margin-top:4px">Backend Engineer</h1><p class="sub" style="margin:4px 0 0">' + list.length + " aspek · sudah dipublish ke Kelola</p></div>" +
+    return stepper(STEPS2, 1) + '<div class="stack"><section class="card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("file-desc", "sm") + 'Hasil spesifikasi · v1</p><h1 class="h1" style="margin-top:4px">Product Designer</h1><p class="sub" style="margin:4px 0 0">' + list.length + " aspek · sudah dipublish ke Kelola</p></div>" +
       '<span class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn gray" data-act="prev-close">Kembali ke review</button><button type="button" class="btn outline" data-x="csv">' + I("download", "sm") + 'Unduh</button><button type="button" class="btn primary" data-go="s23">Setup asesmen (opsional) ' + I("arrow-right", "sm") + "</button></span></div></section>" +
       list.map(function (k) {
         var names = SCALES[k.scale], fq = ({ daily: "Setiap hari", monthly: "Beberapa kali sebulan", rare: "Hanya di kasus tertentu" })[k.freq];
         return '<article class="card"><div class="between" style="gap:10px;flex-wrap:wrap"><div class="row" style="gap:10px"><span class="tile">' + I(k.icon) + '</span><div><b class="t" style="font-size:15px;color:var(--n9)">' + k.name + '</b><div class="row" style="gap:6px;margin-top:4px">' + kindBadge(k) + (libOn() && k.match && aDec(k) === "merge" ? '<span class="badge success">' + I("layers", "sm") + "Gabung: " + k.match.name + "</span>" : "") + "</div></div></div><span>" + pips(k.level, k.scale) + ' <span class="sub" style="margin-left:6px">' + names[k.level - 1] + " · " + fq + "</span></span></div>" +
-          '<p class="defline" style="margin-top:12px">' + k.def + '</p><div class="bm"><p class="cap">Key behaviour</p><p class="cap">Core behaviour</p>' + k.kb.map(function (x) { var c = CORETXT[x]; return '<div class="bm-1">' + x + '</div><div class="bm-2"><b>' + (c ? c.c : "—") + "</b></div>"; }).join("") + "</div></article>";
+          '<p class="defline" style="margin-top:12px">' + k.def + '</p><div class="bm"><p class="cap">Key behaviour</p><p class="cap">Core behaviour</p>' + k.kb.map(function (x) { var c = CORETXT[x]; return '<div class="bm-1">' + x + '</div><div class="bm-2"><b>' + (c ? c.c : "—") + "</b></div>"; }).join("") + keepOf(k).map(function (x) { return '<div class="bm-1">' + x[0] + ' <span class="badge gray">Tetap dari library</span></div><div class="bm-2"><b>' + x[1] + "</b></div>"; }).join("") + "</div></article>";
       }).join("") + "</div>";
   }
   function rS22() {
@@ -2383,56 +2439,56 @@ div.lvrow .input{flex:1}
     if (ui.acc === undefined) ui.acc = SK[0].id;
     var cta = done ? '<button type="button" class="btn primary" data-go="s23">Atur asesmen (opsional) ' + I("arrow-right", "sm") + "</button>" : ready ? '<button type="button" class="btn primary" data-act="confirm-spec">' + I("send", "sm") + "Publish spec v1 (" + ap + " aspek)</button>" : '<button type="button" class="btn" disabled>Putuskan ' + (n - dec) + " aspek lagi</button>";
     return stepper(STEPS2, 1) + '<div class="stack">' +
-      '<section class="card hero-card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 1 dari 2 · Review hasil intake</p><h1 class="h1" style="margin-top:4px">Backend Engineer</h1><p style="display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;padding:6px 12px;border-radius:8px;background:var(--s1);border:1px solid var(--s2);color:var(--s9);font-size:13px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis">Semua jawaban intake sudah digabung AI jadi satu ringkasan. Kamu yang memvalidasi dan memutuskan tiap aspek, lalu klik <b>Next</b>.</p></div></div>' +
+      '<section class="card hero-card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 1 dari 2 · Review hasil intake</p><h1 class="h1" style="margin-top:4px">Product Designer</h1></div></div>' +
       '<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><span class="sub">' + I("users", "sm") + " 3 orang mengisi:</span>" + PEOPLE.map(function (p) { return '<span class="badge gray">' + p.n + " · " + p.r + "</span>"; }).join("") + "</div>" +
-      '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">' + (libOn() ? '<span class="badge success">' + cnt("baru") + ' aspek baru</span><span class="badge orange">' + cnt("update") + ' update level</span><span class="badge gray">' + cnt("tetap") + " tidak berubah</span>" + (cnt("cek") ? '<span class="badge orange">' + cnt("cek") + " aspek perlu dicek</span>" : "") : "") + "<span class=\"badge " + (dec === n ? "success" : "outline") + '">' + dec + " dari " + n + " diputuskan</span>" + upBadges() + "</div></section>" +
+      '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">' + (libOn() ? '<span class="badge success">' + cnt("baru") + ' aspek baru</span><span class="badge chg-lv">' + SK.filter(function (k) { return kindOf(k) === "update" && chgOf(k).lv; }).length + ' update level</span><span class="badge kbup">' + SK.filter(function (k) { var c = kindOf(k) === "update" && chgOf(k); return c && (c.kb || c.cb); }).length + ' update KB/CB</span><span class="badge gray">' + cnt("tetap") + " tidak berubah</span>" + (cnt("cek") ? '<span class="badge orange">' + cnt("cek") + " aspek perlu dicek</span>" : "") : "") + "<span class=\"badge " + (dec === n ? "success" : "outline") + '">' + dec + " dari " + n + " diputuskan</span>" + upBadges() + "</div></section>" +
       (libOn() ? "" : '<div class="alert info">' + I("upload") + '<div class="grow"><b>Belum ada library.</b> Upload library Aspect, Key Behaviour, dan Core Behaviour (opsional) supaya AI bisa membandingkan hasil intake: mana yang aspek baru, mana yang cuma update level, dan mana yang mirip sehingga bisa digabung. Sampai itu, kolom yang butuh library dibiarkan kosong.</div><button type="button" class="btn primary sm" data-act="up-open">' + I("upload", "sm") + "Upload library</button></div>") +
       impactCard() + (done ? '<div class="alert success">' + I("check-circle") + '<div class="grow"><b>Spec v1 sudah dipublish ke Kelola.</b><br>Memetakan aspek ke asesmen itu opsional. Boleh sekarang, boleh nanti, dan tidak perlu sekaligus.</div><button type="button" class="btn outline sm" data-go="s23">Atur asesmen</button></div>' : "") +
       '<div class="between" style="gap:10px;flex-wrap:wrap"><span class="seg sm">' + [["ai", "Ringkasan AI"], ["person", "Per orang"]].map(function (o) { return '<button type="button" data-act="rv" data-v="' + o[0] + '" aria-pressed="' + ((ui.rv || "ai") === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span>" + (!done && dec < n && (ui.rv || "ai") === "ai" ? '<button type="button" class="btn outline sm" data-act="ai-all">' + I("sparkles", "sm") + "Setujui semua saran AI</button>" : "") + "</div>" +
-      ((ui.rv || "ai") === "person" ? personView() : SK.map(aspRow).join("")) + upModal() + asmModal() + "</div>";
+      ((ui.rv || "ai") === "person" ? personView() : aspList()) + upModal() + asmModal() + "</div>";
   }
 
   function itemHtml(a, it, i) {
     var body = "", head;
     if (a.method === "sjt") {
-      body = '<p class="cap">Scenario</p><div class="scen">' + it.scen + '</div><p style="margin:12px 0 4px;font-size:13px;font-weight:700;color:var(--n9)">' + it.q + "</p>" + it.opts.map(function (o) { return '<div class="opt-row' + (o[2] === 4 ? " best" : "") + '"><span class="k">' + o[0] + '</span><span>' + o[1] + '<span class="why">Rationale: ' + o[3] + '</span></span><span class="sc">' + o[2] + " pt</span></div>"; }).join("");
+      body = '<p class="cap">Skenario</p><div class="scen">' + it.scen + '</div><p style="margin:12px 0 4px;font-size:13px;font-weight:700;color:var(--n9)">' + it.q + "</p>" + it.opts.map(function (o) { return '<div class="opt-row' + (o[2] === 4 ? " best" : "") + '"><span class="k">' + o[0] + '</span><span>' + o[1] + '<span class="why">Alasan: ' + o[3] + '</span></span><span class="sc">' + o[2] + " pt</span></div>"; }).join("");
     } else if (a.method === "bars") {
-      body = '<p class="cap">Dimension</p><p style="margin:4px 0 2px;font-weight:700;color:var(--n9);font-size:13px">' + it.dim + '</p><p class="sub">' + it.dd + "</p>" + it.anchors.map(function (x) { return '<div class="anch"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("") + '<p class="sub" style="margin-top:8px">' + I("info", "sm") + ' Option: “Not enough observation” counts as empty data.</p>';
+      body = '<p class="cap">Dimensi</p><p style="margin:4px 0 2px;font-weight:700;color:var(--n9);font-size:13px">' + it.dim + '</p><p class="sub">' + it.dd + "</p>" + it.anchors.map(function (x) { return '<div class="anch"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("") + '<p class="sub" style="margin-top:8px">' + I("info", "sm") + ' Pilihan “Belum cukup observasi” dihitung sebagai data kosong.</p>';
     } else {
-      body = '<p class="cap">Statement · ' + (it.dir === "favorable" ? "Favorable: Always = highest score" : "Unfavorable: Never = highest score") + '</p><p style="margin:6px 0 0;font-size:13px;color:var(--n9)">' + it.stmt + '</p><div class="likert-sc"><span>Never</span><span>Rarely</span><span>Sometimes</span><span>Often</span><span>Always</span><span style="border-style:dashed">Not observed</span></div>';
+      body = '<p class="cap">Pernyataan · ' + (it.dir === "favorable" ? "Favorable: Selalu = skor tertinggi" : "Unfavorable: Tidak pernah = skor tertinggi") + '</p><p style="margin:6px 0 0;font-size:13px;color:var(--n9)">' + it.stmt + '</p><div class="likert-sc"><span>Tidak pernah</span><span>Jarang</span><span>Kadang-kadang</span><span>Sering</span><span>Selalu</span><span style="border-style:dashed">Tidak teramati</span></div>';
     }
-    return '<div class="item"><div class="item-h"><b class="t" style="font-size:12px">Item ' + (i + 1) + '</b><span class="push"><button type="button" class="btn gray sm" data-x="edit">' + I("pencil", "sm") + 'Edit</button><button type="button" class="btn gray sm" data-x="regen">' + I("refresh", "sm") + 'Regenerate</button>' + (it.status === "Approved" ? '<button type="button" class="btn success sm" data-act="item-ok" data-i="' + i + '">' + I("check-circle", "sm") + "Approved</button>" : '<button type="button" class="btn primary sm" data-act="item-ok" data-i="' + i + '">Approve</button>') + '</span></div><div class="item-b">' + body +
-      '<div class="trace">' + I("quote", "sm") + "Traces to " + gl("key behaviour", "kb") + " " + it.kb.map(function (n) { return "#" + n; }).join(", ") + "</div></div></div>";
+    return '<div class="item"><div class="item-h"><b class="t" style="font-size:12px">Butir ' + (i + 1) + '</b><span class="push"><button type="button" class="btn gray sm" data-x="edit">' + I("pencil", "sm") + 'Ubah</button><button type="button" class="btn gray sm" data-x="regen">' + I("refresh", "sm") + 'Buat ulang</button>' + (it.status === "Approved" ? '<button type="button" class="btn success sm" data-act="item-ok" data-i="' + i + '">' + I("check-circle", "sm") + "Disetujui</button>" : '<button type="button" class="btn primary sm" data-act="item-ok" data-i="' + i + '">Setujui</button>') + '</span></div><div class="item-b">' + body +
+      '<div class="trace">' + I("quote", "sm") + "Berasal dari " + gl("key behaviour", "kb") + " " + it.kb.map(function (n) { return "#" + n; }).join(", ") + "</div></div></div>";
   }
   function rS23() {
     var pend = 0; Object.keys(ASSESS).forEach(function (q) { ASSESS[q].items.forEach(function (it) { if (it.status !== "Approved") pend++; }); });
     var blocked = objBlocked(), okAsp = SK.filter(function (x) { return x.hr === "approved" && ASSESS[x.id].items.every(function (it) { return it.status === "Approved"; }) && !objNeed(x); }).length, itemsOk = okAsp > 0, smeOk = !ui.smeCheck || ui.smeDone, bank = ui.pub.bank, ready = itemsOk && smeOk && ui.pub.spec;
     var rows = SK.map(function (x) {
       var ax = ASSESS[x.id], open = ui.asm === x.id, p = ax.items.filter(function (it) { return it.status !== "Approved"; }).length;
-      var st = objNeed(x) ? '<span class="badge orange">Needs scenario item</span>' : p ? '<span class="badge gray">' + p + " to review</span>" : '<span class="badge success">' + I("check-circle", "sm") + "Reviewed</span>";
+      var st = objNeed(x) ? '<span class="badge orange">Perlu butir skenario</span>' : p ? '<span class="badge gray">' + p + " perlu direview</span>" : '<span class="badge success">' + I("check-circle", "sm") + "Sudah direview</span>";
       var body = "";
       if (open) {
         body = '<div class="arow-b"><p class="sub" style="margin:0 0 10px">' + I("bulb", "sm") + " " + ax.why + "</p>" +
-          (objNeed(x) ? '<p class="obj-rule"><b>Main aspect, ratings only.</b> Add a scenario item so it is not measured by opinion alone. <button type="button" class="btn outline sm" data-act="obj-add" data-id="' + x.id + '">' + I("plus", "sm") + "Add scenario item</button></p>" : "") +
+          (objNeed(x) ? '<p class="obj-rule"><b>Aspek utama, hanya berupa penilaian.</b> Tambahkan butir skenario supaya tidak diukur dari pendapat saja. <button type="button" class="btn outline sm" data-act="obj-add" data-id="' + x.id + '">' + I("plus", "sm") + "Tambah butir skenario</button></p>" : "") +
           ax.items.map(function (it, i) { return itemHtml(ax, it, i); }).join("") +
-          (ui.obj[x.id] && ax.objItem ? '<p class="cap" style="margin:14px 0 6px">Scenario item added for this main aspect</p>' + itemHtml({ method: "sjt" }, ax.objItem, ax.items.length) : "") +
-          (ax.n > ax.items.length ? '<p class="sub" style="text-align:center;margin-top:12px">+ ' + (ax.n - ax.items.length) + " more items in this aspect (collapsed in the prototype)</p>" : "") + "</div>";
+          (ui.obj[x.id] && ax.objItem ? '<p class="cap" style="margin:14px 0 6px">Butir skenario ditambahkan untuk aspek utama ini</p>' + itemHtml({ method: "sjt" }, ax.objItem, ax.items.length) : "") +
+          (ax.n > ax.items.length ? '<p class="sub" style="text-align:center;margin-top:12px">+ ' + (ax.n - ax.items.length) + " butir lagi di aspek ini (disembunyikan di prototipe)</p>" : "") + "</div>";
       }
-      return '<article class="arow' + (open ? " open" : "") + '"><button type="button" class="arow-h" data-act="asm" data-id="' + x.id + '" aria-expanded="' + open + '"><span class="tile">' + I(x.icon) + '</span><span class="min0" style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:left"><b>' + x.name + '</b><span class="sub">' + tip(MTIP[ax.method], METHODS[ax.method] + I("info", "sm"), "tip-start") + " · rated by " + WHO[ax.who].toLowerCase() + " · " + ax.n + " items</span></span>" + st + I(open ? "chevron-up" : "chevron-down", "sm") + "</button>" + body + "</article>";
+      return '<article class="arow' + (open ? " open" : "") + '"><button type="button" class="arow-h" data-act="asm" data-id="' + x.id + '" aria-expanded="' + open + '"><span class="tile">' + I(x.icon) + '</span><span class="min0" style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:left"><b>' + x.name + '</b><span class="sub">' + tip(MTIP[ax.method], METHODS[ax.method] + I("info", "sm"), "tip-start") + " · dinilai oleh " + WHO[ax.who].toLowerCase() + " · " + ax.n + " butir</span></span>" + st + I(open ? "chevron-up" : "chevron-down", "sm") + "</button>" + body + "</article>";
     }).join("");
     function chk(done, label) { return '<li class="chk"><span class="' + (done ? "y" : "n") + '">' + I(done ? "check-circle" : "circle", "sm") + "</span><span>" + label + "</span></li>"; }
-    var smeBox = '<div class="between" style="gap:12px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("shield", "sm") + 'Technical check by the SME <span class="opt">optional</span></p><p class="sub" style="margin:4px 0 0;max-width:60ch">The SME verifies keyed answers and level anchors, about 10 minutes. Skip it at intake; you can add it later.</p></div><button type="button" class="chip-in" data-act="sme-toggle" aria-pressed="' + !!ui.smeCheck + '">' + (ui.smeCheck ? "On" : "Off") + "</button></div>" +
-      (ui.smeCheck && ui.smeSent && !ui.smeDone ? '<div class="alert info" style="margin-top:12px">' + I("info") + '<div class="grow"><b>Waiting for Iqbal.</b> Prototype: the SME check screen is not shown; simulate the result.</div><button type="button" class="btn outline sm" data-act="sme-done">Simulate: SME verified</button></div>' : "") +
-      (ui.smeDone ? '<div class="alert success" style="margin-top:12px">' + I("check-circle") + '<div class="grow">Iqbal verified all items.</div></div>' : "");
-    var pubBtn = bank ? '<span class="badge success">' + I("check-circle", "sm") + "Published</span>"
-      : ui.smeCheck && !ui.smeSent && itemsOk ? '<button type="button" class="btn primary" data-act="sme-send">' + I("send", "sm") + "Send to SME for check</button>"
-      : '<button type="button" class="btn ' + (ready ? "primary" : "") + '" ' + (ready ? 'data-act="pub-bank"' : "disabled") + ">" + I("send", "sm") + "Publish item bank</button>";
-    var docs = bank ? '<section class="card"><h2 class="h2">' + I("file-desc") + 'Output documents</h2><div class="stack" style="margin-top:10px;gap:8px">' + [["Competency Dictionary", "4 aspects with definitions, indicators, library link and evidence."], ["Assessment Blueprint", "Method, respondent and item count per aspect."], ["Item Bank & Scoring", "Items with options, anchors, scoring guides and SME status."]].map(function (d) { return '<div class="rrow"><span class="tile">' + I("file-desc") + '</span><div class="min0" style="flex:1"><b class="t" style="font-size:13px;color:var(--n9)">' + d[0] + '</b><div class="sub">' + d[1] + '</div></div><button type="button" class="btn gray sm" data-x="csv">' + I("download", "sm") + "Download</button></div>"; }).join("") + '</div><p class="sub" style="margin-top:10px">A context-based draft for HR experts. No claim of statistical validity, reliability, norms, or cut-off scores before field testing.</p></section>' : "";
+    var smeBox = '<div class="between" style="gap:12px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("shield", "sm") + 'Cek teknis oleh SME <span class="opt">opsional</span></p><p class="sub" style="margin:4px 0 0;max-width:60ch">SME memverifikasi kunci jawaban dan deskripsi level, sekitar 10 menit. Boleh dilewati sekarang dan ditambahkan nanti.</p></div><button type="button" class="chip-in" data-act="sme-toggle" aria-pressed="' + !!ui.smeCheck + '">' + (ui.smeCheck ? "Aktif" : "Nonaktif") + "</button></div>" +
+      (ui.smeCheck && ui.smeSent && !ui.smeDone ? '<div class="alert info" style="margin-top:12px">' + I("info") + '<div class="grow"><b>Menunggu Iqbal.</b> Prototipe: layar cek SME tidak ditampilkan; simulasikan hasilnya.</div><button type="button" class="btn outline sm" data-act="sme-done">Simulasi: SME sudah verifikasi</button></div>' : "") +
+      (ui.smeDone ? '<div class="alert success" style="margin-top:12px">' + I("check-circle") + '<div class="grow">Iqbal sudah memverifikasi semua butir.</div></div>' : "");
+    var pubBtn = bank ? '<span class="badge success">' + I("check-circle", "sm") + "Sudah dipublish</span>"
+      : ui.smeCheck && !ui.smeSent && itemsOk ? '<button type="button" class="btn primary" data-act="sme-send">' + I("send", "sm") + "Kirim ke SME untuk dicek</button>"
+      : '<button type="button" class="btn ' + (ready ? "primary" : "") + '" ' + (ready ? 'data-act="pub-bank"' : "disabled") + ">" + I("send", "sm") + "Publish bank butir</button>";
+    var docs = bank ? '<section class="card"><h2 class="h2">' + I("file-desc") + 'Dokumen hasil</h2><div class="stack" style="margin-top:10px;gap:8px">' + [["Kamus kompetensi", "4 aspek lengkap dengan definisi, indikator, tautan library, dan bukti."], ["Kisi-kisi asesmen", "Metode, penilai, dan jumlah butir per aspek."], ["Bank butir & penilaian", "Butir dengan pilihan jawaban, deskripsi level, pedoman skor, dan status SME."]].map(function (d) { return '<div class="rrow"><span class="tile">' + I("file-desc") + '</span><div class="min0" style="flex:1"><b class="t" style="font-size:13px;color:var(--n9)">' + d[0] + '</b><div class="sub">' + d[1] + '</div></div><button type="button" class="btn gray sm" data-x="csv">' + I("download", "sm") + "Unduh</button></div>"; }).join("") + '</div><p class="sub" style="margin-top:10px">Draf berbasis konteks untuk ahli HR. Belum ada klaim validitas statistik, reliabilitas, norma, atau batas skor sebelum uji lapangan.</p></section>' : "";
     return stepper(STEPS2, 2) + '<div class="stack">' +
-      '<section class="card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Step 2 of 2 · Assessment</p><h1 class="h1" style="margin-top:4px">Assessment &amp; item bank</h1><p class="sub" style="margin:4px 0 0;max-width:62ch">AI chose a method and drafted the items for each aspect. Review them, then publish. Designing an assessment takes specific expertise, so you can hand this step to a consultant.</p></div><span class="row" style="gap:8px">' + (ui.pub.spec ? '<span class="badge success">' + I("check-circle", "sm") + "Spec v1 published</span>" : "") + consultBtn() + "</span></div></section>" +
+      '<section class="card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 2 dari 2 · Asesmen</p><h1 class="h1" style="margin-top:4px">Asesmen &amp; bank butir</h1><p class="sub" style="margin:4px 0 0;max-width:62ch">AI memilih metode dan menyusun butir untuk tiap aspek. Review, lalu publish. Merancang asesmen butuh keahlian khusus, jadi langkah ini bisa diserahkan ke konsultan.</p></div><span class="row" style="gap:8px">' + (ui.pub.spec ? '<span class="badge success">' + I("check-circle", "sm") + "Spec v1 sudah dipublish</span>" : "") + consultBtn() + "</span></div></section>" +
       '<div class="alert info">' + I("info") + '<div class="grow"><b>Langkah ini opsional.</b> Kamu tidak harus mengatur asesmen semua aspek sekaligus. Atur yang siap dulu, sisanya bisa dilanjutkan kapan saja.</div></div>' + takerCard() + '<section class="card">' + smeBox + "</section>" +
-      '<div><div class="between" style="margin-bottom:10px"><h2 class="h2">' + I("list-check") + "Items by aspect</h2>" + (pend ? '<button type="button" class="btn outline sm" data-act="mark-items">' + I("check-circle", "sm") + "Accept all AI drafts (" + pend + ")</button>" : '<span class="badge success">All drafts reviewed</span>') + "</div>" + rows + "</div>" +
-      '<section class="card"><div class="between" style="align-items:flex-start;gap:12px;flex-wrap:wrap"><div class="min0"><h2 class="h2">' + I("send") + 'Publish item bank</h2><ul class="chks">' + chk(ui.pub.spec, "Specification published" + (ui.pub.spec ? "" : ' <button type="button" class="btn subtle" data-go="s22">Go to step 1</button>')) + chk(itemsOk, "Minimal 1 aspek siap (" + okAsp + " dari " + SK.length + "). Sisanya boleh diatur nanti") + (ui.smeCheck ? chk(ui.smeDone, "SME verified the items") : "") + "</ul></div>" + pubBtn + "</div></section>" + docs + "</div>";
+      '<div><div class="between" style="margin-bottom:10px"><h2 class="h2">' + I("list-check") + "Butir per aspek</h2>" + (pend ? '<button type="button" class="btn outline sm" data-act="mark-items">' + I("check-circle", "sm") + "Setujui semua draf AI (" + pend + ")</button>" : '<span class="badge success">Semua draf sudah direview</span>') + "</div>" + rows + "</div>" +
+      '<section class="card"><div class="between" style="align-items:flex-start;gap:12px;flex-wrap:wrap"><div class="min0"><h2 class="h2">' + I("send") + 'Publish bank butir</h2><ul class="chks">' + chk(ui.pub.spec, "Spesifikasi sudah dipublish" + (ui.pub.spec ? "" : ' <button type="button" class="btn subtle" data-go="s22">Ke langkah 1</button>')) + chk(itemsOk, "Minimal 1 aspek siap (" + okAsp + " dari " + SK.length + "). Sisanya boleh diatur nanti") + (ui.smeCheck ? chk(ui.smeDone, "SME sudah memverifikasi butir") : "") + "</ul></div>" + pubBtn + "</div></section>" + docs + "</div>";
   }
 
   var SMER = [["key", "Best answer is wrong"], ["anchor", "Level description is off"], ["real", "Not realistic for this job"], ["diff", "Too easy or too hard"]];
@@ -2463,7 +2519,7 @@ div.lvrow .input{flex:1}
   }
   function rS24() {
     var n = smeCount(), ok = n === SK.length;
-    return '<div class="stack"><section class="card"><div class="between"><div><h1 class="h1">Check items · Backend</h1><p class="sub" style="margin-top:4px">Optional. Is each item technically right for real work? About 10 minutes.</p></div><button type="button" class="btn ' + (ok ? "primary" : "") + '" ' + (ok ? 'data-go="s25"' : "disabled") + ">Send back to HR (" + n + "/4) " + I("arrow-right", "sm") + "</button></div></section>" + SK.map(smeCard).join("") + "</div>";
+    return '<div class="stack"><section class="card"><div class="between"><div><h1 class="h1">Check items · Product Designer</h1><p class="sub" style="margin-top:4px">Optional. Is each item technically right for real work? About 10 minutes.</p></div><button type="button" class="btn ' + (ok ? "primary" : "") + '" ' + (ok ? 'data-go="s25"' : "disabled") + ">Send back to HR (" + n + "/4) " + I("arrow-right", "sm") + "</button></div></section>" + SK.map(smeCard).join("") + "</div>";
   }
   function allItemsOk() { return Object.keys(ASSESS).every(function (id) { return ASSESS[id].items.every(function (it) { return it.status === "Approved"; }); }); }
   function rS25() {
@@ -2495,7 +2551,7 @@ div.lvrow .input{flex:1}
     var status = (pend || !smeOk) ? '<span class="badge orange">Draft for review</span>' : '<span class="badge success">Ready</span>';
     return stepper(STEPS2, 4) + '<div class="stack"><section class="card" style="padding:0;overflow:hidden"><div class="between" style="padding:12px 18px;background:var(--n1);border-bottom:1px solid var(--n3);gap:10px"><span class="seg sm">' + DOCS.map(function (d, i) { return '<button type="button" data-act="doc" data-v="' + i + '" aria-pressed="' + (ui.doc === i) + '">' + d[0].slice(3) + "</button>"; }).join("") + '</span><span class="row" style="gap:8px">' + status + '<button type="button" class="btn gray sm" data-x="csv">' + I("download", "sm") + 'Download CSV</button></span></div><div class="table-wrap"><table class="tbl">' + t + "</table></div></section>" +
       '<div class="grid2">' + specCard + bankCard + "</div>" +
-      (draftStat() ? '<p class="sub">Pilot quality signal: ' + draftStat() + ".</p>" : "") + '<p class="sub">A context-based draft for HR experts. No claim of statistical validity, reliability, norms, or cut-off scores before field testing.</p></div>';
+      (draftStat() ? '<p class="sub">Pilot quality signal: ' + draftStat() + ".</p>" : "") + '<p class="sub">Draf berbasis konteks untuk ahli HR. Belum ada klaim validitas statistik, reliabilitas, norma, atau batas skor sebelum uji lapangan.</p></div>';
   }
   var RENDER = { map: rMap, s00: rS00, s01: rS01, s02: rS02, s03: rS03, s12: rS12, s13: rS13, s14: rS14, s22: rS22, s23: rS23 };
 
@@ -2543,7 +2599,7 @@ div.lvrow .input{flex:1}
       why: "SME dan incumbent ditanya hal berbeda: SME soal ekspektasi dan tanggung jawab jabatan, incumbent soal apa yang sebenarnya dikerjakan sehari-hari. Undangan lewat email karena flow ini masih di luar Kelola.",
       spot: function () { return $q(".modal .input").slice(0, 2); } },
     { scr: "s03", nodes: [], who: "hr", title: "HR memantau undangan",
-      what: "Satu daftar untuk semua job dan semua undangan (SME dan incumbent): HR melihat siapa yang sudah merespons, mengirim pengingat, dan membuka hasil yang sudah selesai. Job Backend di sini yang kita ikuti.",
+      what: "Satu daftar untuk semua job dan semua undangan (SME dan incumbent): HR melihat siapa yang sudah merespons, mengirim pengingat, dan membuka hasil yang sudah selesai. Job Product Designer di sini yang kita ikuti.",
       why: "HR biasanya mengurus banyak job sekaligus. Dengan daftar lintas job, tidak perlu masuk satu per satu atau mengejar lewat chat dan email." },
     { scr: "s12", nodes: [0], who: "mgr", title: "SME bercerita dengan bahasanya sendiri",
       what: "Manager membuka sesi dari undangan HR. AI mengajukan satu pertanyaan, dan manager bisa mengundang timnya lewat link supaya menjawab bareng. Semua menulis di satu kolom jawaban, masing-masing dengan kursor bernama. Siapa saja bisa mengirim, setelah modal konfirmasi. AI lalu menggali jawabannya: memilah behaviour dan bertanya lanjutan. Incumbent memakai layar serupa dengan pertanyaan berbeda: apa yang dikerjakan sehari-hari.",
@@ -2746,7 +2802,7 @@ div.lvrow .input{flex:1}
         ui.sel = {}; if (did) toast(a === "dmerge" ? "Merged. All SMEs who said it stay credited." : "Removed."); render(true);
       })(); break;
       case "agent-keep": ui.agent.doni = "kept"; toast("Kept. It stays credited to Doni."); render(true); break;
-      case "agent-rm": var q3 = sk("a3"), i3 = q3.kb.indexOf("Menulis post-mortem yang bisa dibaca tim lain"); if (i3 >= 0) { kbsOf(q3).splice(i3, 1); q3.kb.splice(i3, 1); q3.kbEdited = true; } ui.agent.doni = "removed"; render(true); break;
+      case "agent-rm": var q3 = sk("a3"), i3 = q3.kb.indexOf("Menulis spesifikasi handoff yang bisa dipahami developer"); if (i3 >= 0) { kbsOf(q3).splice(i3, 1); q3.kb.splice(i3, 1); q3.kbEdited = true; } ui.agent.doni = "removed"; render(true); break;
       case "agent-cov": ui.agent.cov = true; toast("Prototipe: pertanyaan lanjutan akan dikirim ke Rina."); render(true); break;
       case "dup-merge": var d = k.dup; k.kbs[d.a] = k.kbs[d.a].concat(k.kbs[d.b].filter(function (n) { return k.kbs[d.a].indexOf(n) < 0; })); k.kb.splice(d.b, 1); k.kbs.splice(d.b, 1); k.dupDone = "merged"; k.kbEdited = true; toast("Merged. Both SMEs are credited."); render(true); break;
       case "dup-keep": k.dupDone = "kept"; render(true); break;
@@ -2776,7 +2832,7 @@ div.lvrow .input{flex:1}
       case "dc": if (!ui.dc) ui.dc = {}; ui.dc[id] = v; render(true); break;
       case "deflib": if (!ui.dc) ui.dc = {}; ui.dc["D:" + id] = !ui.dc["D:" + id]; render(true); break;
       case "sme-toggle": ui.smeCheck = !ui.smeCheck; if (!ui.smeCheck) { ui.smeSent = false; ui.smeDone = false; } render(true); break;
-      case "sme-send": ui.smeSent = true; toast("Sent to Iqbal for a technical check."); render(true); break;
+      case "sme-send": ui.smeSent = true; toast("Dikirim ke Iqbal untuk cek teknis."); render(true); break;
       case "sme-done": ui.smeDone = true; render(true); break;
       case "doc": ui.doc = Number(v); render(true); break;
       case "link": k.link = v; render(true); break;
@@ -2806,8 +2862,8 @@ div.lvrow .input{flex:1}
       case "sme-reason": ui.smeEdit[id].reason = v; render(true); break;
       case "sme-cancel": delete ui.smeEdit[id]; render(true); break;
       case "sme-save": ui.sme[id] = { v: "chg", reason: SMER.filter(function (r) { return r[0] === ui.smeEdit[id].reason; })[0][1] }; delete ui.smeEdit[id]; render(true); break;
-      case "pub-spec": ui.pub.spec = true; toast("Published: Backend specification version 1 is live in Kelola. 1 aspect marked Provisional."); render(true); break;
-      case "pub-bank": ui.pub.bank = true; toast("Published: item bank is now available for assessments in Kelola."); render(true); break;
+      case "pub-spec": ui.pub.spec = true; toast("Published: Product Designer specification version 1 is live in Kelola. 1 aspect marked Provisional."); render(true); break;
+      case "pub-bank": ui.pub.bank = true; toast("Dipublish: bank butir sekarang bisa dipakai untuk asesmen di Kelola."); render(true); break;
     }
   });
   document.addEventListener("change", function (e) {
