@@ -154,6 +154,7 @@
   .btn.subtle:hover:not(:disabled){background:var(--p1)}
   .btn.sm{height:32px;padding:0 14px;font-size:12px}
   .btn.block{width:100%}
+  .tipper>.btn:disabled{pointer-events:none}
   .btn:disabled{cursor:not-allowed;background:var(--n2);color:var(--n5);border-color:transparent}
   .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;border:1px solid var(--n3);background:#fff;color:var(--n6);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
   .icon-btn:hover{background:var(--n1);color:var(--n9)}
@@ -423,7 +424,10 @@
   .mapping .slot li.inf{border-left:2px dashed var(--p3);padding-left:8px;color:var(--n7)}
   .inf-tag{font-style:normal;font-size:10px;color:var(--muted);margin-left:6px}
   .empty-note.waiting{display:flex;align-items:center;gap:6px;color:var(--p5)}
-  .arow{border:1px solid var(--n3);border-radius:10px;background:#fff;margin-bottom:8px;overflow:hidden}
+  .arow{border:1px solid var(--n3);border-radius:10px;background:#fff;margin-bottom:8px}
+  .arow>button.arow-h{border-radius:9px}
+  .arow.open>button.arow-h{border-radius:9px 9px 0 0}
+  .arow>.arow-b{border-radius:0 0 9px 9px}
   .arow.same:not(.open){background:var(--n1)}
   .badge.chg-lv{background:var(--p1);color:var(--p5)}
   .badge.kbup{background:#fff;color:var(--p5);border:1px solid var(--p3)}
@@ -457,6 +461,19 @@
   .bm{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;font-size:13px;color:var(--n9)}
   .bm>.cap{padding-bottom:6px}.bm-1,.bm-2{padding:8px 0;border-top:1px solid var(--n2);line-height:1.5}
   .bm-2 b{font-weight:400}
+  .stag{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-family:var(--f-title);font-size:11px;font-weight:700;line-height:16px;padding:2px 9px;border-radius:999px}
+  .stag.new{background:var(--ok1);color:var(--ok5)}
+  .stag.upl{background:var(--p1);color:var(--p5)}
+  .stag.kb{background:var(--s1);color:var(--s8)}
+  .stag.same{background:var(--n2);color:var(--n7)}
+  .stag.chk{background:var(--er1);color:var(--er5)}
+  .mtags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .mtag{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:11px;font-weight:600;line-height:16px;padding:1px 9px;border-radius:999px;border:1px solid var(--n3);background:#fff;color:var(--n7)}
+  .mtag .i{color:var(--n6)}
+  .mtag.ic{width:22px;height:20px;padding:0;justify-content:center}
+  .arow-h .tipper>.mtag .i{opacity:1}
+  .mtag.warn{border-color:var(--s2);color:var(--s8)}
+  .mtag.warn .i{color:var(--s6)}
   .lvchg{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:700;color:var(--p5)}
   .bm-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
   .bm-meta .row{display:inline-flex}
@@ -478,13 +495,21 @@
   .up-t{overflow:auto;border:1px solid var(--n2);border-radius:8px}.up-t table{width:100%;border-collapse:collapse;font-size:12px}.up-t th,.up-t td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--n2)}.up-t th{background:var(--n1);color:var(--n6)}
   .mctl{margin-top:8px;padding:8px 10px;border:1px solid var(--n2);border-radius:8px;background:var(--n1);display:flex;flex-direction:column;gap:6px;font-weight:400}
   .mctl.need{border-color:#f5c58f;background:#fff8ef}
-  .imp p{margin:0;font-size:13px;color:var(--n9)}.imp .cap{margin-bottom:4px}
+  .imp p{margin:0;font-size:13px;color:var(--n9)}
+  .pubsum{border:1px solid var(--n3);border-radius:8px;padding:12px 14px}
+  .pubsum>.cap{display:flex;align-items:center;gap:5px;margin-bottom:6px}
+  .pubsum>p{margin:0;font-size:13px;color:var(--n9)}
+  .pubgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:4px}.imp .cap{margin-bottom:4px}
   .card.hero-card{position:relative;overflow:hidden;color:#fff;border:0;background:radial-gradient(520px 220px at 100% 0,rgba(47,149,222,.45),transparent 65%),linear-gradient(120deg,var(--p5) 0%,var(--p6) 55%,var(--p7) 100%)}
   .card.hero-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 1px,transparent 1px 14px)}
   .card.hero-card>*{position:relative}
   .hero-card .cap{color:rgba(255,255,255,.75)}
   .hero-card .h1{color:#fff}
   .hero-card .sub{color:rgba(255,255,255,.82)}
+  .hero-card .btn.gray,.hero-card .btn.outline{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .hero-card .btn.gray:hover,.hero-card .btn.outline:hover{background:rgba(255,255,255,.22)}
+  .hero-card .btn.primary{background:#fff;color:var(--p5);border-color:#fff}
+  .hero-card .btn.primary:hover{background:var(--p1)}
   .hero-card .badge.gray,.hero-card .badge.outline{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
   ul.plain{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--n9)}
   .live-line{display:flex;align-items:center;gap:6px;margin:4px 0 0}
@@ -2352,12 +2377,12 @@ div.lvrow .input{flex:1}
   function ljKept() { return libJob().filter(function (x) { return ui.lj[x.id] !== "drop"; }); }
   function ljRow(x) {
     var open = ui.acc === x.id, drop = ui.lj[x.id] === "drop", names = SCALES[x.scale], fq = ({ daily: "Setiap hari", monthly: "Beberapa kali sebulan", rare: "Hanya di kasus tertentu" })[x.freq];
-    var tags = '<span class="badge gray">' + I("check-circle", "sm") + 'Sudah ada · tidak berubah</span><span class="badge outline">' + I("layers", "sm") + "Dari library · tidak disebut di intake</span>";
-    var body = !open ? "" : '<div class="arow-b" style="padding:0"><div class="skill-body"><p class="defline">' + x.def + '</p><div class="kv"><div><p class="cap">Status vs library</p><span class="badge gray">' + I("check-circle", "sm") + 'Sudah ada · tidak berubah</span></div><div><p class="cap">Sumber</p><span class="sub">Spec job ini di library · dipakai di ' + x.used + ' job</span></div><div><p class="cap">' + gl("Level untuk job ini", "std") + "</p>" + pips(x.level, x.scale) + ' <span class="sub" style="margin-left:6px">L' + x.level + " · " + names[x.level - 1] + '</span></div><div><p class="cap">' + gl("Dipakai di pekerjaan", "used") + '</p><span class="sub">' + fq + "</span></div></div>" +
+    var tag1 = '<span class="stag same">' + I("check-circle", "sm") + "Sudah ada · tidak berubah</span>", tags = tip("Dari library: aspek job ini tidak disebut di intake", '<span class="mtag ic">' + I("layers", "sm") + "</span>");
+    var body = !open ? "" : '<div class="arow-b" style="padding:0"><div class="skill-body"><p class="defline">' + x.def + '</p><div class="kv"><div><p class="cap">Status vs library</p><span class="stag same">' + I("check-circle", "sm") + 'Sudah ada · tidak berubah</span></div><div><p class="cap">Sumber</p><span class="sub">Spec job ini di library · dipakai di ' + x.used + ' job</span></div><div><p class="cap">' + gl("Level untuk job ini", "std") + "</p>" + pips(x.level, x.scale) + ' <span class="sub" style="margin-left:6px">L' + x.level + " · " + names[x.level - 1] + '</span></div><div><p class="cap">' + gl("Dipakai di pekerjaan", "used") + '</p><span class="sub">' + fq + "</span></div></div>" +
       '<div class="alert info" style="margin-bottom:14px">' + I("info") + '<div class="grow">Aspek ini sudah ada di spec job ini sebelumnya, tapi tidak disebut oleh SME di intake. AI menilai masih relevan, jadi tetap ikut masuk ke spec tanpa perubahan. Lepas kalau ternyata sudah tidak dipakai.</div></div>' +
       '<div class="bm"><p class="cap">Key behaviour (' + x.kb.length + ')</p><p class="cap">Core behaviour</p>' + x.kb.map(function (b) { return '<div class="bm-1">' + b[0] + ' <span class="badge gray">Sudah ada</span></div><div class="bm-2"><b>' + b[1] + '</b> <span class="badge gray">Sudah ada</span></div>'; }).join("") + "</div></div>" +
       '<footer class="skill-foot" style="align-items:center"><span class="sub">' + (drop ? "Dilepas: tidak masuk ke spec job ini." : "Tetap dipakai, ikut masuk ke spec.") + "</span>" + (drop ? '<button type="button" class="btn gray sm" data-act="lj" data-id="' + x.id + '" data-v="keep">Batalkan</button>' : '<button type="button" class="btn gray sm" data-act="lj" data-id="' + x.id + '" data-v="drop">Lepas dari job ini</button>') + "</footer></div>";
-    return '<article class="arow same' + (open ? " open" : "") + (drop ? " rej" : "") + '"><button type="button" class="arow-h" data-act="xtog" data-id="' + x.id + '" aria-expanded="' + open + '"><span class="tile">' + I(x.icon) + '</span><span class="min0" style="flex:1;display:flex;flex-direction:column;gap:4px;text-align:left"><b>' + x.name + '</b><span class="row" style="gap:6px;flex-wrap:wrap">' + tags + "</span></span>" + (drop ? '<span class="stamp no">Dilepas</span>' : "") + pips(x.level, x.scale) + I(open ? "chevron-up" : "chevron-down", "sm") + "</button>" + body + "</article>";
+    return '<article class="arow same' + (open ? " open" : "") + (drop ? " rej" : "") + '"><button type="button" class="arow-h" data-act="xtog" data-id="' + x.id + '" aria-expanded="' + open + '"><span class="tile">' + I(x.icon) + '</span><span class="min0" style="flex:1;display:flex;flex-direction:column;gap:4px;text-align:left"><span class="row" style="gap:8px;flex-wrap:wrap"><b>' + x.name + '</b>' + tag1 + tags + "</span></span>" + (drop ? '<span class="stamp no">Dilepas</span>' : "") + pips(x.level, x.scale) + I(open ? "chevron-up" : "chevron-down", "sm") + "</button>" + body + "</article>";
   }
   function keepOf(k) { return libOn() && k.match && aDec(k) === "merge" ? (LIBKEEP[k.id] || []) : []; }
   function libOn() { return Object.keys(ui.up.done).length > 0; }
@@ -2383,14 +2408,14 @@ div.lvrow .input{flex:1}
   function pchips(arr) { return '<span class="row" style="gap:4px;flex-wrap:wrap">' + arr.map(function (n) { return '<span class="badge gray">' + esc(n) + "</span>"; }).join("") + "</span>"; }
   function kindBadge(k) {
     var t = kindOf(k);
-    if (t === "baru") return '<span class="badge success">' + I("plus", "sm") + "Aspek baru</span>";
-    if (t === "cek") return '<span class="badge orange">' + I("alert", "sm") + "Perlu dicek</span>";
-    if (t === "tetap") return '<span class="badge gray">' + I("check-circle", "sm") + "Sudah ada · tidak berubah</span>";
+    if (t === "baru") return '<span class="stag new">' + I("plus", "sm") + "Aspek baru</span>";
+    if (t === "cek") return '<span class="stag chk">' + I("alert", "sm") + "Perlu dicek</span>";
+    if (t === "tetap") return '<span class="stag same">' + I("check-circle", "sm") + "Sudah ada · tidak berubah</span>";
     if (t !== "update") return "";
     var c = chgOf(k), p = [];
     if (c.kb) p.push("+" + c.kb + " KB");
     if (c.cb) p.push("+" + c.cb + " CB");
-    return (c.lv ? '<span class="badge chg-lv">' + I("arrow-right", "sm") + "Update level L" + INT[k.id].prev + " → L" + k.level + "</span>" : "") + (p.length ? '<span class="badge kbup">' + I("plus", "sm") + "Update KB/CB · " + p.join(", ") + "</span>" : "");
+    return (c.lv ? '<span class="stag upl">' + I("arrow-right", "sm") + "Update level L" + INT[k.id].prev + " → L" + k.level + "</span>" : "") + (p.length ? '<span class="stag kb">' + I("plus", "sm") + "Update KB/CB · " + p.join(", ") + "</span>" : "");
   }
   function aiSum(k) {
     var d = INT[k.id], v = Object.keys(d.lv).map(function (x) { return d.lv[x]; }), diff = Math.min.apply(null, v) !== Math.max.apply(null, v), t = kindOf(k);
@@ -2449,7 +2474,7 @@ div.lvrow .input{flex:1}
   }
   function libBox(k) {
     if (!libOn()) return "";
-    if (!k.match) return '<div class="refslot" style="margin-bottom:14px">' + I("plus", "sm") + "Tidak ada aspek yang mirip di library, jadi dibuat sebagai aspek baru.</div>";
+    if (!k.match) return "";
     var a = aDec(k), defOn = ui.dc["D:" + k.id];
     return '<div class="alert ' + (a == null ? "orange" : "info") + '" style="margin-bottom:14px;flex-wrap:wrap">' + I("layers") + '<div class="grow"><b>Aspek ini mirip “' + k.match.name + '” di library (' + k.match.conf + "%)</b><br>Dipakai di " + k.match.used + " job. " + (a == null ? "AI tidak cukup yakin; kamu yang memutuskan." : a === "merge" ? "Digabung: nama dan definisi mengikuti library, levelnya mengikuti job ini." + (function () { var c = chgOf(k); return c.lv && !c.kb && !c.cb ? "<br><b>Yang berubah hanya level: L" + INT[k.id].prev + " → L" + k.level + ".</b> Semua KB dan CB sudah ada di library." : ""; })() : "Dibuat sebagai aspek baru, terpisah dari yang ada di library.") +
       (a === "merge" ? '<br><label class="row" style="gap:6px;margin-top:6px;cursor:pointer"><input type="checkbox" data-act="deflib" data-id="' + k.id + '"' + (defOn ? " checked" : "") + "> Perbarui definisi di library dengan versi dari intake ini</label>" : "") + "</div>" +
@@ -2483,17 +2508,17 @@ div.lvrow .input{flex:1}
     var open = ui.acc === k.id, d = INT[k.id], names = SCALES[k.scale], dec = k.hr !== "pending", fq = ({ daily: "Setiap hari", monthly: "Beberapa kali sebulan", rare: "Hanya di kasus tertentu" })[k.freq], pend = pendOf(k);
     var st = "", stamp = k.hr === "approved" ? '<span class="stamp">Disetujui</span>' : k.hr === "rejected" ? '<span class="stamp no">Ditolak</span>' : "";
     var a = libOn() ? aDec(k) : null;
-    var lb = libOn() && k.match && a === "merge" ? '<span class="badge success">' + I("layers", "sm") + "Gabung: " + k.match.name + "</span>" : "";
-    var pb = pend && kindOf(k) !== "cek" ? '<span class="badge orange">' + I("alert", "sm") + pend + " perlu dicek</span>" : "";
+    var lb = libOn() && k.match && a === "merge" ? tip("Gabung dengan aspek library: " + k.match.name, '<span class="mtag ic">' + I("layers", "sm") + "</span>") : "";
+    var pb = pend && kindOf(k) !== "cek" ? tip(pend + " KB/CB perlu dicek: kemiripan dengan library belum yakin", '<span class="mtag ic warn">' + I("alert", "sm") + "</span>") : "";
     var body = "";
     if (open) {
       var foot = dec ? '<span class="sub">' + (k.hr === "approved" ? "Masuk ke spec." : "Tidak dimasukkan ke spec.") + '</span><button type="button" class="btn gray sm" data-act="hr-un" data-id="' + k.id + '">Batalkan keputusan</button>'
-        : (pend ? '<span class="sub">' + pend + " item masih perlu dicek (tanda oranye).</span>" : "") + tip("Aspek ini tidak dimasukkan ke spec.", '<button type="button" class="btn gray sm" data-act="hr-rej" data-id="' + k.id + '">Tolak</button>', "tip-end") + tip("Masukkan ke spec dengan keputusan gabung/buat baru di atas.", '<button type="button" class="btn primary"' + (pend ? " disabled" : "") + ' data-act="hr-ok" data-id="' + k.id + '">' + I("check-circle", "sm") + "Setujui</button>", "tip-end");
-      body = '<div class="arow-b" style="padding:0"><div class="skill-body">' +
+        : (pend ? '<span class="sub">' + pend + " item masih perlu dicek (tanda oranye).</span>" : "") + tip("Aspek ini tidak dimasukkan ke spec.", '<button type="button" class="btn gray sm" data-act="hr-rej" data-id="' + k.id + '">Tolak</button>', "tip-end") + tip(pend ? "Belum bisa disetujui: pilih Gabung atau Buat baru dulu untuk " + pend + " item bertanda oranye." : "Masukkan ke spec dengan keputusan gabung/buat baru di atas.", '<button type="button" class="btn primary"' + (pend ? " disabled" : "") + ' data-act="hr-ok" data-id="' + k.id + '">' + I("check-circle", "sm") + "Setujui</button>", "tip-end");
+      body = '<div class="arow-b" style="padding:0"><div class="skill-body">' + 
         '<p class="defline">' + k.def + '</p><div class="kv"><div><p class="cap">Status vs library</p>' + (libOn() ? kindBadge(k) : '<span class="sub">—</span>') + '</div><div><p class="cap">Level dari tiap orang</p><span class="row" style="gap:6px;flex-wrap:wrap">' + PEOPLE.filter(function (p) { return d.lv[p.n] != null; }).map(function (p) { return '<span class="badge gray">' + p.n + " · L" + d.lv[p.n] + "</span>"; }).join("") + '</span></div><div><p class="cap">' + gl("Level untuk job ini", "std") + "</p>" + pips(k.level, k.scale) + ' <span class="sub" style="margin-left:6px">L' + k.level + " · " + names[k.level - 1] + '</span>' + (libOn() && kindOf(k) === "update" && chgOf(k).lv ? '<span class="lvchg">' + I("arrow-right", "sm") + "Sebelumnya L" + d.prev + " · " + (k.level > d.prev ? "naik " : "turun ") + Math.abs(k.level - d.prev) + " level</span>" : "") + '</div><div><p class="cap">' + gl("Dipakai di pekerjaan", "used") + '</p><span class="sub">' + fq + "</span></div></div>" +
         libBox(k) + kbTable(k) + '<details class="more" ' + (ui.open[k.id] ? "open" : "") + '><summary data-act="toggle" data-id="' + k.id + '">' + I("chevron-right", "sm") + "Ubah level</summary>" + levelLadder(k) + '</details></div><footer class="skill-foot" style="align-items:center">' + foot + "</footer></div>";
     }
-    return '<article class="arow' + (open ? " open" : "") + (kindOf(k) === "tetap" ? " same" : "") + (ui.miss && k.hr === "pending" ? " miss" + (ui.shake ? " shake" : "") : "") + (k.hr === "approved" ? " ok" : k.hr === "rejected" ? " rej" : "") + '"><button type="button" class="arow-h" data-act="xtog" data-id="' + k.id + '" aria-expanded="' + open + '"><span class="tile">' + I(k.icon) + '</span><span class="min0" style="flex:1;display:flex;flex-direction:column;gap:4px;text-align:left"><b>' + k.name + '</b><span class="row" style="gap:6px;flex-wrap:wrap">' + kindBadge(k) + lb + pb + st + '<span class="sub">' + whoOf(k).join(", ") + "</span></span></span>" + (ui.miss && k.hr === "pending" ? '<span class="badge miss">' + I("alert", "sm") + "Belum diputuskan</span>" : "") + stamp + pips(k.level, k.scale) + I(open ? "chevron-up" : "chevron-down", "sm") + "</button>" + body + "</article>";
+    return '<article class="arow' + (open ? " open" : "") + (kindOf(k) === "tetap" ? " same" : "") + (ui.miss && k.hr === "pending" ? " miss" + (ui.shake ? " shake" : "") : "") + (k.hr === "approved" ? " ok" : k.hr === "rejected" ? " rej" : "") + '"><button type="button" class="arow-h" data-act="xtog" data-id="' + k.id + '" aria-expanded="' + open + '"><span class="tile">' + I(k.icon) + '</span><span class="min0" style="flex:1;display:flex;flex-direction:column;gap:4px;text-align:left"><span class="row" style="gap:8px;flex-wrap:wrap"><b>' + k.name + '</b>' + kindBadge(k) + lb + pb + '</span><span class="row" style="gap:6px;flex-wrap:wrap">' + st + '<span class="sub">' + whoOf(k).join(", ") + "</span></span></span>" + (ui.miss && k.hr === "pending" ? '<span class="badge miss">' + I("alert", "sm") + "Belum diputuskan</span>" : "") + stamp + pips(k.level, k.scale) + I(open ? "chevron-up" : "chevron-down", "sm") + "</button>" + body + "</article>";
   }
   var KSEC = [
     ["cek", "Perlu dicek", "Ada aspek yang mirip di library, tapi AI belum yakin. Putuskan gabung atau buat baru.", "orange"],
@@ -2506,7 +2531,7 @@ div.lvrow .input{flex:1}
     return KSEC.map(function (sc) {
       var ks = SK.filter(function (k) { return kindOf(k) === sc[0]; }), lj = sc[0] === "tetap" ? libJob() : [];
       if (!ks.length && !lj.length) return "";
-      return '<div class="ksec ' + sc[3] + '"><div class="ksec-h"><b>' + sc[1] + '</b><span class="pill num">' + (ks.length + lj.length) + '</span></div><p class="sub">' + sc[2] + (lj.length ? " Termasuk " + lj.length + " aspek job ini di library yang tidak disebut di intake." : "") + "</p></div>" + ks.map(aspRow).join("") + lj.map(ljRow).join("");
+      return ks.map(aspRow).join("") + lj.map(ljRow).join("");
     }).join("");
   }
   function aspOrder() { return libOn() ? KSEC.reduce(function (a, sc) { return a.concat(SK.filter(function (k) { return kindOf(k) === sc[0]; })); }, []) : SK.slice(); }
@@ -2529,6 +2554,24 @@ div.lvrow .input{flex:1}
     return '<div class="stack" style="gap:10px"><div class="between" style="gap:10px;flex-wrap:wrap"><span class="seg sm">' + PEOPLE.map(function (x) { return '<button type="button" data-act="rp" data-v="' + x.n + '" aria-pressed="' + (p === x.n) + '">' + x.n + " · " + x.r + "</button>"; }).join("") + '</span><span class="sub">Jawaban mentah ' + p + ". Hanya dilihat; keputusan ada di “Ringkasan AI”.</span></div>" +
       list.map(function (k) { return '<article class="card" style="padding:14px 16px"><div class="between" style="gap:10px"><b class="t" style="font-size:14px;color:var(--n9)">' + k.name + '</b><span class="badge gray">Menilai level L' + INT[k.id].lv[p] + "</span></div>" + '<ul class="plain" style="margin-top:8px">' + k.kb.filter(function (x, j) { return kbsOf(k)[j].indexOf(p) >= 0; }).map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></article>"; }).join("") + "</div>";
   }
+  function pubModal() {
+    if (!ui.pubAsk) return "";
+    var ok = SK.filter(function (k) { return k.hr === "approved"; }), no = SK.filter(function (k) { return k.hr === "rejected"; }), lj = ljKept().length;
+    var body = '<div class="pubsum"><p class="cap">Aspek di spec</p><p><b>' + (ok.length + lj) + "</b> aspek masuk spec" + (no.length ? " · <b>" + no.length + "</b> ditolak" : "") + "</p>" +
+      (libOn() ? '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">' + [["baru", "new", "aspek baru"], ["lv", "upl", "update level"], ["kb", "kb", "update KB/CB"], ["tetap", "same", "tidak berubah"]].map(function (t) {
+        var n = t[0] === "lv" ? ok.filter(function (k) { return kindOf(k) === "update" && chgOf(k).lv; }).length : t[0] === "kb" ? ok.filter(function (k) { var c = kindOf(k) === "update" && chgOf(k); return c && (c.kb || c.cb); }).length : ok.filter(function (k) { return kindOf(k) === t[0]; }).length + (t[0] === "tetap" ? lj : 0);
+        return n ? '<span class="stag ' + t[1] + '">' + n + " " + t[2] + "</span>" : "";
+      }).join("") + "</div>" : "") + "</div>";
+    if (libOn()) {
+      var x = impact();
+      function cell(t, a, b) { return '<div class="imp"><p class="cap">' + t + '</p><p><b>' + a + "</b> baru · <b>" + b + "</b> digabung</p></div>"; }
+      body += '<div class="pubsum"><p class="cap">' + I("layers", "sm") + 'Dampak ke library</p><div class="pubgrid">' + cell("Aspek", x.an, x.am) + cell("Key behaviour", x.kn, x.km) + cell("Core behaviour", x.cn, x.cm) +
+        '<div class="imp"><p class="cap">Lainnya</p><p><b>' + x.rich + "</b> aspek lama diperkaya CB baru" + (x.defs ? " · <b>" + x.defs + "</b> definisi diperbarui" : "") + "</p></div></div></div>";
+    }
+    return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:560px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Publish spec v1?</h2><p class="sub" style="margin:4px 0 0">Semua aspek sudah diputuskan. Cek ringkasannya sebelum spec dipublish ke Kelola' + (libOn() ? " dan library diperbarui" : "") + ".</p></div><button type=\"button\" class=\"ghost-icon\" data-act=\"pub-no\" aria-label=\"Tutup\">" + I("x", "lg") + "</button></div>" +
+      '<div class="modal-body" style="display:flex;flex-direction:column;gap:12px">' + body + "</div>" +
+      '<div class="modal-foot"><button type="button" class="btn gray" data-act="pub-no">Kembali review</button><button type="button" class="btn primary" data-act="pub-yes">' + I("check-circle", "sm") + "Publish spec</button></div></div></div>";
+  }
   function asmModal() {
     if (!ui.askAsm) return "";
     return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:520px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Lanjut setup asesmen?</h2><p class="sub" style="margin:4px 0 0">Spec v1 sudah dipublish ke Kelola. Mau lanjut setup asesmen sekarang? Langkah ini opsional dan bisa dikerjakan kapan saja, tidak harus semua aspek sekaligus.</p></div><button type="button" class="ghost-icon" data-act="asm-no" aria-label="Tutup">' + I("x", "lg") + "</button></div>" +
@@ -2546,16 +2589,16 @@ div.lvrow .input{flex:1}
   function specPreview() {
     var list = SK.filter(function (k) { return k.hr === "approved"; });
     var cnt = function (f) { return list.filter(f).length; };
-    var sum = libOn() ? '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span class="badge success">' + cnt(function (k) { return kindOf(k) === "baru"; }) + ' aspek baru</span><span class="badge chg-lv">' + cnt(function (k) { return kindOf(k) === "update" && chgOf(k).lv; }) + ' update level</span><span class="badge kbup">' + cnt(function (k) { var c = kindOf(k) === "update" && chgOf(k); return c && (c.kb || c.cb); }) + ' update KB/CB</span><span class="badge gray">' + (cnt(function (k) { return kindOf(k) === "tetap"; }) + ljKept().length) + " tidak berubah</span></div>" : "";
-    return stepper(STEPS2, 1) + '<div class="stack"><section class="card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("file-desc", "sm") + 'Hasil spesifikasi · v1</p><h1 class="h1" style="margin-top:4px">Product Designer</h1><p class="sub" style="margin:4px 0 0">' + (list.length + ljKept().length) + " aspek · sudah dipublish ke Kelola</p>" + sum + "</div>" +
+    var sum = libOn() ? '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span class="stag new">' + cnt(function (k) { return kindOf(k) === "baru"; }) + ' aspek baru</span><span class="stag upl">' + cnt(function (k) { return kindOf(k) === "update" && chgOf(k).lv; }) + ' update level</span><span class="stag kb">' + cnt(function (k) { var c = kindOf(k) === "update" && chgOf(k); return c && (c.kb || c.cb); }) + ' update KB/CB</span><span class="stag same">' + (cnt(function (k) { return kindOf(k) === "tetap"; }) + ljKept().length) + " tidak berubah</span></div>" : "";
+    return stepper(STEPS2, 1) + '<div class="stack"><section class="card hero-card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("file-desc", "sm") + 'Hasil spesifikasi · v1</p><h1 class="h1" style="margin-top:4px">Product Designer</h1><p class="sub" style="margin:4px 0 0">' + (list.length + ljKept().length) + " aspek · sudah dipublish ke Kelola</p>" + sum + "</div>" +
       '<span class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn gray" data-act="prev-close">Kembali ke review</button><button type="button" class="btn outline" data-x="csv">' + I("download", "sm") + 'Unduh</button><button type="button" class="btn primary" data-go="s23">Setup asesmen (opsional) ' + I("arrow-right", "sm") + "</button></span></div></section>" +
       list.map(function (k) {
         var names = SCALES[k.scale], fq = ({ daily: "Setiap hari", monthly: "Beberapa kali sebulan", rare: "Hanya di kasus tertentu" })[k.freq];
-        return '<article class="card"><div class="between" style="gap:10px;flex-wrap:wrap"><div class="row" style="gap:10px"><span class="tile">' + I(k.icon) + '</span><div><b class="t" style="font-size:15px;color:var(--n9)">' + k.name + '</b><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">' + pvKind(k) + (libOn() && k.match && aDec(k) === "merge" ? '<span class="badge success">' + I("layers", "sm") + "Gabung: " + k.match.name + "</span>" : "") + "</div></div></div><span>" + pips(k.level, k.scale) + ' <span class="sub" style="margin-left:6px">' + names[k.level - 1] + " · " + fq + "</span></span></div>" +
+        return '<article class="card"><div class="between" style="gap:10px;flex-wrap:wrap"><div class="row" style="gap:10px"><span class="tile">' + I(k.icon) + '</span><div><b class="t" style="font-size:15px;color:var(--n9)">' + k.name + '</b><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">' + pvKind(k) + (libOn() && k.match && aDec(k) === "merge" ? '<span class="mtag">' + I("layers", "sm") + "Gabung: " + k.match.name + "</span>" : "") + "</div></div></div><span>" + pips(k.level, k.scale) + ' <span class="sub" style="margin-left:6px">' + names[k.level - 1] + " · " + fq + "</span></span></div>" +
           '<p class="defline" style="margin-top:12px">' + k.def + '</p><div class="bm"><p class="cap">Key behaviour</p><p class="cap">Core behaviour</p>' + lvGroups(k, function () { return k.kb.map(function (x, j) { var c = CORETXT[x]; return '<div class="bm-1">' + x + pvTag(k, j, "KB") + '</div><div class="bm-2"><b>' + (c ? c.c : "—") + "</b>" + pvTag(k, j, "CB") + "</div>"; }).join(""); }, function (e) { return '<div class="bm-1">' + e[0] + '</div><div class="bm-2"><b>' + e[1] + "</b></div>"; }) + keepOf(k).map(function (x) { return '<div class="bm-1">' + x[0] + ' <span class="badge gray">Tetap dari library</span></div><div class="bm-2"><b>' + x[1] + "</b></div>"; }).join("") + "</div></article>";
       }).join("") + ljKept().map(function (x) {
         var names = SCALES[x.scale], fq = ({ daily: "Setiap hari", monthly: "Beberapa kali sebulan", rare: "Hanya di kasus tertentu" })[x.freq];
-        return '<article class="card"><div class="between" style="gap:10px;flex-wrap:wrap"><div class="row" style="gap:10px"><span class="tile">' + I(x.icon) + '</span><div><b class="t" style="font-size:15px;color:var(--n9)">' + x.name + '</b><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><span class="badge gray">' + I("check-circle", "sm") + 'Sudah ada · tidak berubah</span><span class="badge outline">' + I("layers", "sm") + "Dari library · tidak disebut di intake</span></div></div></div><span>" + pips(x.level, x.scale) + ' <span class="sub" style="margin-left:6px">' + names[x.level - 1] + " · " + fq + "</span></span></div>" +
+        return '<article class="card"><div class="between" style="gap:10px;flex-wrap:wrap"><div class="row" style="gap:10px"><span class="tile">' + I(x.icon) + '</span><div><b class="t" style="font-size:15px;color:var(--n9)">' + x.name + '</b><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><span class="stag same">' + I("check-circle", "sm") + 'Sudah ada · tidak berubah</span><span class="badge outline">' + I("layers", "sm") + "Dari library · tidak disebut di intake</span></div></div></div><span>" + pips(x.level, x.scale) + ' <span class="sub" style="margin-left:6px">' + names[x.level - 1] + " · " + fq + "</span></span></div>" +
           '<p class="defline" style="margin-top:12px">' + x.def + '</p><div class="bm"><p class="cap">Key behaviour</p><p class="cap">Core behaviour</p>' + x.kb.map(function (b) { return '<div class="bm-1">' + b[0] + ' <span class="badge gray">Sudah ada</span></div><div class="bm-2"><b>' + b[1] + '</b> <span class="badge gray">Sudah ada</span></div>'; }).join("") + "</div></article>";
       }).join("") + "</div>";
   }
@@ -2568,11 +2611,11 @@ div.lvrow .input{flex:1}
     return stepper(STEPS2, 1) + '<div class="stack">' +
       '<section class="card hero-card"><div class="between" style="gap:14px;flex-wrap:wrap"><div class="min0"><p class="cap">' + I("flag", "sm") + 'Langkah 1 dari 2 · Review hasil intake</p><h1 class="h1" style="margin-top:4px">Product Designer</h1></div></div>' +
       '<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><span class="sub">' + I("users", "sm") + " 3 orang mengisi:</span>" + PEOPLE.map(function (p) { return '<span class="badge gray">' + p.n + " · " + p.r + "</span>"; }).join("") + "</div>" +
-      '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">' + (libOn() ? '<span class="badge success">' + cnt("baru") + ' aspek baru</span><span class="badge chg-lv">' + SK.filter(function (k) { return kindOf(k) === "update" && chgOf(k).lv; }).length + ' update level</span><span class="badge kbup">' + SK.filter(function (k) { var c = kindOf(k) === "update" && chgOf(k); return c && (c.kb || c.cb); }).length + ' update KB/CB</span><span class="badge gray">' + (cnt("tetap") + libJob().length) + " tidak berubah</span>" + (cnt("cek") ? '<span class="badge orange">' + cnt("cek") + " aspek perlu dicek</span>" : "") : "") + "<span class=\"badge " + (dec === n ? "success" : "outline") + '">' + dec + " dari " + n + " diputuskan</span>" + upBadges() + "</div></section>" +
+      '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">' + (libOn() ? '<span class="stag new">' + cnt("baru") + ' aspek baru</span><span class="stag upl">' + SK.filter(function (k) { return kindOf(k) === "update" && chgOf(k).lv; }).length + ' update level</span><span class="stag kb">' + SK.filter(function (k) { var c = kindOf(k) === "update" && chgOf(k); return c && (c.kb || c.cb); }).length + ' update KB/CB</span><span class="stag same">' + (cnt("tetap") + libJob().length) + " tidak berubah</span>" + (cnt("cek") ? '<span class="badge orange">' + cnt("cek") + " aspek perlu dicek</span>" : "") : "") + "<span class=\"badge " + (dec === n ? "success" : "outline") + '">' + dec + " dari " + n + " diputuskan</span>" + upBadges() + "</div></section>" +
       (libOn() ? "" : '<div class="alert info">' + I("upload") + '<div class="grow"><b>Belum ada library.</b> Upload library Aspect, Key Behaviour, dan Core Behaviour (opsional) supaya AI bisa membandingkan hasil intake: mana yang aspek baru, mana yang cuma update level, dan mana yang mirip sehingga bisa digabung. Sampai itu, kolom yang butuh library dibiarkan kosong.</div><button type="button" class="btn primary sm" data-act="up-open">' + I("upload", "sm") + "Upload library</button></div>") +
-      impactCard() + (done ? '<div class="alert success">' + I("check-circle") + '<div class="grow"><b>Spec v1 sudah dipublish ke Kelola.</b><br>Memetakan aspek ke asesmen itu opsional. Boleh sekarang, boleh nanti, dan tidak perlu sekaligus.</div><button type="button" class="btn outline sm" data-go="s23">Atur asesmen</button></div>' : "") +
+      (done ? '<div class="alert success">' + I("check-circle") + '<div class="grow"><b>Spec v1 sudah dipublish ke Kelola.</b><br>Memetakan aspek ke asesmen itu opsional. Boleh sekarang, boleh nanti, dan tidak perlu sekaligus.</div><button type="button" class="btn outline sm" data-go="s23">Atur asesmen</button></div>' : "") +
       '<div class="between" style="gap:10px;flex-wrap:wrap"><span class="seg sm">' + [["ai", "Ringkasan AI"], ["person", "Per orang"]].map(function (o) { return '<button type="button" data-act="rv" data-v="' + o[0] + '" aria-pressed="' + ((ui.rv || "ai") === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span>" + (!done && dec < n && (ui.rv || "ai") === "ai" ? '<button type="button" class="btn outline sm" data-act="ai-all">' + I("sparkles", "sm") + "Setujui semua saran AI</button>" : "") + "</div>" +
-      ((ui.rv || "ai") === "person" ? personView() : rvProg() + aspList()) + upModal() + asmModal() + "</div>";
+      ((ui.rv || "ai") === "person" ? personView() : rvProg() + aspList()) + upModal() + pubModal() + asmModal() + "</div>";
   }
 
   function itemHtml(a, it, i) {
@@ -2844,7 +2887,7 @@ div.lvrow .input{flex:1}
       var left = SK.filter(function (x) { return x.hr === "pending"; }).length;
       if (left) { toast("Lengkapi keputusan dulu: " + left + " aspek belum disetujui atau ditolak."); ui.miss = true; ui.shake = true; render(true); ui.shake = false; var f = document.querySelector(".arow.miss"); if (f) { var y = f.getBoundingClientRect().top + window.scrollY - 140; window.scrollTo({ top: y, behavior: "smooth" }); } return; }
       if (!SK.some(function (x) { return x.hr === "approved"; })) { toast("Setujui minimal 1 aspek sebelum lanjut."); return; }
-      ui.pub.spec = true; ui.askAsm = true; render(true); return;
+      ui.pubAsk = true; render(true); return;
     }
     if (b.dataset.nav) { var j = idx(ui.cur) + Number(b.dataset.nav); if (SCREENS[j]) go(SCREENS[j].id); return; }
     if (b.dataset.x) {
@@ -2949,6 +2992,8 @@ div.lvrow .input{flex:1}
       case "hr-un": k.hr = "pending"; render(true); break;
       case "asm": ui.asm = ui.asm === id ? "" : id; render(true); break;
       case "confirm-spec": ui.pub.spec = true; ui.askAsm = true; render(true); break;
+      case "pub-no": ui.pubAsk = false; render(true); break;
+      case "pub-yes": ui.pubAsk = false; ui.pub.spec = true; ui.askAsm = true; render(true); break;
       case "asm-yes": ui.askAsm = false; go("s23"); break;
       case "asm-no": ui.askAsm = false; ui.prev = true; render(true); window.scrollTo(0, 0); break;
       case "prev-close": ui.prev = false; render(true); break;
