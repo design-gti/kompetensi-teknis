@@ -1552,6 +1552,21 @@ table.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;t
 .jp-resp .i{color:var(--ok5);flex:0 0 auto;margin-top:2px}
 .jp-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--n2)}
 .jp-meta>div:last-child{grid-column:1/-1}
+.jd-ib{width:32px;height:32px;color:var(--p5);border-color:var(--p5)}
+.jd-ib:hover{background:var(--p1);color:var(--p6)}
+.jd-ta{border-radius:12px;height:auto;padding:10px 14px;resize:vertical;line-height:1.5}
+.jd-resp{display:flex;flex-direction:column;gap:6px}
+.jd-rrow{display:flex;align-items:center;gap:8px}
+.jd-rrow>.i{color:var(--ok5,#00a86b);flex:0 0 auto}
+.jd-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.jd-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:38px;padding:5px 8px;border:1px solid var(--n4);border-radius:12px;background:#fff}
+.jd-chips:focus-within{border-color:var(--p5);box-shadow:0 0 0 3px var(--p1)}
+.jd-chip{display:inline-flex;align-items:center;gap:2px;font:700 11px/16px var(--f-title);padding:3px 4px 3px 10px;border-radius:999px;background:var(--n1);border:1px solid var(--n3);color:var(--n7)}
+.jd-chip button{border:0;background:none;padding:0;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--n6);border-radius:50%}
+.jd-chip button:hover{background:var(--n3);color:var(--n9)}
+.jd-chip-in{border:0;outline:0;flex:1;min-width:110px;font:inherit;font-size:12.5px;padding:4px}
+.jd-err{margin:4px 0 0;font-size:12px;color:var(--d6,#c92a2a)}
+@media (max-width:620px){.jd-2{grid-template-columns:1fr}}
 .jp-chip{font:700 11px/16px var(--f-title);padding:3px 10px;border-radius:999px;background:var(--n1);border:1px solid var(--n3);color:var(--n7)}
 .jp-radar{width:100%;max-width:420px;display:block;margin:6px auto 0}
 .jp-ring{fill:none;stroke:var(--n2)}
@@ -1580,8 +1595,10 @@ table.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;t
 .jp-bar em{font-style:normal;font:800 12px var(--f-title);color:var(--n9)}
 .jp-bars{display:grid;gap:12px;margin-top:14px}
 .jp-empty{display:flex;align-items:center;gap:10px;margin-top:12px;padding:14px;border-radius:8px;background:var(--n1);color:var(--n6);font-size:12px;line-height:1.45}
-.jp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start}
-.jp-asp{background:#fff;border-radius:10px;box-shadow:var(--shadow-card);padding:18px;display:flex;flex-direction:column;gap:12px;border-top:3px solid var(--p4)}
+.jp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.jp-asp .jp-kb{margin-top:auto}
+@media (max-width:1200px){.jp-grid{grid-template-columns:repeat(2,1fr)}}
+.jp-asp{background:#fff;border-radius:10px;box-shadow:var(--shadow-card);padding:18px;display:flex;flex-direction:column;gap:12px}
 .jp-asp-h{display:flex;gap:12px;align-items:flex-start}
 .jp-asp-h .t{font-size:15px;color:var(--n9);line-height:1.35}
 .jp-cl{font:700 11px/16px var(--f-title);padding:2px 9px;border-radius:999px}
@@ -1593,7 +1610,7 @@ table.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;t
 .jp-seg{display:flex;gap:4px;flex:1}
 .jp-seg i{flex:1;height:8px;border-radius:999px;background:var(--n2)}
 .jp-seg i.on{background:var(--p3)}
-.jp-seg i.cur{background:var(--p5)}
+.jp-seg i.now{background:var(--p5);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--p5)}
 .jp-mt{font-size:12px;color:var(--n7);white-space:nowrap}
 .jp-mt b{font-family:var(--f-title);color:var(--p5)}
 .jp-def{margin:0;font-size:13px;line-height:1.55;color:var(--n7)}
@@ -1604,7 +1621,33 @@ table.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;t
 .jp-kb>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:5px;font:700 12px var(--f-title);color:var(--p5)}
 .jp-kb>summary::-webkit-details-marker{display:none}
 .jp-kb[open]>summary .i{transform:rotate(180deg)}
-.jp-kbl{display:grid;gap:8px;margin-top:10px}
+.jp-kbl{display:grid;gap:6px;margin-top:6px}
+.jp-kbbtn{border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:700 12px var(--f-title);color:var(--p5)}
+.jp-kbbtn:hover{text-decoration:underline}
+.jp-kbm{max-width:900px}
+.jp-kbw .jp-kbh{padding-top:0}
+.jp-kbf{justify-content:space-between}
+.jp-ed{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:10px;border:1px solid var(--p3);background:#f6faff}
+.jp-lvos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.jp-lvo{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:10px;border-radius:8px;border:1px solid var(--n3);background:#fff;cursor:pointer;font:inherit;color:var(--n8)}
+.jp-lvo:hover{border-color:var(--p4)}
+.jp-lvo.on{border-color:var(--p5);box-shadow:inset 0 0 0 1px var(--p5)}
+.jp-lvo b{font:700 12.5px var(--f-title);color:var(--n9)}
+.jp-lvo .badge{font-size:10px}
+.jp-lvo-r{flex:0 0 14px;height:14px;border-radius:50%;border:2px solid var(--n4);margin-top:2px}
+.jp-lvo.on .jp-lvo-r{border:4px solid var(--p5)}
+.jp-lvo-d{display:block;margin-top:4px;font-size:11.5px;line-height:1.4;color:var(--n7)}
+@media (max-width:820px){.jp-lvos{grid-template-columns:1fr}}
+.up-all{margin-right:auto;border:1px dashed var(--p3)!important}
+body:has(.modal-back) .wf-float{display:none}
+.jp-kbh{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 10px 0;font:700 11px var(--f-title);color:var(--n6);text-transform:uppercase;letter-spacing:.04em}
+.jp-lvb{margin-top:10px;padding:8px;border-radius:8px;border:1px solid var(--n2)}
+.jp-lvb.tgt{border-color:var(--p3);background:#f3f8fe}
+.jp-lvh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.jp-lvh b{font:700 12.5px var(--f-title);color:var(--n9)}
+.jp-tg{display:inline-flex;align-items:center;gap:4px;font:700 11px var(--f-title);color:var(--p5)}
+.jp-ls{margin-left:auto;font-size:11px;color:var(--n6)}
+.jp-lvb.tgt .jp-kbr{background:#fff}
 .jp-kbr{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;line-height:1.45;padding:8px 10px;border-radius:6px;background:var(--n1)}
 .jp-kbr span{color:var(--n7)}
 .jp-kbr b{font-family:var(--f-title);color:var(--n9);font-size:12px}
@@ -2577,6 +2620,27 @@ body.dragk .hg-newzone{display:block}
          [["Memfasilitasi sesi critique lintas tim desain", "Memfasilitasi diskusi lintas tim"], ["Menyelaraskan keputusan desain dengan beberapa stakeholder sekaligus", "Menyelaraskan keputusan dengan banyak pihak"]],
          [["Membangun program mentoring desain di organisasi", "Membangun program pengembangan orang"], ["Mewakili tim desain dalam keputusan produk tingkat pimpinan", "Mewakili bidangnya dalam keputusan pimpinan"]]]
   };
+  /* a third example on some levels, so each level has 2 or 3 key behaviours */
+  [["a1", 1, ["Merangkum hasil wawancara pengguna menjadi poin temuan utama", "Merangkum temuan menjadi poin yang jelas"]],
+   ["a1", 3, ["Menggabungkan data kuantitatif dan kualitatif untuk menyusun hipotesis desain", "Menggabungkan beberapa sumber data untuk mengambil keputusan"]],
+   ["a2", 1, ["Membuat beberapa variasi prototipe untuk dibandingkan bersama tim", "Menyiapkan beberapa alternatif solusi untuk dibandingkan"]],
+   ["a2", 3, ["Menyusun library animasi yang bisa dipakai ulang developer", "Menyusun aset yang bisa dipakai ulang tim lain"]],
+   ["a3", 1, ["Memberi nama layer dan komponen sesuai konvensi tim", "Mengikuti konvensi kerja yang disepakati"]],
+   ["a3", 3, ["Meninjau handoff desainer lain sebelum diserahkan ke developer", "Meninjau hasil kerja rekan sebelum diserahkan"]],
+   ["a4", 1, ["Mendampingi desainer baru memahami alur kerja tim", "Mendampingi rekan baru memahami cara kerja tim"]],
+   ["a4", 3, ["Menyusun materi presentasi desain untuk audiens non-desainer", "Menyesuaikan cara menjelaskan dengan audiens"]]
+  ].forEach(function (x) { HRKB[x[0]][x[1]].push(x[2]); });
+  /* library-only aspects: the level they sit at uses their own KBs (null) */
+  HRKB.L1 = [[["Mengikuti grid dan gaya visual yang sudah ditetapkan", "Mengikuti standar yang sudah tersedia"], ["Memakai palet warna dan tipografi dari panduan", "Memakai panduan yang ada"]],
+    [["Menata layout halaman sederhana dengan hierarki yang jelas", "Menata informasi dengan urutan yang jelas"], ["Memeriksa konsistensi jarak dan ukuran antarelemen", "Memeriksa konsistensi hasil kerja"], ["Menyiapkan aset visual sesuai kebutuhan developer", "Menyiapkan bahan kerja sesuai kebutuhan pelaksana"]],
+    null,
+    [["Merancang sistem visual untuk produk dengan banyak fitur", "Merancang solusi yang konsisten untuk ruang lingkup luas"], ["Mengevaluasi tampilan lewat data pemakaian lalu memperbaikinya", "Mengevaluasi hasil kerja berdasarkan data"]],
+    [["Menetapkan arah visual di seluruh produk", "Menetapkan arah untuk organisasi"], ["Menjaga kualitas visual tim desain lewat review rutin", "Menjaga kualitas kerja tim lewat review rutin"], ["Membimbing desainer lain menyusun sistem visual", "Membimbing orang lain menguasai keahlian"]]];
+  HRKB.L2 = [[["Menyerahkan file desain lengkap sesuai checklist handoff", "Menyerahkan hasil kerja sesuai daftar periksa"], ["Mencatat pertanyaan developer untuk dibahas dengan senior", "Mencatat pertanyaan untuk ditindaklanjuti"]],
+    null,
+    [["Membahas batasan teknis bersama developer sejak tahap ide", "Membahas batasan bersama pihak terkait sejak awal"], ["Menyesuaikan desain dengan masukan teknis tanpa mengurangi tujuan pengguna", "Menyesuaikan solusi tanpa mengorbankan tujuan"], ["Memeriksa hasil build bersama QA sebelum rilis", "Memeriksa hasil akhir sebelum dirilis"]],
+    [["Menyusun cara kerja desain dan engineering untuk beberapa squad", "Menyusun cara kerja lintas tim"], ["Menengahi perbedaan prioritas antara desain dan engineering", "Menengahi perbedaan prioritas antarpihak"]],
+    [["Menetapkan standar kolaborasi desain dan engineering di organisasi", "Menetapkan standar kerja untuk organisasi"], ["Membangun forum rutin desain dan engineering lintas produk", "Membangun forum kolaborasi lintas produk"]]];
   function lvKb(k, i) { var x = HRKB[k.id]; return x ? x[Math.round(i * 4 / (k.scale - 1))] : null; }
   function levelLadder(k) {
     var names = SCALES[k.scale];
@@ -3520,6 +3584,7 @@ body.dragk .hg-newzone{display:block}
       '<div class="up-t"><table><thead><tr>' + d.cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>" + d.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
     else body = '<div class="dropz">' + I("upload", "lg") + '<b>Tarik file CSV atau Excel ke sini</b><span class="sub">' + d.hint + '</span><span class="row" style="gap:8px;justify-content:center"><button type="button" class="btn outline sm" data-act="up-pick">Pilih file</button><button type="button" class="btn subtle sm" data-act="up-sample">' + I("sparkles", "sm") + 'Isi sample</button></span><input type="file" id="upFile" accept=".csv,.xlsx,.xls" hidden></div><p class="sub" style="margin:0">Kolom: ' + d.cols.join(", ") + '. <button type="button" class="btn subtle sm" data-x="csv">' + I("download", "sm") + "Unduh template</button></p>";
     return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" style="max-width:620px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Upload library kamu</h2><p class="sub" style="margin:4px 0 0">Library disimpan di luar aplikasi? Upload di sini, AI akan mencocokkan dengan milik kamu.</p></div><button type="button" class="ghost-icon" data-act="up-close" aria-label="Close">' + I("x", "lg") + '</button></div><div class="modal-body">' + tabs + body + '</div><div class="modal-foot">' +
+      (Object.keys(LIBUP).some(function (t) { return !u.done[t]; }) ? '<button type="button" class="btn subtle up-all" data-act="up-all" title="Shortcut prototipe: langsung impor sample Aspect, Key Behaviour, dan Core Behaviour">' + I("sparkles", "sm") + "Isi semua sample sekaligus</button>" : "") +
       (pk && !dn ? '<button type="button" class="btn gray" data-act="up-reset">Pilih yang lain</button><button type="button" class="btn primary" data-act="up-import">' + I("upload", "sm") + "Impor " + d.n + " baris</button>" : '<button type="button" class="btn gray" data-act="up-close">' + (dn ? "Selesai" : "Tutup") + "</button>") + "</div></div></div>";
   }
   function upBadges() {
@@ -3628,7 +3693,7 @@ body.dragk .hg-newzone{display:block}
         (fromIn ? intake() : (lvKb(k, i) || []).map(ex).join(""));
     }).join("");
   }
-  function kbCount(k) { return k.kb.length + (k.scale - 1) * 2; }
+  function kbCount(k) { var ri = Math.min(k.recLevel, k.scale); return SCALES[k.scale].reduce(function (s, _, i) { return s + (i + 1 === ri ? k.kb.length : (lvKb(k, i) || []).length); }, 0); }
   function lvView(k) { if (!ui.lvv) ui.lvv = {}; var v = ui.lvv[k.id]; return v === "all" ? "all" : v && v <= k.scale ? v : k.level; }
   function lvPick(k) {
     var v = lvView(k), names = SCALES[k.scale], ri = Math.min(k.recLevel, k.scale);
@@ -3872,22 +3937,54 @@ body.dragk .hg-newzone{display:block}
     dept: "Product & Design", grade: "Grade 4 · Senior", company: "TE · Fintech (payments)", reports: "Head of Design",
     purpose: "Merancang pengalaman produk pembayaran yang mudah dipakai jutaan pengguna, dari riset sampai handoff, dan menjaga kualitas desain tetap konsisten di setiap rilis dua mingguan.",
     resp: ["Menyusun alur dan antarmuka dari temuan riset dan data perilaku pengguna", "Menguji prototipe ke pengguna sebelum masuk development", "Mengelola komponen design system dan menyiapkan handoff ke developer", "Membimbing desainer junior dan menjelaskan keputusan desain ke tim"],
-    with: ["Product Manager", "Engineer", "UX Researcher", "QA"], tools: ["Figma", "Maze", "Amplitude", "Jira"]
+    with: ["Product Manager", "Engineer", "UX Researcher", "QA"], tools: ["Figma", "Maze", "Amplitude", "Jira"],
+    ctx: "TE · Fintech (payments) · rilis tiap 2 minggu"
   };
+  function jdText() {
+    return ["Product Designer · Tentang job ini", "", "Tujuan job", JD.purpose, "", "Tanggung jawab utama"].concat(JD.resp.map(function (x) { return "- " + x; }))
+      .concat(["", "Bekerja dengan: " + (JD.with.join(", ") || "-"), "Tools: " + (JD.tools.join(", ") || "-"), "Konteks: " + (JD.ctx || "-")]).join("\n");
+  }
+  /* edit "Tentang job ini" in a modal; ui.jdEd is the draft */
+  function jdModal() {
+    var d = ui.jdEd; if (!d) return "";
+    var chips = function (k, ph) {
+      return '<div class="jd-chips">' + d[k].map(function (x, i) { return '<span class="jd-chip">' + esc(x) + '<button type="button" data-act="jd-rm" data-k="' + k + '" data-i="' + i + '" aria-label="Hapus ' + esc(x) + '">' + I("x", "sm") + "</button></span>"; }).join("") +
+        '<input class="jd-chip-in" data-jd-add="' + k + '" placeholder="' + ph + '" aria-label="' + ph + '"></div><p class="sub" style="margin:4px 0 0">Ketik lalu tekan Enter untuk menambah.</p>';
+    };
+    var okP = d.purpose.trim(), okR = d.resp.some(function (x) { return x.trim(); });
+    return '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" aria-label="Ubah Tentang job ini" style="max-width:720px"><div class="modal-head"><div><h2 class="h1" style="font-size:18px">Ubah Tentang job ini</h2><p class="sub" style="margin:4px 0 0">Deskripsi ini tampil di job profile dan ikut tersimpan di spec.</p></div><button type="button" class="ghost-icon" data-act="jd-x" aria-label="Tutup">' + I("x", "lg") + "</button></div>" +
+      '<div class="modal-body">' +
+      '<div><label class="lbl" for="jdPurpose">Tujuan job</label><textarea class="input jd-ta" id="jdPurpose" data-jd="purpose" rows="3">' + esc(d.purpose) + "</textarea>" + (okP ? "" : '<p class="jd-err">Tujuan job wajib diisi.</p>') + "</div>" +
+      '<div><label class="lbl">Tanggung jawab utama</label><div class="jd-resp">' + d.resp.map(function (x, i) { return '<div class="jd-rrow">' + I("check-circle", "sm") + '<input class="input" data-jd="resp" data-i="' + i + '" value="' + esc(x) + '" placeholder="mis. Menyusun alur dari temuan riset" aria-label="Tanggung jawab ' + (i + 1) + '"><button type="button" class="ghost-icon" data-act="jd-rm" data-k="resp" data-i="' + i + '" aria-label="Hapus tanggung jawab ' + (i + 1) + '"' + (d.resp.length < 2 ? " disabled" : "") + ">" + I("x", "sm") + "</button></div>"; }).join("") +
+        '</div><button type="button" class="btn subtle sm" data-act="jd-add-resp" style="margin-top:6px">' + I("plus", "sm") + "Tambah tanggung jawab</button>" + (okR ? "" : '<p class="jd-err">Isi minimal satu tanggung jawab.</p>') + "</div>" +
+      '<div class="jd-2"><div><label class="lbl">Bekerja dengan</label>' + chips("with", "mis. Product Manager") + '</div><div><label class="lbl">Tools</label>' + chips("tools", "mis. Figma") + "</div></div>" +
+      '<div><label class="lbl" for="jdCtx">Konteks</label><input class="input" id="jdCtx" data-jd="ctx" value="' + esc(d.ctx) + '" placeholder="mis. Fintech (payments) · rilis tiap 2 minggu"></div>' +
+      "</div>" +
+      '<div class="modal-foot"><button type="button" class="btn gray" data-act="jd-x">Batal</button><button type="button" class="btn primary" data-act="jd-save"' + (okP && okR ? "" : " disabled") + ">" + I("save", "sm") + "Simpan</button></div></div></div>";
+  }
   function jpAspects() {
     var on = libOn();
     var a = SK.filter(function (k) { return k.hr === "approved"; }).map(function (k) {
       var ppl = []; (k.kbs || []).forEach(function (g) { g.forEach(function (p) { if (ppl.indexOf(p) < 0) ppl.push(p); }); }); if (!ppl.length) ppl = (k.src || []).slice();
-      var merge = on && k.match && aDec(k) === "merge";
+      var merge = on && k.match && aDec(k) === "merge", ri = Math.min(k.recLevel, k.scale);
+      var tgtKb = k.kb.map(function (x, j) { var c = CORETXT[x]; return [x, c ? c.c : "—", "", pvTag(k, j, "KB"), pvTag(k, j, "CB")]; }).concat(keepOf(k).map(function (x) { return [x[0], x[1], "lib"]; }));
       return { name: k.name, icon: k.icon, level: k.level, scale: k.scale, cluster: k.cluster, pri: k.pri, freq: k.freq, def: k.def, ppl: ppl,
         src: merge ? "merge" : "new", lib: merge ? k.match : null, kind: on ? kindOf(k) : "",
-        kb: k.kb.map(function (x, j) { var c = CORETXT[x]; return [x, c ? c.c : "—", "", pvTag(k, j, "KB"), pvTag(k, j, "CB")]; }).concat(keepOf(k).map(function (x) { return [x[0], x[1], "lib"]; })) };
+        kb: tgtKb, lvs: jpLevels(k, ri, tgtKb, "intake"), ref: k, rec: k.recLevel, lvd: k.lv ? function (L) { return lvDesc(k, L - 1); } : null };
     });
     return a.concat(ljKept().map(function (x) {
       return { name: x.name, icon: x.icon, level: x.level, scale: x.scale, cluster: x.id === "L2" ? "General" : "Teknikal", pri: "mid", freq: x.freq, def: x.def, ppl: [],
-        src: "lib", lib: { name: x.name, used: x.used }, kind: "tetap", kb: x.kb.map(function (b) { return [b[0], b[1], "lib"]; }) };
+        src: "lib", lib: { name: x.name, used: x.used }, kind: "tetap", kb: x.kb.map(function (b) { return [b[0], b[1], "lib"]; }), lvs: jpLevels(x, x.base || x.level, x.kb.map(function (b) { return [b[0], b[1], "lib"]; }), "lib"), ref: x, rec: x.base || x.level, lvd: null };
     }));
   }
+  /* every level of an aspect with its key behaviours: the own level from intake / library, the rest AI examples */
+  function jpLevels(k, own, ownKb, ownSrc) {
+    return SCALES[k.scale].map(function (n, i) {
+      var L = i + 1;
+      return { L: L, n: n, src: L === own ? ownSrc : "ai", kb: L === own ? ownKb : (lvKb(k, i) || []).map(function (b) { return [b[0], b[1], ""]; }) };
+    });
+  }
+  function jpKbN(a) { return a.lvs.reduce(function (s, l) { return s + l.kb.length; }, 0); }
   function jpShort(s) { return s.replace(/ (&|dan) .*$/, "").replace(/ Berbasis .*$/, "").replace(/ Dasar$/, ""); }
   function jpWrap(s, n) { var w = s.split(" "), out = [], cur = ""; w.forEach(function (x) { if ((cur + " " + x).trim().length > n && cur) { out.push(cur); cur = x; } else cur = (cur + " " + x).trim(); }); if (cur) out.push(cur); return out.slice(0, 2); }
   function jpRadar(as) {
@@ -3917,7 +4014,7 @@ body.dragk .hg-newzone{display:block}
   }
   function jpMeter(a) {
     var names = SCALES[a.scale], o = "";
-    for (var i = 1; i <= a.scale; i++) o += '<i class="' + (i < a.level ? "on" : i === a.level ? "on cur" : "") + '" title="L' + i + " · " + names[i - 1] + '"></i>';
+    for (var i = 1; i <= a.scale; i++) o += '<i class="' + (i < a.level ? "on" : i === a.level ? "on now" : "") + '" title="L' + i + " · " + names[i - 1] + '"></i>';
     return '<div class="jp-meter"><span class="jp-seg">' + o + '</span><span class="jp-mt"><b>L' + a.level + "</b> " + names[a.level - 1] + "</span></div>";
   }
   function jpSrc(a) {
@@ -3926,16 +4023,24 @@ body.dragk .hg-newzone{display:block}
     if (a.src === "merge") return tip("Digabung dengan aspek library: " + a.lib.name, '<span class="mtag">' + I("layers", "sm") + "Gabung library</span>");
     return '<span class="mtag">' + I("sparkles", "sm") + "Baru dari intake</span>";
   }
+  function jpLvList(a) {
+    var srcT = { intake: "dari intake", lib: "dari library", ai: "contoh AI" };
+    return '<div class="jp-kbh"><span>Key behaviour</span><span>Core behaviour</span></div>' + a.lvs.map(function (l) {
+      var tgt = l.L === a.level;
+      return '<div class="jp-lvb' + (tgt ? " tgt" : "") + '"><div class="jp-lvh"><b>L' + l.L + " · " + l.n + "</b>" + (tgt ? '<span class="jp-tg">' + I("flag", "sm") + "Target job ini</span>" : "") + '<span class="jp-ls">' + srcT[l.src] + " · " + l.kb.length + " KB</span></div>" +
+        '<div class="jp-kbl">' + l.kb.map(function (x) { return '<div class="jp-kbr"><span>' + x[0] + (x[2] ? ' <span class="badge gray">Library</span>' : x[3] || "") + "</span><b>" + x[1] + (x[4] || "") + "</b></div>"; }).join("") + "</div></div>";
+    }).join("");
+  }
   function jpAspCard(a, i) {
     var pri = { main: ["Utama", "jp-pri main"], mid: ["Menengah", "jp-pri"], sup: ["Pendukung", "jp-pri"] }[a.pri] || ["Menengah", "jp-pri"];
     return '<article class="jp-asp"><div class="jp-asp-h"><span class="tile">' + I(a.icon) + '</span><div class="min0" style="flex:1"><b class="t">' + a.name + '</b><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><span class="jp-cl ' + (a.cluster === "General" ? "g" : "tk") + '">' + a.cluster + '</span><span class="' + pri[1] + '">' + pri[0] + "</span>" + jpSrc(a) + "</div></div></div>" +
       jpMeter(a) + '<p class="jp-def">' + a.def + "</p>" +
-      '<div class="jp-asp-f"><span class="row" style="gap:5px">' + I("clock", "sm") + FREQ[a.freq] + '</span><span class="row" style="gap:5px">' + I("list-check", "sm") + a.kb.length + " key behaviour</span>" + (a.ppl.length ? '<span class="jp-avs">' + a.ppl.map(function (p) { return '<i title="' + p + '">' + p[0] + "</i>"; }).join("") + "</span>" : "") + "</div>" +
-      '<details class="jp-kb"><summary>' + I("chevron-down", "sm") + "Lihat key &amp; core behaviour</summary><div class=\"jp-kbl\">" + a.kb.map(function (x) { return '<div class="jp-kbr"><span>' + x[0] + (x[2] ? ' <span class="badge gray">Library</span>' : x[3] || "") + "</span><b>" + x[1] + (x[4] || "") + "</b></div>"; }).join("") + "</div></details></article>";
+      '<div class="jp-asp-f"><span class="row" style="gap:5px">' + I("clock", "sm") + FREQ[a.freq] + '</span><span class="row" style="gap:5px">' + I("list-check", "sm") + jpKbN(a) + " key behaviour · " + a.scale + " level</span>" + (a.ppl.length ? '<span class="jp-avs">' + a.ppl.map(function (p) { return '<i title="' + p + '">' + p[0] + "</i>"; }).join("") + "</span>" : "") + "</div>" +
+      '<div class="jp-kb"><button type="button" class="jp-kbbtn" data-act="jp-kb" data-v="' + i + '">' + I("list-check", "sm") + "Lihat key &amp; core behaviour per level" + I("arrow-right", "sm") + "</button></div></article>";
   }
   function jobProfile() {
     var as = jpAspects(), on = libOn(), N = as.length;
-    var kbN = as.reduce(function (s, a) { return s + a.kb.length; }, 0), avg = N ? (as.reduce(function (s, a) { return s + a.level; }, 0) / N) : 0;
+    var kbN = as.reduce(function (s, a) { return s + jpKbN(a); }, 0), avg = N ? (as.reduce(function (s, a) { return s + a.level; }, 0) / N) : 0;
     var tek = as.filter(function (a) { return a.cluster !== "General"; }).length;
     var nNew = as.filter(function (a) { return a.src === "new"; }).length, nMerge = as.filter(function (a) { return a.src === "merge"; }).length, nLib = as.filter(function (a) { return a.src === "lib"; }).length;
     var fq = ["daily", "monthly", "rare"].map(function (f) { return [FREQ[f], as.filter(function (a) { return a.freq === f; }).length]; });
@@ -3947,9 +4052,9 @@ body.dragk .hg-newzone{display:block}
       '<span class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn outline" data-x="csv">' + I("download", "sm") + "Unduh</button>" + (ui.pub && ui.pub.bank ? '<button type="button" class="btn outline" data-go="s23">' + I("list-check", "sm") + "Lihat asesmen</button>" : '<button type="button" class="btn primary" data-go="s23">Setup asesmen ' + I("arrow-right", "sm") + "</button>") + "</span></div>" +
       '<div class="jp-stats">' + stat(N, "aspek kompetensi", "target") + stat(kbN, "key behaviour", "list-check") + stat("L" + avg.toFixed(1), "rata-rata target level", "flame") + stat(PEOPLE.length, "orang mengisi intake", "users") + "</div></section>";
 
-    var about = '<section class="card"><h2 class="h2">' + I("file-desc") + 'Tentang job ini</h2><p class="jp-purpose">' + JD.purpose + "</p>" +
-      '<p class="cap" style="margin-top:16px">Tanggung jawab utama</p><ul class="jp-resp">' + JD.resp.map(function (r) { return "<li>" + I("check-circle", "sm") + "<span>" + r + "</span></li>"; }).join("") + "</ul>" +
-      '<div class="jp-meta"><div><p class="cap">' + I("users-group", "sm") + 'Bekerja dengan</p><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">' + JD.with.map(function (x) { return '<span class="jp-chip">' + x + "</span>"; }).join("") + '</div></div><div><p class="cap">' + I("code", "sm") + 'Tools</p><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">' + JD.tools.map(function (x) { return '<span class="jp-chip">' + x + "</span>"; }).join("") + '</div></div><div><p class="cap">' + I("building", "sm") + 'Konteks</p><p class="sub" style="margin-top:6px;color:var(--n7)">' + JD.company + " · rilis tiap 2 minggu</p></div></div></section>";
+    var about = '<section class="card"><div class="between" style="gap:10px"><h2 class="h2">' + I("file-desc") + 'Tentang job ini</h2><span class="row" style="gap:6px">' + tip("Salin teks", '<button type="button" class="icon-btn jd-ib" data-act="jd-copy" aria-label="Salin Tentang job ini">' + I("copy", "sm") + "</button>", "tip-below") + tip("Unduh .txt", '<button type="button" class="icon-btn jd-ib" data-act="jd-dl" aria-label="Unduh Tentang job ini">' + I("download", "sm") + "</button>", "tip-below") + '<button type="button" class="btn outline sm" data-act="jd-ed">' + I("pencil", "sm") + 'Ubah</button></span></div><p class="jp-purpose">' + esc(JD.purpose) + "</p>" +
+      '<p class="cap" style="margin-top:16px">Tanggung jawab utama</p><ul class="jp-resp">' + JD.resp.map(function (r) { return "<li>" + I("check-circle", "sm") + "<span>" + esc(r) + "</span></li>"; }).join("") + "</ul>" +
+      '<div class="jp-meta"><div><p class="cap">' + I("users-group", "sm") + 'Bekerja dengan</p><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">' + (JD.with.length ? JD.with.map(function (x) { return '<span class="jp-chip">' + esc(x) + "</span>"; }).join("") : '<span class="sub">Belum diisi</span>') + '</div></div><div><p class="cap">' + I("code", "sm") + 'Tools</p><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">' + (JD.tools.length ? JD.tools.map(function (x) { return '<span class="jp-chip">' + esc(x) + "</span>"; }).join("") : '<span class="sub">Belum diisi</span>') + '</div></div><div><p class="cap">' + I("building", "sm") + 'Konteks</p><p class="sub" style="margin-top:6px;color:var(--n7)">' + (esc(JD.ctx) || "Belum diisi") + "</p></div></div></section>";
 
     var radar = '<section class="card"><div class="between"><h2 class="h2">' + I("target") + 'Profil kompetensi</h2><span class="sub">Target level · skala 1–5</span></div>' + jpRadar(as) +
       (top ? '<p class="jp-note">' + I("sparkles", "sm") + "<span>Tuntutan tertinggi ada di <b>" + top.name + "</b> (L" + top.level + " · " + SCALES[top.scale][top.level - 1] + ").</span></p>" : "") + "</section>";
@@ -3971,7 +4076,31 @@ body.dragk .hg-newzone{display:block}
 
     return stepper(STEPS2, 2, ["to-review"]) + '<div class="stack">' + hero + '<div class="jp-2">' + about + radar + "</div>" + comp +
       '<div><div class="between" style="margin:6px 0 10px"><h2 class="h2" style="font-size:16px">' + I("list-check") + 'Standar aspek</h2><span class="sub">' + N + " aspek · urut sesuai review</span></div><div class=\"jp-grid\">" + as.map(jpAspCard).join("") + "</div></div>" +
-      '<div class="jp-2b">' + lib + people + "</div></div>";
+      '<div class="jp-2b">' + lib + people + "</div></div>" + jpKbModal(as) + jdModal();
+  }
+  /* pick a new standard level for one aspect */
+  function jpLvEdit(a) {
+    var names = SCALES[a.scale], cur = ui.jped;
+    var opts = names.map(function (n, i) {
+      var L = i + 1, tags = (L === a.level ? '<span class="badge gray">Standar saat ini</span>' : "") + (L === a.rec ? '<span class="badge chg-lv">' + (a.src === "lib" ? "Level di library" : "Rekomendasi intake") + "</span>" : "");
+      return '<button type="button" class="jp-lvo' + (L === cur ? " on" : "") + '" data-act="jp-ed-pick" data-v="' + L + '" aria-pressed="' + (L === cur) + '"><span class="jp-lvo-r"></span><span class="min0" style="flex:1"><span class="row" style="gap:6px;flex-wrap:wrap"><b>L' + L + " · " + n + "</b>" + tags + "</span>" + (a.lvd ? '<span class="jp-lvo-d">' + a.lvd(L) + "</span>" : "") + "</span></button>";
+    }).join("");
+    var warn = cur !== a.level ? '<div class="alert orange">' + I("alert") + '<div class="grow">Standar berubah dari <b>L' + a.level + "</b> ke <b>L" + cur + "</b>." + (cur !== a.rec ? " Key behaviour di L" + cur + " masih contoh AI, sebaiknya dicek dulu sebelum dipakai untuk asesmen." : " Sesuai " + (a.src === "lib" ? "level di library." : "rekomendasi intake.")) + "</div></div>" : "";
+    return '<section class="jp-ed"><div class="between" style="gap:10px"><b class="h2" style="font-size:14px;margin:0">' + I("pencil", "sm") + 'Ubah standar level</b><span class="sub">Pilih level yang diharapkan untuk job ini</span></div><div class="jp-lvos">' + opts + "</div>" + warn +
+      '<div class="row" style="gap:8px;justify-content:flex-end"><button type="button" class="btn gray sm" data-act="jp-ed-x">Batal</button><button type="button" class="btn primary sm" data-act="jp-ed-ok"' + (cur === a.level ? " disabled" : "") + ">" + I("save", "sm") + "Simpan standar</button></div></section>";
+  }
+  /* key & core behaviour of one aspect, per level, in a modal */
+  function jpKbModal(as) {
+    if (ui.jpkb == null) return "";
+    var a = as[ui.jpkb]; if (!a) return "";
+    var names = SCALES[a.scale], v = ui.jplv || "all";
+    var pick = '<span class="seg sm">' + a.lvs.map(function (l) { return '<button type="button" data-act="jp-lv" data-v="' + l.L + '" aria-pressed="' + (v === l.L) + '" title="' + l.n + '">' + (l.L === a.level ? I("flag", "sm") : "") + "L" + l.L + "</button>"; }).join("") + '<button type="button" data-act="jp-lv" data-v="all" aria-pressed="' + (v === "all") + '">Semua level</button></span>';
+    var ed = ui.jped != null, tl = ed ? ui.jped : a.level;
+    var shown = { lvs: a.lvs.filter(function (l) { return v === "all" || l.L === v; }), level: tl };
+    var nav = '<span class="row" style="gap:6px"><button type="button" class="btn gray sm" data-act="jp-kb" data-v="' + (ui.jpkb - 1) + '"' + (ui.jpkb ? "" : " disabled") + ">" + I("arrow-left", "sm") + 'Aspek sebelumnya</button><button type="button" class="btn gray sm" data-act="jp-kb" data-v="' + (ui.jpkb + 1) + '"' + (ui.jpkb < as.length - 1 ? "" : " disabled") + ">Aspek berikutnya" + I("arrow-right", "sm") + "</button></span>";
+    return '<div class="modal-back" data-act="jp-kb-x"><div class="modal jp-kbm" role="dialog" aria-modal="true" aria-label="Key dan core behaviour ' + a.name + '"><div class="modal-head"><div class="row" style="gap:12px;align-items:flex-start"><span class="tile">' + I(a.icon) + '</span><div><p class="cap">Aspek ' + (ui.jpkb + 1) + " dari " + as.length + '</p><h2 class="h1" style="font-size:18px;margin-top:2px">' + a.name + '</h2><p class="sub row" style="margin:4px 0 0;gap:8px;flex-wrap:wrap"><span>Standar level job ini <b style="color:var(--n9)">L' + a.level + " · " + names[a.level - 1] + "</b> · " + jpKbN(a) + " key behaviour di " + a.scale + " level</span>" + (ed ? "" : '<button type="button" class="btn outline sm" data-act="jp-ed">' + I("pencil", "sm") + "Ubah standar level</button>") + '</p></div></div><button type="button" class="ghost-icon" data-act="jp-kb-x" aria-label="Tutup">' + I("x", "lg") + "</button></div>" +
+      '<div class="modal-body">' + (ed ? jpLvEdit(a) : "") + '<div class="between" style="gap:10px;flex-wrap:wrap">' + pick + '<span class="sub">' + I("flag", "sm") + " target job ini</span></div><div class=\"jp-kbw\">" + jpLvList(shown) + "</div></div>" +
+      '<div class="modal-foot jp-kbf">' + nav + '<button type="button" class="btn primary" data-act="jp-kb-x">Tutup</button></div></div></div>';
   }
   function asmModal() {
     if (!ui.askAsm) return "";
@@ -4258,7 +4387,7 @@ body.dragk .hg-newzone{display:block}
     var rs = document.querySelector(".rt-scroll"), rsp = rs ? [rs.scrollTop, rs.scrollLeft] : null;
     $app.innerHTML = (pres ? "" : noteHtml(ui.cur)) + RENDER[ui.cur]();
     var tbl = !!document.querySelector(".rt-wrap");
-    document.body.classList.toggle("wide", tbl || (ui.cur === "s22" && !ui.prev && !pres));
+    document.body.classList.toggle("wide", tbl || (ui.cur === "s22" && !pres));
     document.body.classList.toggle("rt-fs", tbl && !!ui.rtfs);
     rs = document.querySelector(".rt-scroll"); if (rs && rsp) { rs.scrollTop = rsp[0]; rs.scrollLeft = rsp[1]; }
     if (pres) { $bar.innerHTML = ""; pcap(); } else { bar(); $pcap.innerHTML = ""; }
@@ -4535,6 +4664,20 @@ body.dragk .hg-newzone{display:block}
       case "pub-no": ui.pubAsk = false; render(true); break;
       case "pub-yes": ui.pubAsk = false; ui.pub.spec = true; ui.askAsm = true; render(true); break;
       case "asm-yes": ui.askAsm = false; go("s23"); break;
+      case "jd-ed": ui.jdEd = { purpose: JD.purpose, resp: JD.resp.slice(), with: JD.with.slice(), tools: JD.tools.slice(), ctx: JD.ctx }; render(true); break;
+      case "jd-x": ui.jdEd = null; render(true); break;
+      case "jd-copy": (function () { var t = jdText(), ok = function () { toast("Tentang job ini disalin."); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, function () { toast("Gagal menyalin. Coba lagi."); }); else { var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (x) { toast("Gagal menyalin. Coba lagi."); } ta.remove(); } })(); break;
+      case "jd-dl": (function () { var u = URL.createObjectURL(new Blob([jdText()], { type: "text/plain;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = "product-designer-tentang-job.txt"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); toast("Tentang job ini diunduh (.txt)."); })(); break;
+      case "jd-add-resp": ui.jdEd.resp.push(""); render(true); (function () { var x = document.querySelectorAll('[data-jd="resp"]'); if (x.length) x[x.length - 1].focus(); })(); break;
+      case "jd-rm": ui.jdEd[b.dataset.k].splice(+b.dataset.i, 1); render(true); break;
+      case "jd-save": (function () { var d = ui.jdEd, t = function (x) { return x.trim(); }; JD.purpose = d.purpose.trim(); JD.resp = d.resp.map(t).filter(Boolean); JD.with = d.with.slice(); JD.tools = d.tools.slice(); JD.ctx = d.ctx.trim(); ui.jdEd = null; toast("Tentang job ini disimpan."); })(); render(true); break;
+      case "jp-kb": ui.jpkb = +v; ui.jplv = "all"; ui.jped = null; render(true); break;
+      case "jp-ed": ui.jped = jpAspects()[ui.jpkb].level; render(true); break;
+      case "jp-ed-pick": ui.jped = +v; render(true); break;
+      case "jp-ed-x": ui.jped = null; render(true); break;
+      case "jp-ed-ok": (function () { var a = jpAspects()[ui.jpkb], o = a.ref, from = a.level; if (a.src === "lib" && !o.base) o.base = o.level; o.level = ui.jped; ui.jped = null; toast("Standar " + a.name + " diubah dari L" + from + " ke L" + o.level + "."); })(); render(true); break;
+      case "jp-kb-x": if (e.target.closest(".modal") && !b.closest(".modal-head,.modal-foot")) break; ui.jpkb = null; ui.jped = null; render(true); break;
+      case "jp-lv": ui.jplv = v === "all" ? "all" : +v; render(true); break;
       case "asm-no": ui.askAsm = false; ui.prev = true; render(true); window.scrollTo(0, 0); break;
       case "prev-close": ui.prev = false; render(true); break;
       case "to-review": ui.prev = false; go("s22"); window.scrollTo(0, 0); break;
@@ -4569,6 +4712,7 @@ body.dragk .hg-newzone{display:block}
       case "xtog": ui.acc = ui.acc === id ? "" : id; render(true); break;
       case "up-open": ui.up.open = true; render(true); break;
       case "up-close": ui.up.open = false; render(true); break;
+      case "up-all": Object.keys(LIBUP).forEach(function (t) { ui.up.done[t] = LIBUP[t].n; delete ui.up.pick[t]; }); toast("Sample library Aspect, Key Behaviour, dan Core Behaviour berhasil diimpor."); render(true); break;
       case "up-tab": ui.up.tab = v; render(true); break;
       case "up-sample": ui.up.pick[ui.up.tab] = { name: LIBUP[ui.up.tab].label.toLowerCase().replace(/ /g, "-") + "-library.csv" }; render(true); break;
       case "up-pick": var uf = document.getElementById("upFile"); if (uf) uf.click(); break;
@@ -4595,7 +4739,15 @@ body.dragk .hg-newzone{display:block}
   });
   var stg = document.getElementById("side-toggle"); if (stg) stg.addEventListener("click", function () { document.documentElement.classList.toggle("side-collapsed"); });
 
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ui.rtfs && document.body.classList.contains("rt-fs")) { ui.rtfs = false; render(true); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.matches && e.target.matches("[data-jd-add]") && (e.key === "Enter" || e.key === ",")) {
+      e.preventDefault(); var k = e.target.dataset.jdAdd, val = e.target.value.trim().replace(/,$/, "");
+      if (val && ui.jdEd[k].map(function (x) { return x.toLowerCase(); }).indexOf(val.toLowerCase()) < 0) ui.jdEd[k].push(val);
+      render(true); var f = document.querySelector('[data-jd-add="' + k + '"]'); if (f) f.focus(); return;
+    }
+    if (e.target.matches && e.target.matches("[data-jd-add]") && e.key === "Backspace" && !e.target.value && ui.jdEd[e.target.dataset.jdAdd].length) { var k2 = e.target.dataset.jdAdd; ui.jdEd[k2].pop(); render(true); var f2 = document.querySelector('[data-jd-add="' + k2 + '"]'); if (f2) f2.focus(); return; }
+    if (e.key === "Escape" && ui.jdEd) { ui.jdEd = null; render(true); return; }
+    if (e.key === "Escape" && ui.jpkb != null) { if (ui.jped != null) { ui.jped = null; render(true); return; } ui.jpkb = null; render(true); return; } if (e.key === "Escape" && ui.rtfs && document.body.classList.contains("rt-fs")) { ui.rtfs = false; render(true); } });
   document.addEventListener("keydown", function (e) {
     if (ui.mode !== "present" || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ""))) return;
     if (e.key === "ArrowRight") { pgo(ui.step + 1); e.preventDefault(); }
@@ -4625,8 +4777,43 @@ body.dragk .hg-newzone{display:block}
     if (ui.mode === "present") { for (var i = 0; i < PS.length; i++) if (PS[i].scr === h) { ui.mode = "present"; ui.step = i; ui.cur = h; render(true); return; } }
     ui.mode = "explore"; ui.cur = h; renderBase(); 
   }
+  document.addEventListener("input", function (e) {
+    if (!e.target.matches) return;
+    if (e.target.matches("[data-jd]") && ui.jdEd) {
+      var jk = e.target.dataset.jd, d0 = ui.jdEd, wasOk = !!(d0.purpose.trim() && d0.resp.some(function (x) { return x.trim(); }));
+      if (jk === "resp") d0.resp[+e.target.dataset.i] = e.target.value; else d0[jk] = e.target.value;
+      var nowOk = !!(d0.purpose.trim() && d0.resp.some(function (x) { return x.trim(); }));
+      if (wasOk !== nowOk) { var pos = e.target.selectionStart, id = e.target.id, ii = e.target.dataset.i; render(true); var f = id ? document.getElementById(id) : document.querySelector('[data-jd="resp"][data-i="' + ii + '"]'); if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch (x) {} } }
+      return;
+    }
+  });
+  /* local preview only: reload when index.html is saved, and come back to the same screen and state */
+  var LR = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname), LRK = "kt-live:" + location.search, lrBack = false;
+  if (LR) {
+    try {
+      var lrs = JSON.parse(sessionStorage.getItem(LRK) || "null"); sessionStorage.removeItem(LRK);
+      if (lrs && Date.now() - lrs.t < 60000) {
+        Object.assign(ui, lrs.ui);
+        (lrs.sk || []).forEach(function (x, i) { if (SK[i]) Object.assign(SK[i], x); });
+        (lrs.lj || []).forEach(function (x, i) { if (LIBJOB[i]) Object.assign(LIBJOB[i], x); });
+        if (lrs.jd) Object.assign(JD, lrs.jd);
+        render();
+        var lrY = lrs.y, lrT = lrs.ts;
+        requestAnimationFrame(function () { window.scrollTo(0, lrY); var sc = document.querySelector(".rt-scroll"); if (sc && lrT) { sc.scrollTop = lrT[0]; sc.scrollLeft = lrT[1]; } });
+        toast("Pratinjau diperbarui otomatis.");
+        lrBack = true;
+      }
+    } catch (x) {}
+    try {
+      var lrEs = new EventSource("/__live");
+      lrEs.onmessage = function () {
+        try { var sc = document.querySelector(".rt-scroll"); sessionStorage.setItem(LRK, JSON.stringify({ t: Date.now(), ui: ui, sk: SK, lj: LIBJOB, jd: JD, y: window.scrollY, ts: sc ? [sc.scrollTop, sc.scrollLeft] : null })); } catch (x) {}
+        location.reload();
+      };
+    } catch (x) {}
+  }
   var hs = (window.location.hash || "").replace("#", "");
-  if (hs === "explore" || (hs && RENDER[hs] && hs !== "ov")) { ui.mode = "explore"; ui.cur = RENDER[hs] ? hs : "map"; render(); } else { pgo(0); }
+  if (lrBack) {} else if (hs === "explore" || (hs && RENDER[hs] && hs !== "ov")) { ui.mode = "explore"; ui.cur = RENDER[hs] ? hs : "map"; render(); } else { pgo(0); }
 })();
 
 </script>
