@@ -1783,7 +1783,31 @@ table.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;t
 .ov-thr .thr-n b{white-space:normal}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:900px){.grid3{grid-template-columns:1fr}}
-#pcap{display:none!important;position:fixed;left:var(--side-w);right:0;bottom:0;z-index:66}
+#pcap{position:fixed;left:16px;bottom:16px;width:372px;max-width:calc(100vw - 32px);z-index:80}
+#pcap:empty{display:none}
+.tour{background:#fff;border:1px solid var(--n3);border-radius:16px;box-shadow:0 16px 48px rgba(15,23,42,.22);overflow:hidden;font-size:13px}
+.tour-role{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;color:#fff;font-family:var(--f-title);font-weight:700;font-size:12.5px;background:var(--p5)}
+.tour-role.sme{background:var(--s8)}
+.tour-role .pg{margin-left:auto;font-weight:600;opacity:.92;white-space:nowrap}
+.tour-role button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:6px;width:24px;height:24px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;padding:0}
+.tour-role button:hover{background:rgba(255,255,255,.35)}
+.tour-bar{height:3px;background:var(--n2)}.tour-bar i{display:block;height:100%;background:var(--p5);transition:width .3s}
+.tour-b{padding:12px 14px 4px;max-height:min(44vh,360px);overflow:auto}
+.tour-tt{font-family:var(--f-title);font-size:15px;line-height:1.35;margin:0 0 6px;color:var(--n9);font-weight:700}
+.tour-b p{margin:0 0 8px;line-height:1.6;color:var(--n7)}
+.tour-b p b{color:var(--n9)}
+.tour-try{background:var(--s1);border-radius:10px;padding:8px 10px;color:var(--n9)}
+.tour-try b{color:var(--s9)}
+.tour-tr{background:var(--p0);border-left:3px solid var(--p5);border-radius:6px;padding:8px 10px;color:var(--n9)}
+.tour-tr b{color:var(--p6)}
+.tour-tr .tk{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
+.tour-tr .tk i{font-style:normal;font-size:10.5px;padding:2px 7px;border-radius:999px;background:#fff;color:var(--n6);border:1px solid var(--n3)}
+.tour-tr .tk i.on{background:var(--p5);color:#fff;border-color:var(--p5)}
+.tour-f{display:flex;align-items:center;gap:8px;padding:8px 14px 12px}
+.tour-f .gap{flex:1}
+.tour.min .tour-b,.tour.min .tour-f .tl{display:none}
+.tour.min .tour-f{padding:8px 14px}
+.tour-lk{background:none;border:0;color:var(--n6);font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
 .pc{background:#fff;border-top:2px solid #f08a24;box-shadow:0 -8px 24px rgba(0,0,0,.10);padding:14px 24px;display:flex;gap:28px;align-items:flex-start}
 .pc-l{flex:1;min-width:0}
 .pc-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 0 auto}
@@ -4169,7 +4193,7 @@ body.dragk .hg-newzone{display:block}
       nodes: [1, 2], who: "mgr", title: "AI menyusun behaviour per level; SME memeriksa dalam satu tampilan",
       what: "Semua behaviour per aspek dan level langsung tampil, tanpa membuka-tutup, dengan jumlah level yang sama di setiap aspek. SME bisa mengubah langsung dengan klik dua kali (behaviour maupun nama aspek), memilih beberapa untuk digabung atau dihapus, menyeret behaviour antar level, dan memakai pintasan keyboard. Level target ditandai garis biru dan wajib dicek; level lain boleh menyusul di HR.",
       why: "Layar HR sudah per level, jadi draf SME menghasilkan bahan yang sama. Dengan semuanya terlihat sekaligus, SME menilai yang dia tahu dan merapikan sisanya tanpa menelusuri banyak kartu.",
-      spot: function () { return inArt(".beh").concat(inArt(".ctl-sum")); } },
+      spot: function () { return $q(".d7-it").filter(function (e) { return e.textContent.indexOf("Menguji prototipe ke pengguna sebelum diserahkan") >= 0; }); } },
     { scr: "s14", nodes: [], who: "mgr", title: "Kiriman SME diterima HR",
       what: "SME melihat konfirmasi dan apa yang terjadi berikutnya. Tugas SME di tahap ini selesai.",
       why: "SME tahu persis kapan perannya selesai dan kapan mungkin diminta memeriksa lagi (SME check, opsional)." },
@@ -4185,24 +4209,38 @@ body.dragk .hg-newzone{display:block}
       spot: function () { return $q(".obj-rule"); } }
   ];
   function stepLtr() { var q = PS[ui.step]; if (!q) return ""; if (q.ltr && q.ltr[ui.cur]) return q.ltr[ui.cur]; if (q.ltr) return ""; return q.alt === ui.cur ? "B" : q.alt2 === ui.cur ? "C" : ""; }
+  var TOUR = {
+    s00: { as: "Kamu jadi HR", try: "Ubah salah satu isian konteks, lalu tekan Next." },
+    s01: { as: "Kamu jadi HR", try: "Perhatikan: job baru belum punya aspek sama sekali, jadi semuanya akan berstatus New." },
+    s02: { as: "Kamu jadi HR", try: "Isi email penerima undangan. SME wajib, incumbent boleh dikosongkan." },
+    s03: { as: "Kamu jadi HR", try: "Lihat status tiap undangan: siapa yang sudah selesai dan siapa yang belum." },
+    s11: { as: "Kamu jadi Iqbal (manager, SME)", try: "Baca konteks yang sudah diisi HR, lalu lanjut.", trace: "Sebentar lagi kita mengikuti <b>satu behaviour</b> dari interview sampai asesmen: “Menguji prototipe ke pengguna sebelum diserahkan ke developer”." },
+    s12: { as: "Kamu jadi Iqbal (manager, SME)", try: "Ketuk mikrofon atau ikon pensil untuk menjawab. Di bawah ada tombol untuk melihat versi incumbent.", trace: "Iqbal menyebutnya sambil bercerita: “…lalu menguji prototipenya sebelum diserahkan ke developer.”" },
+    s13d: { as: "Kamu jadi Iqbal (manager, SME)", try: "Klik dua kali sebuah behaviour untuk mengubahnya. Klik baris untuk memilih beberapa, lalu Gabungkan atau Hapus.", trace: "Sekarang jadi baris di <b>L3</b> aspek “Perancangan Alur Berbasis Riset Pengguna” (yang diberi sorotan), disebut Iqbal dan Rina. AI menandainya mirip dengan “Memvalidasi alur dengan pengguna…”." },
+    s14: { as: "Kamu jadi Iqbal (manager, SME)", try: "Tekan “Lanjut sebagai HR” untuk pindah ke sudut pandang HR.", trace: "Ikut terkirim ke HR bersama behaviour lain di aspek yang sama." },
+    s22: { as: "Kamu jadi HR", try: "Buka satu aspek yang butuh keputusan, lalu setujui atau ubah.", trace: "HR melihatnya di aspek yang sama, lengkap dengan siapa yang menyebut. Hanya yang bertanda butuh keputusan." },
+    s23: { as: "Kamu jadi HR / Konsultan", try: "Pilih aspek lain dan lihat butir yang disusun AI.", trace: "Menjadi dasar butir asesmen aspek ini, misalnya skenario “40% pengguna berhenti di langkah pembayaran”." }
+  };
+  var TRACE_STEPS = [["s12", "Interview"], ["s13d", "Review SME"], ["s14", "Terkirim"], ["s22", "HR review"], ["s23", "Asesmen"]];
   function pcap() {
-    var p = PS[ui.step];
+    var p = PS[ui.step], inc = ui.cur === "s12b";
     if (p.alt && ui.cur === p.alt && p.alts) p = Object.assign({}, p, p.alts);
-    else if (p.alt2 && ui.cur === p.alt2 && p.alts2) p = Object.assign({}, p, p.alts2);
-    else if (p.alt3 && ui.cur === p.alt3 && p.alts3) p = Object.assign({}, p, p.alts3);
     if (!p.scr) { $pcap.innerHTML = ""; return; }
-    var dots = PS.slice(1).map(function (q, i) { return '<button type="button" class="pdot' + (i + 1 === ui.step ? " on" : "") + (i + 1 < ui.step ? " past" : "") + '" data-pgo="' + (i + 1) + '" aria-label="Langkah ' + (i + 1) + '"></button>'; }).join("");
-    document.documentElement.classList.toggle("pc-hidden", !!ui.pHide);
-    if (ui.pHide) {
-      $pcap.innerHTML = '<div class="pc min"><div class="row" style="gap:10px;min-width:0"><span class="pc-who ' + p.who + '">' + (p.actor || (p.who === "hr" ? "HR" : "SME")) + '</span><span class="sub" style="font-weight:700;white-space:nowrap">Langkah ' + ui.step + stepLtr() + " dari " + (PS.length - 1) + '</span><b class="pc-t" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + p.title + '</b></div>' +
-        '<div class="row" style="gap:8px;flex:none"><button type="button" class="btn gray sm" data-pgo="' + (ui.step - 1) + '">' + I("arrow-left", "sm") + 'Prev</button>' + (ui.step < PS.length - 1 ? '<button type="button" class="btn primary sm" data-pgo="' + (ui.step + 1) + '">Next ' + I("arrow-right", "sm") + "</button>" : "") + '<button type="button" class="pc-hide" data-act="pc-toggle">Tampilkan penjelasan</button></div></div>';
-      return;
-    }
-    $pcap.innerHTML = '<div class="pc"><div class="pc-l"><div class="row" style="gap:8px"><span class="pc-who ' + p.who + '">' + (p.actor || (p.who === "hr" ? "HR" : "SME")) + '</span><span class="sub" style="font-weight:700">Langkah ' + ui.step + stepLtr() + " dari " + (PS.length - 1) + "</span></div>" +
-      '<h2 class="pc-t">' + p.title + '</h2><div class="pc-b"><p><b>Apa yang terjadi.</b> ' + p.what + "</p><p><b>Kenapa penting.</b> " + p.why + "</p>" + (p.disc ? '<p class="pc-disc"><span class="badge orange">Open for discussion</span> ' + p.disc + "</p>" : "") + '</div></div>' +
-      '<div class="pc-r"><div class="pdots">' + dots + '</div><div class="row" style="gap:8px"><button type="button" class="btn gray" data-pgo="' + (ui.step - 1) + '">' + I("arrow-left", "sm") + 'Prev</button>' +
-      (ui.step < PS.length - 1 ? '<button type="button" class="btn primary" data-pgo="' + (ui.step + 1) + '">Next ' + I("arrow-right", "sm") + "</button>" : '<button type="button" class="btn primary" data-pgo="0">Kembali ke ringkasan</button>') +
-      '</div>' + (function () { var bp = PS[ui.step], lk = ""; if (!bp.alt) return lk; [[bp.alt, bp.altLabel], [bp.alt2, bp.altLabel2], [bp.alt3, bp.altLabel3]].forEach(function (x) { if (x[0] && ui.cur !== x[0]) lk += '<button type="button" class="pc-link" data-act="alt" data-v="' + x[0] + '">' + x[1] + "</button>"; }); if (ui.cur !== bp.scr) lk += '<button type="button" class="pc-link" data-act="alt" data-v="' + bp.scr + '">' + bp.backLabel + "</button>"; return lk; })() + '<button type="button" class="pc-link" data-act="explore">Lihat semua layar</button><button type="button" class="pc-hide" data-act="pc-toggle">Sembunyikan panel</button></div></div>';
+    var tr = TOUR[p.scr] || {}, total = PS.length - 1, role = p.who === "hr" ? "hr" : "sme";
+    var cl = CLUSTERS.filter(function (c) { return c.steps.indexOf(p.scr) >= 0; })[0];
+    var asx = inc ? "Kamu jadi Incumbent" : (tr.as || (role === "hr" ? "Kamu jadi HR" : "Kamu jadi SME"));
+    var tk = "";
+    if (tr.trace) tk = '<div class="tour-tr"><b>Jejak behaviour.</b> ' + tr.trace + '<div class="tk">' + TRACE_STEPS.map(function (s) { return '<i class="' + (s[0] === p.scr ? "on" : "") + '">' + s[1] + "</i>"; }).join("") + "</div></div>";
+    var alt = "", bp = PS[ui.step];
+    if (bp.alt) { alt = ui.cur !== bp.alt ? '<button type="button" class="tour-lk" data-act="alt" data-v="' + bp.alt + '">' + bp.altLabel.replace(/ \(6B\)/, "") + "</button>" : '<button type="button" class="tour-lk" data-act="alt" data-v="' + bp.scr + '">' + bp.backLabel.replace(/ \(6A\)/, "") + "</button>"; }
+    var min = !!ui.tourMin;
+    $pcap.innerHTML = '<section class="tour' + (min ? " min" : "") + '" aria-label="Panduan tur">' +
+      '<div class="tour-role ' + role + '">' + I(role === "hr" ? "shield" : "user", "sm") + "<span>" + asx + '</span><span class="pg">Langkah ' + ui.step + " dari " + total + (cl ? " · " + cl.t.split(" · ")[0] : "") + '</span><button type="button" data-act="tour-min" aria-label="' + (min ? "Buka panduan" : "Ringkas panduan") + '" title="' + (min ? "Buka panduan" : "Ringkas panduan") + '">' + (min ? "+" : "–") + "</button></div>" +
+      '<div class="tour-bar"><i style="width:' + Math.round(ui.step / total * 100) + '%"></i></div>' +
+      '<div class="tour-b"><h2 class="tour-tt">' + p.title + "</h2><p>" + p.what + "</p><p><b>Kenapa.</b> " + p.why + "</p>" +
+      (tr.try ? '<p class="tour-try"><b>Coba:</b> ' + tr.try + "</p>" : "") + tk + '</div>' +
+      '<div class="tour-f"><button type="button" class="btn gray sm" data-pgo="' + (ui.step - 1) + '">' + I("arrow-left", "sm") + (ui.step === 1 ? "Ringkasan" : "Prev") + '</button><span class="gap"></span><span class="tl">' + alt + "</span>" +
+      (ui.step < total ? '<button type="button" class="btn primary sm" data-pgo="' + (ui.step + 1) + '">Next ' + I("arrow-right", "sm") + "</button>" : '<button type="button" class="btn primary sm" data-pgo="0">Selesai: ke ringkasan</button>') + "</div></section>";
   }
   function spot() {
     var p = PS[ui.step]; if (!p || !p.spot || (p.alt && ui.cur !== p.scr)) return;
@@ -4233,12 +4271,16 @@ body.dragk .hg-newzone{display:block}
     }).join("") + '</div><p class="sub" style="margin-top:12px">Incumbent bersifat opsional: bila diundang, ia ditanya tentang pekerjaan aktualnya, bukan ekspektasi.</p></section>';
   }
   function rOverview() {
+    var who = function (c, n, d) { return '<li class="ov-who"><span class="avatar" style="background:' + c + ';color:#fff;width:28px;height:28px;font-size:12px">' + n[0] + '</span><span><b>' + n + '</b> <span class="sub">' + d + "</span></span></li>"; };
     return '<div class="stack ov">' +
       '<section class="card ov-hero"><p class="cap">' + I("flag", "sm") + 'Talentlytia · Kompetensi teknis</p><h1 class="h1" style="font-size:28px;margin-top:6px">Dari bahasa SME ke profil yang bisa diukur</h1>' +
       '<p style="margin:10px 0 0;font-size:14px;line-height:1.7;max-width:70ch">Wireflow ini menunjukkan bagaimana spesifikasi kompetensi teknis sebuah posisi disusun: SME bercerita, AI menerjemahkannya jadi behaviour, HR menyinkronkannya ke library, lalu HR atau konsultan merancang pengukurannya.</p>' +
-      '<div class="row" style="margin-top:16px;gap:10px"><button type="button" class="btn outline" data-act="explore">Lihat semua layar</button></div></section>' +
-      '<div class="grid2"><section class="card"><p class="cap">Masalah</p><p style="margin:8px 0 0;font-size:13px;line-height:1.7">Orang yang tahu kebutuhan posisi (SME) berbeda dengan orang yang merekrut dan mengukur (HR). Menerjemahkan bahasa user ke aspek yang terukur rawan miskom, dan HR tidak sempat mewawancarai setiap posisi. Akibatnya profil kompetensi di Kelola juga tertahan.</p></section>' +
-      '<section class="card"><p class="cap">Idenya</p><p style="margin:8px 0 0;font-size:13px;line-height:1.7">Pisahkan tugasnya. SME hanya bercerita dan memeriksa behaviour-nya. AI menerjemahkan jadi behaviour, aspek, dan level. HR menyinkronkannya ke library perusahaan; HR atau konsultan merancang butir. SME mengecek kebenaran teknis sebelum terbit, jika diperlukan.</p></section></div>' +
+      '<div class="row" style="margin-top:16px;gap:10px;flex-wrap:wrap"><button type="button" class="btn primary" data-pgo="1">' + I("arrow-right", "sm") + 'Mulai tur (±8 menit)</button><button type="button" class="btn outline" data-act="explore">Lihat semua layar</button></div>' +
+      '<p class="sub" style="margin:10px 0 0">Tur berjalan sendiri: kartu di kiri bawah menjelaskan tiap langkah dan memberi satu hal untuk dicoba. Tidak perlu pemandu.</p></section>' +
+      '<div class="grid2"><section class="card"><p class="cap">Cerita yang kita ikuti</p><p style="margin:8px 0 8px;font-size:13px;line-height:1.7">Satu job, <b>Product Designer</b>, dari awal sampai spesifikasi dan bank butir terbit. Kamu akan berpindah peran di sepanjang jalan:</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">' +
+        who("#5b6773", "HR", "menyiapkan job, mengundang, lalu mereview hasil") + who(SMEC.Iqbal, "Iqbal", "manager, SME utama") + who(SMEC.Rina, "Rina", "SME kedua") + who(SMEC.Doni, "Doni", "incumbent: yang menjalani pekerjaannya") + '</ul></section>' +
+      '<section class="card"><p class="cap">Satu benang merah</p><p style="margin:8px 0 0;font-size:13px;line-height:1.7">Kita mengikuti <b>satu behaviour</b> dari awal sampai akhir: “Menguji prototipe ke pengguna sebelum diserahkan ke developer”. Ia muncul di jawaban interview, jadi baris di tabel review, dikonfirmasi HR, dan akhirnya jadi dasar butir asesmen. Kartu tur menandai jejaknya.</p>' +
+      '<p class="sub" style="margin:10px 0 0">' + I("alert", "sm") + ' Data dan jawaban AI di prototipe ini adalah contoh skenario, bukan sistem sungguhan. Pintasan: panah kiri/kanan untuk pindah langkah.</p></section></div>' +
       flowClusters() + '</div>';
   }
   RENDER.ov = rOverview;
@@ -4346,6 +4388,7 @@ body.dragk .hg-newzone{display:block}
     switch (a) {
       case "consult": ui.consult = true; toast("Dikirim ke Talentlytica. Hasil akan kembali ke SME untuk dicek."); render(true); break;
       case "taker": ui.taker[v] = !ui.taker[v]; render(true); break;
+      case "tour-min": ui.tourMin = !ui.tourMin; pcap(); break;
       case "explore": ui.mode = "explore"; if (ui.cur === "ov") ui.cur = "map"; render(); break;
       case "present": pgo(1); break;
       case "pc-toggle": ui.pHide = !ui.pHide; render(true); break;
