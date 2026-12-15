@@ -346,7 +346,7 @@
   .slot li{position:relative}
   .slot li.sel{outline:1.5px solid var(--c);outline-offset:2px;border-radius:2px;background:var(--bg)}
   .slot li.conf{list-style:none;margin-left:-14px;padding:6px 8px;background:var(--s1);border-radius:6px;color:var(--s9)}
-  .cur{position:absolute;right:-4px;bottom:-14px;z-index:2;display:inline-flex;align-items:flex-start;color:var(--c);pointer-events:none;animation:curmv 5s ease-in-out infinite}
+  .cur:not(.d7-it){position:absolute;right:-4px;bottom:-14px;z-index:2;display:inline-flex;align-items:flex-start;color:var(--c);pointer-events:none;animation:curmv 5s ease-in-out infinite}
   .cur svg{width:14px;height:14px;fill:currentColor}
   .cur b{margin-top:8px;margin-left:-2px;background:var(--c);color:#fff;font-family:var(--f-title);font-size:10px;line-height:16px;padding:0 6px;border-radius:3px 8px 8px 8px}
   .slot .empty-note{position:relative}
@@ -531,7 +531,7 @@
 /*IQ*/
 /*B7*/
 .trx{position:fixed;right:16px;top:68px;bottom:16px;width:400px;max-width:calc(100vw - 32px);z-index:40;background:#fff;border:1px solid var(--n3);border-radius:16px;box-shadow:0 16px 48px rgba(15,23,42,.2);display:flex;flex-direction:column}
-.present .trx{bottom:236px}.present.pc-hidden .trx{bottom:76px}
+/* panel presenter dinonaktifkan: tidak ada ruang bawah */
 .trx-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
 .trx-h b{font-family:var(--f-title);font-size:16px}
 .trx-x{border:0;background:none;cursor:pointer;color:var(--n6);padding:4px;border-radius:6px}.trx-x:hover{background:var(--n1)}
@@ -612,7 +612,7 @@
 .c7-mxn span{display:inline-flex;align-items:center;gap:6px}
 .c7-mc-leg.tg{color:var(--p5);font-weight:700}
 .d7full{position:fixed;top:52px;left:var(--side-w,0px);right:0;bottom:0;background:#fff;display:flex;flex-direction:column;z-index:30;min-height:0}
-.present .d7full{bottom:236px}.present.pc-hidden .d7full{bottom:76px}
+/* panel presenter dinonaktifkan: tidak ada ruang bawah */
 .d7full .c7-top{margin:0;padding:8px 16px;border-bottom:1px solid var(--n3);align-items:center;flex:none;background:#fff}
 .d7full .c7-top .b7-title{font-size:18px;margin:0}.d7full .c7-top .b7-sub{display:none}
 .d7full .b7-warn{margin:0;border-radius:0;flex:none}
@@ -646,7 +646,7 @@ body:has(.d7full){overflow:hidden}
 .d7-acts{display:flex;flex-wrap:wrap;gap:6px}
 .d7-it.inctx{background:var(--p0)}
 .d7full .trx{right:0;top:52px;bottom:0;width:372px;max-width:none;border:0;border-radius:0;box-shadow:-1px 0 0 var(--n3);z-index:31;background:#fbfcfd}
-.present .d7full .trx{bottom:236px}.present.pc-hidden .d7full .trx{bottom:76px}
+/* panel presenter dinonaktifkan: tidak ada ruang bawah */
 .d7full .trx-h{padding:16px 16px 10px}
 .d7full .trx .input{background:#fff}
 .d7ag .chip{appearance:none;font:inherit;font-size:12px;font-weight:600;line-height:1;height:28px;padding:0 12px;border:1px solid var(--n3);border-radius:999px;background:#fff;color:var(--n7);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .12s,border-color .12s,color .12s}
@@ -686,23 +686,23 @@ body:has(.d7full){overflow:hidden}
 .d7-fl{border:0;background:none;font:inherit;font-size:12.5px;color:var(--n6);cursor:pointer;padding:6px 8px;border-radius:6px}.d7-fl:hover{background:var(--n1)}
 .d7-it{position:relative;display:flex;align-items:flex-start;gap:10px;padding:6px 10px 6px 8px;border-radius:8px;line-height:1.55;cursor:default;user-select:none;border:0}
 .d7-it:hover{background:var(--n1)}
-.d7-it.sel{background:#eaf3fc}
-.d7-it.cur{box-shadow:inset 0 0 0 1.5px var(--p4)}
+.d7-it.sel{background:var(--p0);border-radius:0}
+.d7-it.cur{box-shadow:none;background:var(--n1);border-radius:0}.d7-it.cur.sel{background:var(--p0)}
 .d7-it.ed{background:#fff;box-shadow:0 0 0 1.5px var(--p5),0 8px 24px rgba(15,23,42,.12);user-select:text;z-index:2}
 .d7-it.drop-b{box-shadow:0 -2px 0 var(--p5)}
 .d7-it.ph{color:var(--n5);padding:6px 10px}
-.d7-k{flex:none;width:6px;height:6px;border-radius:50%;margin-top:9px;background:var(--n5)!important;box-sizing:border-box}
+.d7-k{flex:none;width:6px;height:6px;border-radius:50%;margin:9px 5px 0;background:var(--n5)!important;box-sizing:border-box}
 .d7-it:hover .d7-k,.d7-it.sel .d7-k{background:currentColor}
 .d7-k.ai{background:#fff!important;border:1.5px dashed var(--n5)}
 .d7-t{flex:1;min-width:0;font-size:14px;color:var(--n9)}
 .d7-ei{flex:1;min-width:0;font:inherit;font-size:14px;line-height:1.55;border:0;outline:0;resize:none;background:transparent;padding:0;overflow:hidden;margin:0}
-.d7-ck{flex:none;width:16px;height:16px;margin-top:4px;margin-left:-2px;border-radius:5px;border:1.5px solid var(--n4);background:#fff;padding:0;cursor:pointer;color:#fff;display:none;align-items:center;justify-content:center}
+.d7-ck{flex:none;width:16px;height:16px;margin-top:4px;margin-left:0;border-radius:5px;border:1.5px solid var(--n4);background:#fff;padding:0;cursor:pointer;color:#fff;display:none;align-items:center;justify-content:center}
 .d7-ck .i{width:11px;height:11px}
 .d7-it:hover .d7-ck,.d7-it.sel .d7-ck,.d7full.multi .d7-ck{display:inline-flex}
 .d7-it:hover .d7-k,.d7-it.sel .d7-k,.d7full.multi .d7-k{display:none}
 .d7-ck[aria-pressed="true"]{background:var(--p5);border-color:var(--p5)}
 .d7-a{display:flex;position:absolute;right:4px;top:3px;opacity:0;background:var(--n1);border-radius:8px}.d7-it:hover .d7-a{opacity:1}.d7-a .c7-ic{width:24px;height:24px}
-.d7-sb{flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;height:30px;font-size:12px;color:var(--n6);border-top:1px solid var(--n2);background:#fff}.d7-sb .gap{flex:1}
+.d7-sb{flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;height:48px;font-size:12px;color:var(--n6);border-top:1px solid var(--n2);background:#fff}.d7-sb .gap{flex:1}
 .d7-sb button{border:0;background:none;font:inherit;color:var(--n6);cursor:pointer}.d7-sb button:hover{color:var(--p5)}
 .d7-bar{position:sticky;top:0;z-index:8;background:#fff!important;color:var(--n9)!important;border:0!important;border-radius:999px!important;margin:10px auto 0!important;width:max-content;max-width:calc(100% - 32px);padding:6px 6px 6px 16px!important;gap:20px!important;box-shadow:0 6px 24px rgba(15,23,42,.14),0 0 0 1px var(--n2)}
 .d7-cf{position:absolute;inset:0;z-index:60;background:rgba(15,23,42,.28);display:flex;align-items:center;justify-content:center}
@@ -710,7 +710,7 @@ body:has(.d7full){overflow:hidden}
 .d7-cfb b{font-family:var(--f-title);font-size:17px;color:var(--n9)}.d7-cfb p{margin:0 0 12px;font-size:13.5px;color:var(--n7);line-height:1.5}
 .d7-dn{background:var(--er5)!important;border-color:var(--er5)!important}
 .d7-hint{font-style:normal;font-size:12px;color:var(--n6);margin-left:10px}
-.d7-bar .btn{border-radius:999px}
+.d7-sb.act{color:var(--n9);font-size:13px}.d7-sb .btn{border-radius:999px}.d7-sb .row{display:flex;align-items:center}
 
 
 .d7-help{background:#fff;border:1px solid var(--n3);border-radius:12px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:7px 28px;font-size:13px;color:var(--n7)}
@@ -718,7 +718,7 @@ body:has(.d7full){overflow:hidden}
 kbd{display:inline-block;font:600 11px/1 var(--f-body);background:var(--n1);border:1px solid var(--n3);border-bottom-width:2px;border-radius:5px;padding:2px 5px;margin:0 1px;color:var(--n7)}
 .c7wrap.d7 .c7.solo{max-width:none}
 .d7ag{position:fixed;right:16px;top:68px;bottom:16px;width:340px;max-width:calc(100vw - 32px);z-index:35;border-radius:16px;box-shadow:0 16px 48px rgba(15,23,42,.2);overflow:hidden;display:flex}
-.present .d7ag{bottom:236px}.present.pc-hidden .d7ag{bottom:76px}
+/* panel presenter dinonaktifkan: tidak ada ruang bawah */
 .d7ag .agent{position:static;max-height:none;height:100%;width:100%;overflow:auto;box-sizing:border-box}
 .c7-ck{flex:none;width:16px;height:16px;margin:0 0 0 6px;accent-color:var(--p5);cursor:pointer;opacity:0;transition:opacity .12s}
 .b7-row:hover .c7-ck,.c7-ck:checked{opacity:1}
@@ -739,7 +739,7 @@ kbd{display:inline-block;font:600 11px/1 var(--f-body);background:var(--n1);bord
 .c7-pg{font-size:13px;color:var(--n7);display:flex;align-items:center;gap:6px}
 .c7-bar{position:sticky;bottom:16px;z-index:5;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--n3);border-radius:14px;padding:10px 12px 10px 18px;box-shadow:0 8px 28px rgba(15,23,42,.12)}
 .present .c7-bar{bottom:236px}
-.present.pc-hidden .c7-bar{bottom:76px}
+/* panel presenter dinonaktifkan: tidak ada ruang bawah */
 .c7-bar p{margin:0;font-size:13.5px;color:var(--n7);display:flex;align-items:center;gap:8px}
 .c7-bar .ok{color:var(--ok5)}
 .c7{align-items:start}
@@ -1415,6 +1415,8 @@ body.iq-focus .topbar{display:none}
   .wf-chip:hover{border-color:var(--p4);color:var(--p5)}
   .wf-chip[aria-current="true"]{background:var(--p5);border-color:var(--p5);color:#fff}
   .wf-chip.map{align-self:center;height:32px}
+  .wf-chip.alt{border-style:dashed;background:var(--n1);color:var(--n6);font-weight:600}.wf-chip.alt[aria-current="true"]{background:#fff;border-style:solid;color:var(--p5);border-color:var(--p5)}
+  .scr.alt{border:1px dashed var(--n4);margin-left:18px;background:#fff}
   .wf-nav{display:flex;gap:6px;flex:0 0 auto}
   .seg.xs button{padding:3px 9px;font-size:11px;font-weight:700}
 .rt-wrap{background:#fff;border-radius:8px;box-shadow:var(--shadow-card);overflow:hidden}
@@ -1716,7 +1718,7 @@ table.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;t
   .asm-li b{font-family:var(--f-title);font-size:12px;color:var(--n9);line-height:1.4}
   .cfg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .cfg label.lbl{margin-bottom:4px}
-  .sel{width:100%;height:36px;border:1px solid var(--n4);border-radius:8px;background:#fff;padding:0 10px;font-size:12px;color:var(--n9)}
+  .sel:not(.d7-it){width:100%;height:36px;border:1px solid var(--n4);border-radius:8px;background:#fff;padding:0 10px;font-size:12px;color:var(--n9)}
   .item{border:1px solid var(--n2);border-radius:8px;overflow:hidden;background:#fff}
   .item+.item{margin-top:12px}
   .item-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--n1);border-bottom:1px solid var(--n2)}
@@ -2019,7 +2021,7 @@ body.dragk .hg-newzone{display:block}
 .pc-hide:hover{background:#f5f7fa}
 .pc.min{padding:8px 24px;align-items:center;justify-content:space-between;gap:16px}
 .pc.min .pc-t{font-size:14px;margin:0}
-.present.pc-hidden .content{padding-bottom:70px}
+/* panel presenter dinonaktifkan: tidak ada ruang bawah */
 
 </style>
 </head>
@@ -2202,7 +2204,7 @@ body.dragk .hg-newzone{display:block}
     { id: "s03", phase: "p0", no: "0.3", chip: "Status", title: "Invitations in Progress", d: "Track invitations per job; continue when the SMEs have responded.", tags: ["js"] },
     { id: "s11", phase: "p1", no: "1.1", chip: "Context", title: "Context", d: "Landing from the invite. Company context was entered by HR in step 0.0.", tags: ["js", "xp", "new"] },
     { id: "s12", phase: "p1", no: "1.2", chip: "Interview", title: "Interview", d: "AI chat plus the Information Map.", tags: ["js", "xp"] },
-    { id: "s12b", phase: "p1", no: "1.2B", chip: "Interview B", title: "Interview (incumbent)", d: "Layar yang sama, dengan pertanyaan tentang pekerjaan sehari-hari.", tags: ["new"] },
+    { id: "s12b", phase: "p1", variant: "s12", no: "1.2B", chip: "Incumbent", title: "Interview (incumbent)", d: "Layar yang sama, dengan pertanyaan tentang pekerjaan sehari-hari.", tags: ["new"] },
     { id: "s13d", phase: "p1", no: "1.3", chip: "Review", title: "Review (SME)", d: "Tabel penuh: semua behaviour per aspek dan level langsung terlihat.", tags: ["new"] },
     { id: "s14", phase: "p1", no: "1.4", chip: "Done", title: "Sent to HR", d: "Confirmation and what happens next.", tags: ["js"] },
     { id: "s22", phase: "p2", no: "2.1", chip: "Spec", title: "Review hasil intake", d: "HR memvalidasi hasil intake semua orang, mencocokkan dengan library, lalu publish.", tags: ["xp", "new"] },
@@ -2289,7 +2291,7 @@ body.dragk .hg-newzone{display:block}
       var list = SCREENS.filter(function (s) { return s.phase === p.id; });
       return '<section class="lane" data-who="' + (p.who === "mgr" ? "mgr" : "hr") + '"><div class="lane-h"><span class="n">' + i + "</span><b>" + p.title + '</b><p class="sub">' + p.sub + "</p></div>" +
         list.map(function (s) {
-          return '<button type="button" class="scr" data-go="' + s.id + '"><span class="no">' + s.no + '</span><span><b>' + s.title + (s.who ? ' <span class="who-tag mgr">SME</span>' : "") + '</b><span class="d">' + s.d + '</span><span class="tg">' + s.tags.map(function (t) { return src(t); }).join("") + "</span></span></button>";
+          return '<button type="button" class="scr' + (s.variant ? " alt" : "") + '" data-go="' + s.id + '"><span class="no">' + s.no + '</span><span><b>' + (s.variant ? '<span class="who-tag">Varian</span> ' : "") + s.title + (s.who ? ' <span class="who-tag mgr">SME</span>' : "") + '</b><span class="d">' + s.d + '</span><span class="tg">' + s.tags.map(function (t) { return src(t); }).join("") + "</span></span></button>";
         }).join("") + "</section>";
     }).join("");
     var rows = [
@@ -3324,7 +3326,7 @@ body.dragk .hg-newzone{display:block}
   function d7Table(rowSug) {
     d7Compact(); if (!d7Skip) d7Equalize(); var D = d7St(), mod = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl";
     var sel = d7SelKeys(), bar = "";
-    if (sel.length > 1) { var g = Object.keys(d7Group(sel)).length === 1; bar = '<div class="c7-sbar d7-bar"><span><b>' + sel.length + " behaviour dipilih</b>" + (g ? "" : '<em class="d7-hint">Gabungkan hanya untuk satu level</em>') + "</span><span class=\"row\" style=\"gap:8px\"><button type=\"button\" class=\"btn subtle sm\" data-act=\"d7-selx\">Batal</button><button type=\"button\" class=\"btn outline sm\" data-act=\"d7-asksel\">" + I("sparkles", "sm") + "Tanya agen</button><button type=\"button\" class=\"btn outline sm\" data-act=\"d7-delsel\">" + I("x", "sm") + 'Hapus</button><button type="button" class="btn primary sm" data-act="d7-merge"' + (g ? "" : " disabled") + ">Gabungkan</button></span></div>"; }
+    if (sel.length > 1) { var g = Object.keys(d7Group(sel)).length === 1; bar = '<span class="d7-sel"><b>' + sel.length + " behaviour dipilih</b>" + (g ? "" : '<em class="d7-hint">Gabungkan hanya untuk satu level</em>') + "</span><span class=\"row\" style=\"gap:8px\"><button type=\"button\" class=\"btn subtle sm\" data-act=\"d7-selx\">Batal</button><button type=\"button\" class=\"btn outline sm\" data-act=\"d7-asksel\">" + I("sparkles", "sm") + "Tanya agen</button><button type=\"button\" class=\"btn outline sm\" data-act=\"d7-delsel\">" + I("x", "sm") + 'Hapus</button><button type="button" class="btn primary sm" data-act="d7-merge"' + (g ? "" : " disabled") + ">Gabungkan</button></span>"; }
     var help = D.help ? '<div class="d7-help"><b>Pintasan</b><span></span><span><kbd>↑</kbd><kbd>↓</kbd> pindah sel</span><span><kbd>←</kbd><kbd>→</kbd> lompat ke level lain</span><span><kbd>Shift</kbd>+<kbd>↑↓</kbd> pilih rentang</span><span><kbd>' + mod + '</kbd>+klik pilih beberapa</span><span><kbd>Enter</kbd> / <kbd>F2</kbd> ubah</span><span><kbd>' + mod + '</kbd>+<kbd>Enter</kbd> baris baru di bawah</span><span><kbd>Tab</kbd> simpan lalu lanjut</span><span><kbd>Esc</kbd> batal / lepas pilihan</span><span><kbd>Delete</kbd> hapus</span><span><kbd>' + mod + '</kbd>+<kbd>C</kbd> <kbd>X</kbd> <kbd>V</kbd> salin, potong, tempel</span><span><kbd>' + mod + '</kbd>+<kbd>D</kbd> gandakan</span><span><kbd>Alt</kbd>+<kbd>↑↓</kbd> geser urutan</span><span><kbd>Alt</kbd>+<kbd>←→</kbd> pindah ke level lain</span><span><kbd>G</kbd> gabungkan pilihan</span><span><kbd>S</kbd> jadikan standar level</span><span><kbd>' + mod + '</kbd>+<kbd>Z</kbd> batalkan, +<kbd>Shift</kbd> ulangi</span><span>Seret baris ke level lain untuk memindah</span></div>' : "";
     var rows = SK.map(function (q) {
       var n = qsc(q), tg = Math.min(q.level, n), cnt = 0, out = "";
@@ -3344,9 +3346,9 @@ body.dragk .hg-newzone{display:block}
     }).join("");
     var cp = d7Pk(D.cur), cq = cp && sk(cp.id), tot = 0; SK.forEach(function (q) { for (var l = 1; l <= qsc(q); l++) tot += d7Items(q.id, l).length; });
     var ref = cp ? esc(cq.name) + " › L" + cp.lv + (cp.i >= 0 ? " › #" + (cp.i + 1) : "") : tot + " behaviour";
-    var sbar = '<div class="d7-sb"><span>' + ref + '</span><span class="gap"></span><button type="button" data-act="d7-help"><kbd>?</kbd> pintasan</button></div>';
+    var sbar = '<div class="d7-sb' + (bar ? " act" : "") + '">' + (bar ? bar.replace('</span><span class="row"', '</span><span class="gap"></span><span class="row"') : "<span>" + ref + '</span><span class="gap"></span><button type="button" data-act="d7-help"><kbd>?</kbd> pintasan</button>') + "</div>";
     var cf = D.cf ? '<div class="d7-cf" data-act="d7-cfno"><div class="d7-cfb" data-act="d7-noop" role="alertdialog" aria-label="Konfirmasi hapus"><b>' + (D.cf.t === "lv" ? "Hapus L" + D.cf.lv + "?" : "Hapus " + D.cf.n + " behaviour?") + "</b><p>" + (D.cf.t === "lv" ? "Level ini dihapus di semua aspek" + (D.cf.n ? ", termasuk " + D.cf.n + " behaviour di dalamnya" : "") + ". Level di atasnya bergeser turun." : "Behaviour yang dihapus hilang dari draf ini.") + ' Bisa dibatalkan dengan \u2318Z.</p><div class="row" style="gap:8px;justify-content:flex-end"><button type="button" class="btn subtle sm" data-act="d7-cfno">Batal</button><button type="button" class="btn primary sm d7-dn" data-act="d7-cfok">Hapus</button></div></div></div>' : "";
-    return cf + bar + help + '<div class="d7-sc"><div class="d7-in">' + rows + (d7Max() < 7 ? '<button type="button" class="d7-addall" data-act="d7-addlv">' + I("plus", "sm") + "Tambah level L" + (d7Max() + 1) + " untuk semua aspek</button>" : "") + "</div></div>" + sbar;
+    return cf + help + '<div class="d7-sc"><div class="d7-in">' + rows + (d7Max() < 7 ? '<button type="button" class="d7-addall" data-act="d7-addlv">' + I("plus", "sm") + "Tambah level L" + (d7Max() + 1) + " untuk semua aspek</button>" : "") + "</div></div>" + sbar;
   }
   function c7Add(key) {
     return ui.b7.addAt === key ? '<div class="c7-addf"><input class="input" id="c7in" placeholder="Tulis behaviour baru…" autofocus><button type="button" class="btn primary sm" data-act="c7-add" data-k="' + key + '">Tambah</button><button type="button" class="btn subtle sm" data-act="c7-addx">Batal</button></div>'
@@ -3414,7 +3416,7 @@ body.dragk .hg-newzone{display:block}
     if (lvMode) {
       var u = c7Unseen(), left = n + u;
       var prog = left ? I("alert", "sm") + (n ? n + " saran agen" : "") + (n && u ? " dan " : "") + (u ? u + " level di sekitar target" : "") + " belum dicek" : '<span class="ok">' + I("check-circle", "sm") + "</span>Semua sudah dicek";
-      var top = '<header class="c7-top"><div><h1 class="b7-title">Review draf</h1><p class="b7-sub">Product Designer · behaviour per level</p></div><span class="row" style="gap:12px;flex-wrap:wrap"><span class="c7-pg">' + prog + '</span><span class="seg sm"><button type="button" data-act="c7-view" data-v="list" aria-pressed="' + (ui.b7.view !== "mx") + '">Daftar</button><button type="button" data-act="c7-view" data-v="mx" aria-pressed="' + (ui.b7.view === "mx") + '">Matriks</button></span><button type="button" class="btn outline sm" data-act="trx-open">' + I("file-desc", "sm") + 'Transkrip</button><span class="b7-av">' + av + '</span><button type="button" class="btn primary" data-act="b7-send">Kirim ke HR ' + I("arrow-right", "sm") + "</button></span></header>";
+      var top = '<header class="c7-top"><div><h1 class="b7-title">Review draf</h1><p class="b7-sub">Product Designer · behaviour per level</p></div><span class="row" style="gap:12px;flex-wrap:wrap"><span class="seg sm"><button type="button" data-act="c7-view" data-v="list" aria-pressed="' + (ui.b7.view !== "mx") + '">Daftar</button><button type="button" data-act="c7-view" data-v="mx" aria-pressed="' + (ui.b7.view === "mx") + '">Matriks</button></span><button type="button" class="btn outline sm" data-act="trx-open">' + I("file-desc", "sm") + 'Transkrip</button><span class="b7-av">' + av + '</span><button type="button" class="btn primary" data-act="b7-send">Kirim ke HR ' + I("arrow-right", "sm") + "</button></span></header>";
       if (d7) {
         if (ui.b7.agOpen === undefined) ui.b7.agOpen = true; var trxOn = !!ui.b7.trx, ao = !!ui.b7.agOpen && !trxOn, tb = top.replace(/<span class="seg sm">[\s\S]*?<\/span>(?=<button type="button" class="btn outline sm" data-act="trx-open">)/, '<button type="button" class="btn outline sm" data-act="c7-ag" aria-pressed="' + ao + '">' + I("sparkles", "sm") + "Agen" + (n ? " \u00b7 " + n : "") + "</button>" + '<button type="button" class="btn outline sm" data-act="d7-help" aria-label="Pintasan keyboard" title="Pintasan keyboard (?)">' + I("pencil", "sm") + "Pintasan</button>");
         return '<div class="d7full' + (ui.b7.d && Object.keys(ui.b7.d.sel || {}).filter(function (k) { return ui.b7.d.sel[k]; }).length > 1 ? " multi" : "") + (ao || trxOn ? " ag-open" : "") + '">' + tb + warn + body + (ao ? '<div class="d7ag">' + c7Agent(sugs) + "</div>" : "") + trxPanel() + "</div>";
@@ -4119,7 +4121,7 @@ body.dragk .hg-newzone{display:block}
     var cur = ui.cur, i = idx(cur);
     var h = '<button type="button" class="wf-chip map" data-go="map" aria-current="' + (cur === "map") + '">' + "Flow Map</button>";
     var tr = PHASES.map(function (p) {
-      return '<div class="wf-phase" data-who="' + p.who + '"><small>' + I(p.who === "hr" ? "shield" : "user", "sm") + p.label + " · " + p.title + '</small><div class="wf-chips">' + SCREENS.filter(function (s) { return s.phase === p.id; }).map(function (s) { return '<button type="button" class="wf-chip" data-go="' + s.id + '" aria-current="' + (cur === s.id) + '" title="' + s.title + '">' + s.no + " " + s.chip + "</button>"; }).join("") + "</div></div>";
+      return '<div class="wf-phase" data-who="' + p.who + '"><small>' + I(p.who === "hr" ? "shield" : "user", "sm") + p.label + " · " + p.title + '</small><div class="wf-chips">' + SCREENS.filter(function (s) { return s.phase === p.id; }).map(function (s) { return '<button type="button" class="wf-chip' + (s.variant ? " alt" : "") + '" data-go="' + s.id + '" aria-current="' + (cur === s.id) + '" title="' + s.title + (s.variant ? " · varian dari layar " + scr(s.variant).no : "") + '">' + (s.variant ? "↳ " : "") + s.no + " " + s.chip + "</button>"; }).join("") + "</div></div>";
     }).join("");
     $bar.innerHTML = '<div class="wf-track">' + h + tr + "</div>"; $float.innerHTML = '<div class="wf-nav"><button type="button" class="btn gray sm" data-nav="-1"' + (i <= 0 ? " disabled" : "") + ">" + I("arrow-left", "sm") + 'Prev</button><button type="button" class="btn primary sm" data-nav="1"' + (i >= SCREENS.length - 1 ? " disabled" : "") + ">Next " + I("arrow-right", "sm") + "</button></div>";
   }
@@ -4325,7 +4327,7 @@ body.dragk .hg-newzone{display:block}
     if (!b || b.disabled) return;
     if (b.dataset.pgo != null) { pgo(Number(b.dataset.pgo)); return; }
     if (b.dataset.go) {
-      if (ui.mode === "present") { var nx = PS[ui.step + 1]; if (nx && nx.scr === b.dataset.go) pgo(ui.step + 1); else toast("Gunakan tombol Next di bawah, atau “Lihat semua layar”."); return; }
+      if (ui.mode === "present") { var gi = -1, gs; for (gs = ui.step + 1; gs < PS.length; gs++) if (PS[gs].scr === b.dataset.go) { gi = gs; break; } if (gi < 0) for (gs = 0; gs < PS.length; gs++) if (PS[gs].scr === b.dataset.go) { gi = gs; break; } if (gi >= 0) pgo(gi); else toast("Gunakan tombol Next di bawah, atau “Lihat semua layar”."); return; }
       go(b.dataset.go); return;
     }
     if (b.dataset.nav === "1" && ui.cur === "s22" && !ui.prev) {
@@ -4602,6 +4604,27 @@ body.dragk .hg-newzone{display:block}
   document.addEventListener("change", function (e) {
     if (e.target && e.target.id === "upFile" && e.target.files && e.target.files[0]) { ui.up.pick[ui.up.tab] = { name: e.target.files[0].name }; render(true); }
   });
+  /* path per halaman: hash mengikuti layar aktif, tombol back/forward ikut berpindah */
+  var hashSync = false;
+  function syncHash() {
+    var k = ui.cur && ui.cur !== "ov" ? ui.cur : "";
+    if ((window.location.hash || "").replace("#", "") === k) return;
+    hashSync = true;
+    try { history.pushState(null, "", k ? "#" + k : window.location.pathname + window.location.search); } catch (err) { window.location.hash = k; }
+    hashSync = false;
+  }
+  var renderBase = render;
+  render = function (keep) { renderBase(keep); syncHash(); };
+  window.addEventListener("hashchange", function () { if (hashSync) return; goHash(); });
+  window.addEventListener("popstate", function () { goHash(); });
+  function goHash() {
+    var h = (window.location.hash || "").replace("#", "");
+    if (h === (ui.cur === "ov" ? "" : ui.cur)) return;
+    if (!h) { pgo(0); return; }
+    if (!RENDER[h]) return;
+    if (ui.mode === "present") { for (var i = 0; i < PS.length; i++) if (PS[i].scr === h) { ui.mode = "present"; ui.step = i; ui.cur = h; render(true); return; } }
+    ui.mode = "explore"; ui.cur = h; renderBase(); 
+  }
   var hs = (window.location.hash || "").replace("#", "");
   if (hs === "explore" || (hs && RENDER[hs] && hs !== "ov")) { ui.mode = "explore"; ui.cur = RENDER[hs] ? hs : "map"; render(); } else { pgo(0); }
 })();
