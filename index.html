@@ -2517,7 +2517,7 @@ body.dragk .hg-newzone{display:block}
     var done = ui.iq >= IQ.length, t = IQ[Math.min(ui.iq, IQ.length - 1)];
     var dots = m.map(function (x, i) { return '<i class="d-' + x[2] + (!done && i === t.s ? " cur" : "") + '" title="' + IQ_ID[i] + '"></i>'; }).join("");
     var head = '<div class="iq-top"><span class="iq-job">Interview · ' + (ui.cur === "s12b" ? "Incumbent · " : "") + 'Product Designer</span><span class="iq-tools">' + '<button type="button" class="iq-end" data-act="iq-end" title="Akhiri interview"><i class="rd ' + crit.lvl + '"></i>Akhiri</button>' +
-      '<button type="button" class="iq-btn" data-act="iq-side" data-v="hist" title="Lihat percakapan" aria-pressed="' + (ui.iqSide === "hist") + '">' + I("history", "sm") + '</button><button type="button" class="iq-dots" data-act="iq-side" data-v="map" title="Topik tercakup" aria-pressed="' + (ui.iqSide === "map") + '">' + dots + "</button></span></div>";
+      '<button type="button" class="iq-btn" data-act="iq-side" data-v="hist" title="Lihat percakapan" aria-pressed="' + (ui.iqSide === "hist") + '">' + I("history", "sm") + '</button></span></div>';
     var live = st === "listening" ? '<p class="iq-live" id="iqLive"><span class="iq-cur"></span></p>' : (ui.typed ? '<p class="iq-live draft">' + esc(IQ_EX) + "</p>" : "");
     var typing = ui.iqType && st === "idle" ? '<div class="iq-type"><textarea id="iqTa" placeholder="Tulis jawaban Anda…" rows="3">' + (ui.typed ? esc(IQ_EX) : "") + '</textarea></div>' : "";
     var label = done ? "Interview selesai" : IQ_ID[t.s] + " · " + (t.s + 1) + " dari 6";
@@ -4164,7 +4164,7 @@ body.dragk .hg-newzone{display:block}
       what: "SME menceritakan pekerjaan lewat chat, tanpa form kompetensi. AI juga menanyakan seberapa tinggi kemampuan yang diharapkan dan seberapa sering dipakai. Incumbent memakai layar yang sama dengan pertanyaan berbeda: apa yang dikerjakan sehari-hari.",
       why: "Di sinilah miskomunikasi biasanya terjadi. SME cukup bercerita dan menyebut harapannya; penerjemahan ke istilah yang terukur dikerjakan AI.",
       setup: function () { ui.example = false; ui.confirm = false; ui.iqSide = null; },
-      spot: function () { return $q(".iq-dots"); } },
+      spot: function () { return $q(".iq-btn"); } },
     { scr: "s13d",
       nodes: [1, 2], who: "mgr", title: "AI menyusun behaviour per level; SME memeriksa dalam satu tampilan",
       what: "Semua behaviour per aspek dan level langsung tampil, tanpa membuka-tutup, dengan jumlah level yang sama di setiap aspek. SME bisa mengubah langsung dengan klik dua kali (behaviour maupun nama aspek), memilih beberapa untuk digabung atau dihapus, menyeret behaviour antar level, dan memakai pintasan keyboard. Level target ditandai garis biru dan wajib dicek; level lain boleh menyusul di HR.",
@@ -4370,7 +4370,7 @@ body.dragk .hg-newzone{display:block}
       case "c7-view": ui.b7.view = b.dataset.v; ui.b7.sel = {}; render(true); break;
       case "c7-mxgo": (function () { var id = b.dataset.id, v = +b.dataset.v, q = sk(id); ui.b7.view = "list"; ui.b7.focus = id; if (v !== Math.min(q.level, qsc(q))) { ui.b7.lvo[id + "@" + v] = true; ui.b7.seen[id + "@" + v] = true; } render(true); var el = document.querySelector('.c7-card[data-aid="' + id + '"]'); if (el) el.scrollIntoView({ block: "start" }); })(); break;
       case "c7-ag": if (ui.cur === "s13d" && ui.b7.trx) { ui.b7.trx = null; ui.b7.agOpen = true; } else ui.b7.agOpen = !ui.b7.agOpen; render(true); break;
-      case "d7-pick": (function () { var D = d7St(); if (e.detail >= 2 && !e.shiftKey && !e.metaKey && !e.ctrlKey && !/ph/.test(b.className)) { d7Edit(b.dataset.k); return; } d7Pick(b.dataset.k, e.shiftKey ? "range" : (e.metaKey || e.ctrlKey) ? "add" : "one"); d7Re(); })(); break;
+      case "d7-pick": (function () { var D = d7St(); if (e.detail >= 2 && !e.shiftKey && !e.metaKey && !e.ctrlKey && !/ph/.test(b.className)) { delete D.sel[b.dataset.k]; d7Edit(b.dataset.k); return; } d7Pick(b.dataset.k, e.shiftKey ? "range" : /ph/.test(b.className) ? "one" : "add"); d7Re(); })(); break;
       case "d7-fold": (function () { var D = d7St(); D.fold[b.dataset.fk] = !D.fold[b.dataset.fk]; D.menu = null; d7Re(); })(); break;
       case "d7-menu": (function () { var D = d7St(); D.menu = D.menu === b.dataset.fk ? null : b.dataset.fk; d7Re(); })(); break;
       case "d7-tog": (function () { d7Pick(b.dataset.k, "add"); d7Re(); })(); break;
