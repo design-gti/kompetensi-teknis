@@ -2076,7 +2076,7 @@ body.dragk .hg-newzone{display:block}
 .seat-floor{position:absolute;left:50%;bottom:9%;width:62%;height:70px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(164,199,255,.28),transparent);opacity:.35;transition:opacity .9s ease}
 .seat-stage[data-s]:not([data-s="0"]) .seat-light{opacity:1}
 .seat-stage[data-s]:not([data-s="0"]) .seat-floor{opacity:1}
-.seat-chair{position:absolute;left:50%;top:54%;width:min(40%,250px);transform:translate(-50%,-50%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.seat-chair{position:absolute;left:50%;top:54%;width:min(40%,250px);transform:translate(-50%,-50%);transition:transform .6s cubic-bezier(.2,.8,.2,1),left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1)}
 .seat-svg{display:block;width:100%;height:auto;overflow:visible;animation:seat-bob 5s ease-in-out infinite}
 @keyframes seat-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .seat-stage.swv .seat-body{animation:seat-swivel .7s cubic-bezier(.3,.7,.3,1)}
@@ -2207,10 +2207,94 @@ body.dragk .hg-newzone{display:block}
 .seat-crowd:has(.hl) .seat-pp:not(.hl){opacity:.45}
 .seat-stage.done .seat-pp{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .seat-stage.done .seat-pp .fg{stroke-dashoffset:calc(100 - var(--m))}
-.seat-stage.done .seat-chair{transform:translate(-50%,-30%) scale(.82)}
+.seat-stage.done .seat-chair{left:var(--chx,50%);top:var(--chy,52%);transform:translate(-50%,-50%) scale(var(--chs,.36))}
 .seat-pp{cursor:grab;touch-action:none}
+.seat-tree{position:absolute;inset:0;pointer-events:none}
+.tr-svg{position:absolute;left:0;top:0;overflow:visible}
+.tr-svg .e{fill:none;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;opacity:.7;transition:stroke .25s,opacity .25s,stroke-width .25s}
+.tr-svg .e.k0{stroke:var(--ok5)}.tr-svg .e.k1{stroke:var(--p4)}.tr-svg .e.k2{stroke:#f0a35a}
+.tr-svg .e2{opacity:.45}
+.tr-svg .nd{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1),fill .25s}
+.tr-svg .nd.k0{fill:var(--ok5)}.tr-svg .nd.k1{fill:var(--p4)}.tr-svg .nd.k2{fill:#f0a35a}
+.seat-stage.done .tr-svg .e{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.3,.6,.2,1),stroke .25s,opacity .25s,stroke-width .25s}
+.seat-stage.done .tr-svg .e0{transition-delay:.05s}.seat-stage.done .tr-svg .e1{transition-delay:.35s}.seat-stage.done .tr-svg .e2{transition-delay:.6s}
+.seat-stage.done .tr-svg .nd{opacity:1;transform:none;transition-delay:.3s}
+.seat-stage.trace .tr-svg .e:not(.lit),.seat-stage.q .tr-svg .e{stroke:var(--n3);opacity:.6}
+.seat-stage.trace .tr-svg .nd:not(.lit),.seat-stage.q .tr-svg .nd{fill:var(--n3)}
+.seat-stage.trace .tr-svg .e.lit{opacity:1;stroke-width:2}
+.tr-svg .ring{fill:none;stroke:#dfe5ea;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1}
+.tr-svg .ring.k0{stroke:#c7dff2;stroke-width:1.4}
+.seat-stage.done .tr-svg .ring{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.6,.2,1)}
+.seat-stage.done .tr-svg .ring.k1{transition-delay:.15s}.seat-stage.done .tr-svg .ring.k2{transition-delay:.3s}
+.tr-svg .div{stroke:#e8edf1;stroke-width:1;opacity:0;transition:opacity .5s ease .5s}
+.seat-stage.done .tr-svg .div{opacity:1}
+.seat-stage.done .tr-svg .e1{transition-delay:.55s}.seat-stage.done .tr-svg .e2{transition-delay:.8s}
+.tr-ring{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;padding:2px 8px;border-radius:8px;background:#fff;font-size:10px;line-height:1.25;color:var(--muted);white-space:nowrap;opacity:0;transition:opacity .4s ease .5s;z-index:7}
+.tr-ring b{font-size:10.5px;color:var(--n9)}
+.tr-ring[data-k="0"] b{color:var(--p5)}
+.seat-stage.done .tr-ring{opacity:1}
+.tr-sec{position:absolute;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--n6);white-space:nowrap;opacity:0;transition:opacity .4s ease .6s;z-index:7}
+.seat-stage.done .tr-sec{opacity:1}
+.seat-stage.q .tr-sec,.seat-stage.trace .tr-sec{opacity:.5}
+.tr-ctx{position:absolute;transform:translate(-50%,-100%);margin-top:-8px;font-size:10.5px;font-weight:600;color:var(--n6);white-space:nowrap;opacity:0;transition:opacity .4s ease .2s,color .2s;z-index:7}
+.seat-stage.done .tr-ctx{opacity:1}
+.tr-ctx.lit{color:var(--n9)}
+.tr-row{position:absolute;padding:1px 6px 1px 0;background:linear-gradient(90deg,#fff 85%,rgba(255,255,255,0));font-size:10.5px;color:var(--muted);white-space:nowrap;opacity:0;transition:opacity .4s ease .4s;z-index:7}
+.tr-row b{color:var(--n9);font-weight:700}
+.seat-stage.done .tr-row{opacity:1}
+.tr-seat{position:absolute;transform:translateX(-50%);padding:1px 8px;border-radius:999px;border:1px dashed var(--p4);background:#fff;color:var(--p5);font-size:10px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .4s ease .5s;z-index:7}
+.seat-stage.done:not(.sit) .tr-seat{opacity:1}
+.tr-svg .lvl{stroke:var(--n2);stroke-width:1;stroke-dasharray:3 5;opacity:0;transition:opacity .6s ease .2s}
+.seat-stage.done .tr-svg .lvl{opacity:1}
+.tr-svg .e{stroke:#c9d2da}
+.tr-svg .nd{fill:#aeb9c3}
+.seat-stage.trace .tr-svg .e.lit{stroke:var(--lit,var(--p4));opacity:1;stroke-width:2.2;stroke-dasharray:.03 .02;animation:tr-flow 1.2s linear infinite}
+.seat-stage.trace .tr-svg .nd.lit{fill:var(--lit,var(--p4))}
+@keyframes tr-flow{to{stroke-dashoffset:-.1}}
+.orb-route{display:flex;align-items:center;gap:6px;margin:0 0 6px;padding:5px 8px;border-radius:7px;font-size:11px;font-weight:700}
+.orb-route.lat{background:var(--p0);color:var(--p6,var(--p5))}.orb-route.up{background:#e6f4ee;color:var(--ok6)}
+.seat-orb.bt .orb-n{top:auto;bottom:-6px;transform:translate(4px,0)}
+.seat-orb.bt.lt .orb-n{transform:translate(-4px,0)}
+.seat-orb.bt:hover .orb-n,.seat-orb.bt.hl .orb-n{transform:none}
+.sr-lv{font-style:normal;font-weight:700;font-size:10px;padding:0 6px;border-radius:999px;margin-right:6px}
+.sr-lv.lat{background:var(--p0);color:var(--p5)}.sr-lv.up{background:#e6f4ee;color:var(--ok6)}
+.seat-stats .lat span::before,.seat-stats .up span::before,.seat-stats .md span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--p4)}
+.seat-stats .up span::before{background:var(--ok5)}.seat-stats .md span::before{background:#f0a35a}
+.tr-cap{position:absolute;left:0;right:0;bottom:46px;margin:0;text-align:center;font-size:11px;color:var(--muted);opacity:0;transition:opacity .4s ease 1.2s}
+.seat-stage.done:not(.sit) .tr-cap{opacity:1}
+.seat-orb{--sz:var(--osz,32px);position:absolute;width:var(--sz);height:var(--sz);transform:translate(-50%,-50%) scale(.3);opacity:0;cursor:grab;touch-action:none;z-index:6;pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.seat-stage.done .seat-orb{opacity:1;transform:translate(-50%,-50%);pointer-events:auto;transition-delay:var(--dl,0s)}
+.seat-stage.done .seat-orb.lo{opacity:.82}
+.seat-stage.trace .seat-orb:not(.hl):not(.on),.seat-stage.q .seat-orb:not(.qhit){opacity:.28;transition-delay:0s}
+.seat-orb.used{opacity:.25!important}
+.seat-orb .pp-ring{width:var(--sz);height:var(--sz);border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(2,23,39,.12)}
+.seat-orb .pp-ring circle{stroke-width:9}
+.seat-orb .pp-ring .bg{stroke:#eef1f4}
+.seat-orb .pp-ph{inset:14%;box-shadow:none}
+.seat-orb .pp-ini{font-size:calc(var(--sz) * .3)}
+.seat-orb .fg{transition:stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1) calc(var(--dl,0s) + .3s)}
+.seat-stage.done .seat-orb .fg{stroke-dashoffset:calc(100 - var(--m))}
+.seat-orb.hi .fg{stroke:var(--ok5)}.seat-orb.lo .fg{stroke:var(--s5)}
+.seat-orb:hover,.seat-orb.hl{z-index:40}
+.seat-orb:hover .pp-ring,.seat-orb.hl .pp-ring{transform:scale(1.25);transition:transform .2s ease}
+.orb-n{position:absolute;top:50%;left:calc(100% + 12px);transform:translate(4px,-50%);width:200px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--n2);box-shadow:0 10px 28px rgba(2,23,39,.14);color:var(--n9);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;text-align:left}
+.seat-orb.lt .orb-n{left:auto;right:calc(100% + 12px);transform:translate(-4px,-50%)}
+.seat-orb:hover .orb-n,.seat-orb.hl .orb-n{opacity:1;transform:translate(0,-50%)}
+.orb-n b{display:block;font-size:13px}
+.orb-n small{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+.orb-n dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;padding-top:6px;border-top:1px solid var(--n2);font-size:11px}
+.orb-n dt{color:var(--muted)}.orb-n dd{margin:0;text-align:right;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat-orb.hi .orb-n .m{color:var(--ok6)}.seat-orb.md .orb-n .m{color:var(--p5)}.seat-orb.lo .orb-n .m{color:var(--s8)}
+.seat-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:18px 0 4px;border-top:1px solid var(--n2)}
+.seat-stats div{padding:12px 10px 0 0}
+.seat-stats b{display:block;font-family:var(--f-title);font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--n9)}
+.seat-stats span{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:2px}
+.seat-stats .hi span::before,.seat-stats .md span::before,.seat-stats .lo span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--ok5)}
+.seat-stats .md span::before{background:var(--p4)}.seat-stats .lo span::before{background:#f0a35a}
+.seat-chair{z-index:5}
 .seat-pp.used{opacity:.28!important}
-.seat-stage.sit.done .seat-pp:not(.hl){opacity:.6}
+.seat-stage.done .seat-floor{opacity:0!important;transition:opacity .4s}
+.seat-stage.sit.done .seat-tree{opacity:.6;transition:opacity .4s}
 .seat-occ{position:absolute;left:52%;top:23%;width:36%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 .seat-occ .pp-ring{--sz:100%;width:100%;height:100%}
 .occ-ring{opacity:0;transform:translateY(-80px) scale(.5)}
@@ -2218,7 +2302,7 @@ body.dragk .hg-newzone{display:block}
 .occ-ring .pp-ph{inset:6%;box-shadow:0 8px 20px rgba(2,23,39,.25)}
 .occ-ring .bg{stroke:#fff}
 .occ-ring .pp-ini{font-size:clamp(14px,2.2vw,24px)}
-.seat-stage.sit.done .seat-chair{transform:translate(-50%,-56%) scale(.72)}
+.seat-stage.sit.done .seat-chair{transform:translate(-50%,-50%) scale(calc(var(--chs,.36) * 1.08))}
 .seat-stage.t-hi .occ-ring .fg{stroke:var(--ok5)}.seat-stage.t-md .occ-ring .fg{stroke:var(--p4)}.seat-stage.t-lo .occ-ring .fg{stroke:var(--s5)}
 .seat-stage.fx-lo.done .occ-ring{animation:seat-slump 1.1s ease .5s both}
 .seat-stage.t-lo .occ-ring .pp-ph{filter:grayscale(.7)}
@@ -2235,9 +2319,9 @@ body.dragk .hg-newzone{display:block}
 .seat-stage.dragging .seat-drop{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .seat-stage.drop-on .seat-drop{background:rgba(47,149,222,.16);border-style:solid;transform:translate(-50%,-50%) scale(1.06)}
 .seat-tip{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 12px;border-radius:999px;background:var(--n9);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .4s ease 1.4s}
-.seat-stage.done:not(.sit):not(.dragging) .seat-tip{opacity:.9}
+.seat-stage.done:not(.sit):not(.dragging) .seat-tip{opacity:.9;bottom:18px;z-index:30}
 .seat-stage.done .seat-plate{opacity:0}
-.seat-res{position:absolute;left:50%;bottom:44px;width:min(92%,470px);transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--n2);box-shadow:0 14px 34px rgba(2,23,39,.12);transition:opacity .4s ease .25s,transform .5s cubic-bezier(.2,.8,.2,1) .25s}
+.seat-res{position:absolute;left:50%;bottom:auto;top:64px;width:min(92%,470px);transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--n2);box-shadow:0 14px 34px rgba(2,23,39,.12);transition:opacity .4s ease .25s,transform .5s cubic-bezier(.2,.8,.2,1) .25s}
 .seat-stage.sit.done .seat-res{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .sres-h{display:flex;align-items:center;gap:12px}
 .sres-big{font-family:var(--f-title);font-size:34px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--p5);min-width:2.6ch}
@@ -2282,7 +2366,7 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
 .sr-row .sr-try{flex:0 0 auto}
 .seat-hint{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){.seat-fx{display:none}.occ-ring,.seat-res{transition:none!important}}
-@media (max-width:860px){.seat-res{bottom:8px;padding:10px 12px}.sres-big{font-size:24px}.sres-g{display:none}.seat-tip{bottom:70px}.sr-bar{display:none}.seat-rank{max-height:none}}
+@media (max-width:860px){.tr-ring{font-size:9px;padding:1px 5px}.tr-ring b{font-size:9.5px}.tr-sec{font-size:9px}.tip-l{display:none}.seat-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.seat-stats b{font-size:26px}.seat-res{top:40px;bottom:auto;padding:10px 12px}.sres-big{font-size:24px}.sres-g{display:none}.seat-tip{bottom:70px}.sr-bar{display:none}.seat-rank{max-height:none}}
 .seat-rank{display:grid;gap:8px;margin-top:20px}
 .sr-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--n2);background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
 .sr-row:hover,.sr-row.hl{border-color:var(--p3);box-shadow:0 6px 18px rgba(2,23,39,.07);transform:translateX(3px)}
@@ -4351,32 +4435,46 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
   }
   /* candidates for the last scene: sample only. photo: data URL or path, empty shows initials */
   /* dummy employees for the last scene. off: level above/below the job's standard, per aspect. photo: data URL, empty shows initials */
+  /* lv 0: same grade as the chair (lateral move). lv -1: one grade below (promotion); up = the position they report to ("chair" = the empty seat's own team) */
   var SEATEMP = [
-    { id: "e01", n: "Yoga Saputra", r: "Design System Lead", d: "Design", off: [0, 1, 0, 0, 1, 0] },
-    { id: "e02", n: "Bima Prakoso", r: "Senior UI Designer", d: "Design", off: [0, -1, 0, -1, 1, 0] },
-    { id: "e03", n: "Sari Wulandari", r: "UI Designer", d: "Design", off: [0, 0, 1, 0, 0, -1] },
-    { id: "e04", n: "Galih Permana", r: "Interaction Designer", d: "Design", off: [0, 1, -1, 0, -1, 0] },
-    { id: "e05", n: "Raka Pratama", r: "Junior Product Designer", d: "Design", off: [-1, -1, 0, -1, -1, 0] },
-    { id: "e06", n: "Dewi Anggraini", r: "UX Researcher", d: "Research", off: [-1, 0, -1, 0, 0, -1] },
-    { id: "e07", n: "Nadia Rahma", r: "Content Designer", d: "Design", off: [-1, -1, -1, 0, -1, 0] },
-    { id: "e08", n: "Dimas Aditya", r: "Motion Designer", d: "Brand", off: [-1, 1, -1, -1, -1, -1] },
-    { id: "e09", n: "Maya Kartika", r: "Product Manager", d: "Product", off: [-1, -2, -2, 0, 1, 0] },
-    { id: "e10", n: "Hendra Wijaya", r: "Engineering Manager", d: "Engineering", off: [-2, -1, -1, 0, 1, 1] },
-    { id: "e11", n: "Lestari Ayu", r: "UX Writer", d: "Design", off: [-1, -1, -2, -1, 0, -1] },
-    { id: "e12", n: "Fajar Nugroho", r: "Frontend Engineer", d: "Engineering", off: [-2, 0, -1, -2, -2, 1] },
-    { id: "e13", n: "Kevin Halim", r: "Mobile Engineer", d: "Engineering", off: [-2, 0, -2, -1, -1, 0] },
-    { id: "e14", n: "Intan Sari", r: "Graphic Designer", d: "Brand", off: [-2, 0, -1, -1, -2, -1] },
-    { id: "e15", n: "Tania Putri", r: "Visual Designer", d: "Brand", off: [-2, -1, -1, -2, -1, -1] },
-    { id: "e16", n: "Arif Hidayat", r: "QA Engineer", d: "Engineering", off: [-2, -1, -2, -2, -1, 0] },
-    { id: "e17", n: "Putri Amalia", r: "Data Analyst", d: "Data", off: [-1, -2, -2, -2, -2, -1] },
-    { id: "e18", n: "Rani Marlina", r: "Customer Success", d: "Operations", off: [-2, -2, -2, -2, -1, -1] }
+    { id: "e06", n: "Dewi Anggraini", r: "UX Researcher", d: "Design", g: "ds", lv: 0, off: [-1, 0, -1, 0, 0, -1] },
+    { id: "e02", n: "Bima Prakoso", r: "UI Designer", d: "Design", g: "ds", lv: 0, off: [0, -1, 0, -1, 1, 0] },
+    { id: "e04", n: "Galih Permana", r: "Interaction Designer", d: "Design", g: "ds", lv: 0, off: [0, 1, -1, 0, -1, 0] },
+    { id: "e15", n: "Tania Putri", r: "Visual Designer", d: "Design", g: "ds", lv: 0, off: [-2, -1, -1, -2, -1, -1] },
+    { id: "e01", n: "Yoga Saputra", r: "Design System Designer", d: "Design", g: "ds", lv: 0, off: [0, 1, 0, 0, 1, 0] },
+    { id: "e07", n: "Nadia Rahma", r: "Content Designer", d: "Design", g: "ds", lv: 0, off: [-1, -1, -1, 0, -1, 0] },
+    { id: "e09", n: "Maya Kartika", r: "Product Manager", d: "Product", g: "pt", lv: 0, off: [-1, -2, -2, 0, 1, 0] },
+    { id: "e12", n: "Fajar Nugroho", r: "Frontend Engineer", d: "Engineering", g: "pt", lv: 0, off: [-2, 0, -1, -2, -2, 1] },
+    { id: "e17", n: "Putri Amalia", r: "Data Analyst", d: "Data", g: "pt", lv: 0, off: [-1, -2, -2, -2, -2, -1] },
+    { id: "e13", n: "Kevin Halim", r: "Associate UX Researcher", d: "Design", g: "ds", lv: -1, up: "e06", off: [-2, 0, -2, -1, -1, 0] },
+    { id: "e03", n: "Sari Wulandari", r: "Junior UI Designer", d: "Design", g: "ds", lv: -1, up: "e02", off: [0, 0, 1, 0, 0, -1] },
+    { id: "e05", n: "Raka Pratama", r: "Junior Product Designer", d: "Design", g: "ds", lv: -1, up: "chair", off: [-1, -1, 0, -1, -1, 0] },
+    { id: "e08", n: "Dimas Aditya", r: "Junior Motion Designer", d: "Design", g: "ds", lv: -1, up: "e15", off: [-1, 1, -1, -1, -1, -1] },
+    { id: "e14", n: "Intan Sari", r: "Junior Visual Designer", d: "Design", g: "ds", lv: -1, up: "e15", off: [-2, 0, -1, -1, -2, -1] },
+    { id: "e11", n: "Lestari Ayu", r: "Associate UX Writer", d: "Design", g: "ds", lv: -1, up: "e07", off: [-1, -1, -2, -1, 0, -1] },
+    { id: "e18", n: "Rani Marlina", r: "Associate Product Manager", d: "Product", g: "pt", lv: -1, up: "e09", off: [-2, -2, -2, -2, -1, -1] },
+    { id: "e16", n: "Arif Hidayat", r: "Junior Frontend Engineer", d: "Engineering", g: "pt", lv: -1, up: "e12", off: [-2, -1, -2, -2, -1, 0] },
+    { id: "e10", n: "Hendra Wijaya", r: "Junior Data Analyst", d: "Data", g: "pt", lv: -1, up: "e17", off: [-2, -1, -1, 0, 1, 1] },
+    { id: "e19", n: "Bayu Pratama", r: "Design Intern", d: "Design", g: "ds", lv: -2, up: "e05", off: [-1, 0, -1, -1, 0, -1] },
+    { id: "e20", n: "Citra Lestari", r: "Design Intern", d: "Design", g: "ds", lv: -2, up: "e03", off: [-2, -1, -1, -1, -1, -1] },
+    { id: "e21", n: "Dodi Kurniawan", r: "Research Intern", d: "Design", g: "ds", lv: -2, up: "e13", off: [-2, -1, -2, -1, -2, -1] },
+    { id: "e22", n: "Eka Wahyuni", r: "Product Intern", d: "Product", g: "pt", lv: -2, up: "e18", off: [-2, -2, -2, -1, -1, -1] },
+    { id: "e23", n: "Farhan Akbar", r: "Engineering Intern", d: "Engineering", g: "pt", lv: -2, up: "e16", off: [-2, -1, -2, -2, -2, 0] },
+    { id: "e24", n: "Gita Permata", r: "Data Intern", d: "Data", g: "pt", lv: -2, up: "e10", off: [-2, -2, -1, -1, 0, -1] }
   ];
+  var SEATSEC = ["Product", "Design", "Engineering", "Data"];
+  function seatRoute(p) {
+    if (p.lv === 0) return p.d === "Design" ? "Geser setara di Design" : "Pindah divisi, tetap selevel";
+    if (p.up === "chair") return "Naik 1 level dari tim kursi ini";
+    var m = SEATEMP.filter(function (x) { return x.id === p.up; })[0];
+    return "Naik " + (-p.lv) + " level · dari tim " + (m ? m.n.split(" ")[0] : "");
+  }
   var seatAs = [];
   function seatScore(as, p) {
     var sc = as.map(function (a, i) { var v = a.level + (p.off[i % p.off.length] || 0); return Math.max(1, Math.min(a.scale, v)); });
     var m = as.length ? Math.round(as.reduce(function (t, a, i) { return t + Math.min(sc[i] / a.level, 1); }, 0) / as.length * 100) : 0;
     var gap = as.filter(function (a, i) { return sc[i] < a.level; }).map(function (a) { return jpShort(a.name); });
-    return { id: p.id, n: p.n, r: p.r, d: p.d, photo: p.photo || "", sc: sc, m: m, gap: gap };
+    return { id: p.id, n: p.n, r: p.r, d: p.d, g: p.g, lv: p.lv, up: p.up || "", photo: p.photo || "", sc: sc, m: m, gap: gap };
   }
   function seatPeople(as) {
     return SEATEMP.map(function (p) { return seatScore(as, p); }).sort(function (x, y) { return y.m - x.m || (x.n < y.n ? -1 : 1); });
@@ -4408,19 +4506,22 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
     var dots = caps.map(function (c, i) { return '<button type="button" data-act="seat-go" data-v="' + i + '" aria-label="' + esc(c) + '" title="' + esc(c) + '"></button>'; }).join("");
     /* illustration only: people waiting behind the chair, each with a different match */
     seatAs = as;
-    var all = seatPeople(as), ppl = all.slice(0, 5), spots = [[50, 15], [29, 25], [71, 25], [11, 41], [89, 41]];
+    var all = seatPeople(as);
     var sit = ui.seatSit ? seatEmp(ui.seatSit) : null;
-    var pp = '<div class="seat-crowd">' + ppl.map(function (p, j) {
-      var sp = spots[j] || [50, 15], t = seatTone(p.m);
-      var bars = as.map(function (a, i) { var ok = p.sc[i] >= a.level; return '<i class="' + (ok ? "ok" : "gap") + '" style="--v:' + (p.sc[i] / a.scale * 100).toFixed(0) + "%;--t:" + (a.level / a.scale * 100).toFixed(0) + '%" title="' + esc(jpShort(a.name)) + ": L" + p.sc[i] + " dari target L" + a.level + '"></i>'; }).join("");
-      return '<div class="seat-pp ' + t + (j === 0 ? " best" : "") + (sit && sit.id === p.id ? " used" : "") + '" data-emp="' + p.id + '" title="Seret ' + esc(p.n) + ' ke kursi" style="--x:' + sp[0] + "%;--y:" + sp[1] + "%;--d:" + j + ";--m:" + p.m + '">' +
-        '<div class="pp-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="46" pathLength="100"/><circle class="fg" cx="50" cy="50" r="46" pathLength="100"/></svg><div class="pp-ph">' + seatAv(p) + "</div>" +
-        '<b class="pp-m" data-m="' + p.m + '">' + p.m + "%</b></div>" +
-        '<span class="pp-n">' + esc(p.n.split(" ")[0]) + '</span><span class="pp-asp" title="Skor per aspek">' + bars + "</span></div>";
-    }).join("") + "</div>";
+    var mMax = all.length ? all[0].m : 100, mMin = all.length ? all[all.length - 1].m : 0;
+    var gr = (JD.grade || "").split("·")[0].trim() || "Grade 4", grn = +(gr.match(/\d+/) || [4])[0];
+    var pp = '<div class="seat-tree"><svg class="tr-svg" aria-hidden="true"></svg>' +
+      [["Setara", gr], ["1 level di bawah", "Grade " + (grn - 1)], ["2 level di bawah", "Grade " + (grn - 2)]].map(function (x, k) { return '<span class="tr-ring" data-k="' + k + '"><b>' + x[0] + "</b>" + x[1] + "</span>"; }).join("") +
+      SEATSEC.map(function (d) { return '<span class="tr-sec" data-sec="' + esc(d) + '">' + esc(d) + "</span>"; }).join("") +
+      all.map(function (p) {
+        var t = seatTone(p.m);
+        return '<div class="seat-orb ' + t + (sit && sit.id === p.id ? " used" : "") + '" data-emp="' + p.id + '" data-lv="' + p.lv + '" data-up="' + p.up + '" data-sec="' + esc(p.d) + '" data-m="' + p.m + '" data-q="' + esc((p.n + " " + p.r + " " + p.d).toLowerCase()) + '" style="--m:' + p.m + '">' +
+          '<div class="pp-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="46" pathLength="100"/><circle class="fg" cx="50" cy="50" r="46" pathLength="100"/></svg><div class="pp-ph">' + seatAv(p) + "</div></div>" +
+          '<div class="orb-n"><b>' + esc(p.n) + '</b><small>' + esc(p.r) + " · " + esc(p.d) + '</small><p class="orb-route ' + (p.lv === 0 ? "lat" : "up") + '">' + I(p.lv === 0 ? "arrow-right" : "arrow-up", "sm") + esc(seatRoute(p)) + '</p><dl><dt>Kecocokan</dt><dd class="m">' + p.m + '%</dd><dt>Kurang di</dt><dd>' + (p.gap.length ? esc(p.gap.slice(0, 2).join(", ")) + (p.gap.length > 2 ? " +" + (p.gap.length - 2) : "") : "–") + "</dd></dl></div></div>";
+      }).join("") + "</div>";
     var stage = '<div class="seat-stage' + (sit ? " sit t-" + seatTone(sit.m) : "") + '" data-s="0"><div class="seat-light"></div><div class="seat-floor"></div>' + lines +
       '<div class="seat-chair">' + seatChair() + '<div class="seat-occ">' + seatOcc(sit) + '</div><div class="seat-drop"><span>' + I("armchair", "sm") + "Lepas di sini</span></div>" + '<div class="seat-plate">' + I("armchair", "sm") + "Product Designer <small>· " + esc(JD.grade) + "</small></div></div>" + pp + toks +
-      '<p class="seat-tip">' + I("chevron-down", "sm") + "Seret salah satu orang ke kursi</p>" + '<div class="seat-res">' + seatRes(sit) + '</div><div class="seat-fx" aria-hidden="true"></div>' +
+      '<p class="seat-tip">' + I("chevron-down", "sm") + "<span class=\"tip-l\">Satu foto, satu employee · </span>seret ke kursi untuk mencoba</p>" + '<div class="seat-res">' + seatRes(sit) + '</div><div class="seat-fx" aria-hidden="true"></div>' +
       '<div class="seat-hud"><div><div class="seat-cnt"><b>0</b><span> / ' + N + "</span> standar terpasang</div><div class=\"seat-prog\"><i></i></div></div><div class=\"seat-dots\">" + dots + '</div></div><p class="seat-cap" aria-live="polite">' + caps[0] + "</p></div>";
 
     var chips = function (arr) { return arr.length ? arr.map(function (x) { return '<span class="jp-chip">' + esc(x) + "</span>"; }).join("") : '<span class="sub">Belum diisi</span>'; };
@@ -4447,11 +4548,12 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
         '<div class="seat-foot"><span class="sub">' + (more > 0 ? "+" + more + " key behaviour lain di L" + a.level + " · " : "") + jpKbN(a) + " KB di " + a.scale + ' level</span><button type="button" class="btn outline sm" data-act="jp-kb" data-v="' + i + '">' + I("list-check", "sm") + "Semua level</button></div></div></section>");
     });
     ch.push('<section class="seat-ch" data-cap="' + caps[caps.length - 1] + '"><p class="seat-k">' + I("check-circle", "sm") + "Siap diisi</p>" +
-      '<h2 class="seat-h">Siapa yang cocok duduk di sini?</h2><p class="seat-p">Coba dudukkan employee ke kursi ini. Kecocokan tiap orang berbeda. Makin banyak dari ' + N + " standar (target rata-rata L" + st.avg.toFixed(1) + ") yang ditunjukkan seseorang, makin tinggi persentase kecocokannya dengan kursi Product Designer.</p>" +
+      '<h2 class="seat-h">Siapa yang cocok duduk di sini?</h2><p class="seat-p">Lingkar terdalam berisi rekan selevel yang bisa digeser. Makin ke luar, makin jauh levelnya dan makin besar lompatan promosinya. Di tiap lingkar, yang lebih cocok duduk lebih dekat ke kursi. Makin banyak dari ' + N + " standar (target rata-rata L" + st.avg.toFixed(1) + ") yang ditunjukkan seseorang, makin tinggi persentase kecocokannya dengan kursi Product Designer.</p>" +
+      '<div class="seat-stats">' + [["lat", "setara siap digeser", function (p) { return p.lv === 0 && p.m >= 85; }], ["up", "siap dipromosikan", function (p) { return p.lv === -1 && p.m >= 85; }], ["md", "perlu pengembangan", function (p) { return p.m >= 65 && p.m < 85; }], ["tot", "kandidat dinilai", function () { return true; }]].map(function (x) { var n = all.filter(x[2]).length; return '<div class="' + x[0] + '"><b data-n="' + n + '">' + n + "</b><span>" + x[1] + "</span></div>"; }).join("") + "</div>" +
       '<div class="seat-find"><label class="seat-search">' + I("search", "sm") + '<input id="seatQ" type="search" placeholder="Cari employee: nama, jabatan, atau divisi" autocomplete="off" aria-label="Cari employee"></label>' +
       '<p class="cap seat-lh"><span class="seat-lt">5 rekomendasi tertinggi</span><span class="seat-lc"></span></p><div class="seat-rank">' + all.map(function (p, j) {
         return '<div class="sr-row ' + seatTone(p.m) + (j < 5 ? " top" : "") + (sit && sit.id === p.id ? " on" : "") + '" data-emp="' + p.id + '" data-q="' + esc((p.n + " " + p.r + " " + p.d).toLowerCase()) + '"' + (j < 5 ? "" : " hidden") + '>' +
-          '<span class="sr-av">' + seatAv(p) + '</span><span class="min0" style="flex:1"><b>' + esc(p.n) + '</b><small>' + esc(p.r) + " · " + esc(p.d) + " · " + (p.gap.length ? "kurang di " + p.gap.slice(0, 2).join(", ") + (p.gap.length > 2 ? " +" + (p.gap.length - 2) : "") : "semua standar terpenuhi") + '</small></span>' +
+          '<span class="sr-av">' + seatAv(p) + '</span><span class="min0" style="flex:1"><b>' + esc(p.n) + '</b><small>' + '<em class="sr-lv ' + (p.lv === 0 ? "lat" : "up") + '">' + (p.lv === 0 ? "Setara" : "Naik " + (-p.lv) + " level") + "</em>" + esc(p.r) + " · " + (p.gap.length ? "kurang di " + p.gap.slice(0, 2).join(", ") + (p.gap.length > 2 ? " +" + (p.gap.length - 2) : "") : "semua standar terpenuhi") + '</small></span>' +
           '<span class="sr-bar"><i style="width:' + p.m + '%"></i></span><b class="sr-m">' + p.m + '%</b><button type="button" class="btn outline sm sr-try" data-act="seat-sit" data-v="' + p.id + '">' + I("armchair", "sm") + "Coba</button></div>";
       }).join("") + '</div><p class="sub seat-none" hidden>Tidak ada employee yang cocok dengan pencarian.</p><p class="seat-hint">' + I("info", "sm") + "Seret baris atau foto ke kursi, atau klik <b>Coba</b>.</p></div>" +
       '<div class="seat-legend"><span><i style="background:var(--ok5)"></i>85% ke atas · siap duduk</span><span><i style="background:var(--p4)"></i>65–84% · perlu pengembangan</span><span><i style="background:var(--s5)"></i>di bawah 65% · jarak masih jauh</span></div>' +
@@ -4473,6 +4575,7 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
     stg.classList.toggle("plate", act >= 1);
     if (last && !stg.classList.contains("done") && !root.classList.contains("seat-np") && !matchMedia("(prefers-reduced-motion: reduce)").matches) seatCount(stg);
     stg.classList.toggle("done", last);
+    seatTree();
     var ln = stg.querySelectorAll(".seat-lines line");
     Array.prototype.forEach.call(stg.querySelectorAll(".seat-tok"), function (t, i) { var o = i < on || last, h = !last && i === act - 2; t.classList.toggle("on", o); t.classList.toggle("hot", h); if (ln[i]) { ln[i].classList.toggle("on", o); ln[i].classList.toggle("hot", h); } });
     var n = last ? N : on; stg.querySelector(".seat-cnt b").textContent = n; stg.querySelector(".seat-prog i").style.width = (N ? n / N * 100 : 0) + "%";
@@ -4503,11 +4606,13 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
     var big = stg.querySelector(".sres-big"), ring = stg.querySelector(".occ-ring .fg");
     if (!calm) { seatCountTo(big, p.m, 380, 1100); if (ring) { ring.style.transition = "none"; ring.style.strokeDashoffset = 100; void ring.getBoundingClientRect(); ring.style.transition = ""; ring.style.strokeDashoffset = 100 - p.m; } }
     if (t === "hi" && !calm) setTimeout(function () { seatConfetti(stg); }, 900);
+    seatPath(id);
   }
   function seatOut() {
     var stg = document.querySelector(".seat-stage"); ui.seatSit = null; if (!stg) return;
     stg.classList.remove("sit", "t-hi", "t-md", "t-lo", "fx-hi", "fx-md", "fx-lo");
     Array.prototype.forEach.call(document.querySelectorAll(".seat [data-emp]"), function (el) { el.classList.remove("used", "on"); });
+    seatPath(null);
     setTimeout(function () { if (!ui.seatSit) { var o = stg.querySelector(".seat-occ"), r2 = stg.querySelector(".seat-res"); if (o) o.innerHTML = ""; if (r2) r2.innerHTML = ""; } }, 350);
   }
   /* drag a person (stage photo or list row) onto the chair */
@@ -4547,10 +4652,103 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
     if (e.target.id !== "seatQ") return;
     var q = e.target.value.trim().toLowerCase(), n = 0;
     Array.prototype.forEach.call(document.querySelectorAll(".seat-rank .sr-row"), function (r3) { var show = q ? r3.dataset.q.indexOf(q) >= 0 : r3.classList.contains("top"); r3.hidden = !show; if (show) n++; });
+    var stq = document.querySelector(".seat-stage"); if (stq) { stq.classList.toggle("q", !!q); Array.prototype.forEach.call(stq.querySelectorAll(".seat-orb"), function (o) { o.classList.toggle("qhit", !!q && o.dataset.q.indexOf(q) >= 0); }); }
     var lt = document.querySelector(".seat-lt"), lc = document.querySelector(".seat-lc"), none = document.querySelector(".seat-none");
     if (lt) lt.textContent = q ? "Hasil pencarian" : "5 rekomendasi tertinggi"; if (lc) lc.textContent = q ? n + " dari " + SEATEMP.length + " employee" : ""; if (none) none.hidden = n > 0;
   });
+  var treeKey = "", treePar = {};
+  function seatTree(force) {
+    var stg = document.querySelector(".seat-stage"); if (!stg) return;
+    var tree = stg.querySelector(".seat-tree"), chairEl = stg.querySelector(".seat-chair"); if (!tree || !chairEl) return;
+    var W = stg.clientWidth, H = stg.clientHeight, key = W + "x" + H;
+    if (!force && key === treeKey && tree.dataset.ok) return;
+    treeKey = key; tree.dataset.ok = "1";
+    var small = W < 500, cx = W / 2, cy = H * 0.53;
+    var R = Math.min(cx - (small ? 26 : 44), cy - (small ? 54 : 96), H - cy - (small ? 40 : 70));
+    var rr = [R * 0.4, R * 0.68, R * 0.94], band = R * 0.13;
+    var sz = Math.max(18, Math.min(32, Math.round(R * 0.1)));
+    var orbs = Array.prototype.slice.call(tree.querySelectorAll(".seat-orb"));
+    var info = {}; orbs.forEach(function (el) { info[el.dataset.emp] = { el: el, lv: +el.dataset.lv, up: el.dataset.up, sec: el.dataset.sec, m: +el.dataset.m }; });
+    /* sectors share the circle by headcount, leaving an empty wedge at the bottom for the ring labels */
+    var wedge = 0.62, gapS = 0.1, span = Math.PI * 2 - wedge - gapS * (SEATSEC.length - 1);
+    var cnt = SEATSEC.map(function (d) { var c = [0, 0, 0]; Object.keys(info).forEach(function (id) { if (info[id].sec === d) c[-info[id].lv]++; }); return Math.max(c[0] + 0.6, c[1], c[2]) + 0.4; });
+    var tot = cnt.reduce(function (t, x) { return t + x; }, 0), a = Math.PI / 2 + wedge / 2, sec = {};
+    SEATSEC.forEach(function (d, i) { var w = span * cnt[i] / tot; sec[d] = [a, a + w]; a += w + gapS; });
+    var ang = {};
+    /* ring 0: best match at the middle of its sector */
+    SEATSEC.forEach(function (d) {
+      var ids = Object.keys(info).filter(function (id) { return info[id].sec === d && info[id].lv === 0; }).sort(function (x, y) { return info[y].m - info[x].m; });
+      var s0 = sec[d][0], s1 = sec[d][1], n = ids.length, mid = (s0 + s1) / 2, st = (s1 - s0) / Math.max(n, 1);
+      ids.forEach(function (id, j) { var off = Math.ceil(j / 2) * (j % 2 ? -1 : 1); ang[id] = mid + off * st; });
+      if (d === "Design") ang.chair = mid;
+    });
+    ang.chair = ang.chair || -Math.PI / 2;
+    /* outer rings: under their manager, then nudged apart */
+    [-1, -2].forEach(function (lv) {
+      var ids = Object.keys(info).filter(function (id) { return info[id].lv === lv; });
+      ids.forEach(function (id) { var up = info[id].up; ang[id] = up === "chair" ? ang.chair : ang[up]; });
+      var rad = rr[-lv], minA = (sz * 1.18) / rad;
+      SEATSEC.forEach(function (d) {
+        var g = ids.filter(function (id) { return info[id].sec === d; }).sort(function (x, y) { return ang[x] - ang[y] || info[y].m - info[x].m; });
+        for (var it = 0; it < 30; it++) { var moved = false; for (var j = 1; j < g.length; j++) { var dd = ang[g[j]] - ang[g[j - 1]]; if (dd < minA) { var push = (minA - dd) / 2; ang[g[j - 1]] -= push; ang[g[j]] += push; moved = true; } } if (!moved) break; }
+        g.forEach(function (id) { ang[id] = Math.max(sec[d][0] + minA * 0.3, Math.min(sec[d][1] - minA * 0.3, ang[id])); });
+      });
+    });
+    var P = function (an, rad) { return [cx + Math.cos(an) * rad, cy + Math.sin(an) * rad]; };
+    var pos = {};
+    Object.keys(info).forEach(function (id) {
+      var k = -info[id].lv, pull = (1 - Math.min(100, info[id].m) / 100) * 2.4 - 0.5; /* closer when the match is higher */
+      pos[id] = P(ang[id], rr[k] + pull * band * 0.5);
+    });
+    treePar = {}; Object.keys(info).forEach(function (id) { treePar[id] = info[id].lv === 0 ? "chair" : info[id].up; });
+    /* chair at the centre */
+    var chW = Math.min(rr[0] * 1.05, small ? 60 : 104), chS = chW / (chairEl.offsetWidth || 300), chH = chW * 370 / 300;
+    stg.style.setProperty("--chx", cx + "px"); stg.style.setProperty("--chy", cy + "px"); stg.style.setProperty("--chs", chS.toFixed(3));
+    stg.style.setProperty("--osz", sz + "px");
+    var h = "";
+    rr.forEach(function (rad, k) { h += '<circle class="ring k' + k + '" cx="' + cx + '" cy="' + cy + '" r="' + rad.toFixed(1) + '" pathLength="1"/>'; });
+    SEATSEC.forEach(function (d) { [sec[d][0] - gapS / 2, sec[d][1] + gapS / 2].forEach(function (b, i) { if (i === 0 && d !== SEATSEC[0]) return; var p0 = P(b, rr[0] - band), p1 = P(b, R + band * 0.6); h += '<line class="div" x1="' + p0[0] + '" y1="' + p0[1] + '" x2="' + p1[0] + '" y2="' + p1[1] + '"/>'; }); });
+    var curve = function (a0, r0, a1, r1) { var m = (r0 + r1) / 2, p0 = P(a0, r0), c0 = P(a0, m), c1 = P(a1, m), p1 = P(a1, r1); return "M" + p0.map(function (v) { return v.toFixed(1); }).join(",") + "C" + c0.map(function (v) { return v.toFixed(1); }).join(",") + " " + c1.map(function (v) { return v.toFixed(1); }).join(",") + " " + p1.map(function (v) { return v.toFixed(1); }).join(","); };
+    var dist = function (id) { var p = pos[id]; return Math.hypot(p[0] - cx, p[1] - cy); };
+    Object.keys(treePar).forEach(function (id) {
+      var par = treePar[id], k = -info[id].lv;
+      var a0 = par === "chair" ? ang[id] : ang[par], r0 = par === "chair" ? chW * 0.62 : dist(par) + sz / 2, r1 = dist(id) - sz / 2;
+      h += '<path class="e e' + k + '" data-c="' + id + '" pathLength="1" d="' + curve(a0, r0, ang[id], r1) + '"/>';
+    });
+    var svg = tree.querySelector(".tr-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = h;
+    Array.prototype.forEach.call(tree.querySelectorAll(".tr-ring"), function (el) { var k = +el.dataset.k; el.style.left = cx + "px"; el.style.top = (cy + rr[k]) + "px"; });
+    Array.prototype.forEach.call(tree.querySelectorAll(".tr-sec"), function (el) { var sd = sec[el.dataset.sec]; if (!sd) return; var an = (sd[0] + sd[1]) / 2, p = P(an, R + band * 0.9); el.style.left = p[0] + "px"; el.style.top = p[1] + "px"; el.style.transform = "translate(" + (Math.cos(an) < -0.35 ? "0" : Math.cos(an) > 0.35 ? "-100%" : "-50%") + "," + (Math.sin(an) < -0.35 ? "-100%" : Math.sin(an) > 0.35 ? "0" : "-50%") + ")"; });
+    orbs.forEach(function (el) {
+      var id = el.dataset.emp, p = pos[id]; if (!p) return;
+      el.style.left = p[0].toFixed(1) + "px"; el.style.top = p[1].toFixed(1) + "px";
+      el.style.setProperty("--dl", (0.5 + (-info[id].lv) * 0.3 + ((ang[id] - Math.PI / 2 + Math.PI * 4) % (Math.PI * 2)) / (Math.PI * 2) * 0.35).toFixed(2) + "s");
+      el.classList.toggle("lt", p[0] > cx);
+      el.classList.toggle("bt", p[1] > H * 0.68);
+    });
+  }
+  function seatChain(id) { var c = [], g = 0; while (id && g++ < 8) { c.push(id); id = treePar[id]; } return c; }
+  function seatPath(id) {
+    var stg = document.querySelector(".seat-stage"); if (!stg) return;
+    var el = id && stg.querySelector('.seat-orb[data-emp="' + id + '"]');
+    stg.classList.toggle("trace", !!el);
+    var on = {};
+    if (el) {
+      var a = seatChain(id), b = seatChain("chair"), meet = a.filter(function (x) { return b.indexOf(x) >= 0; })[0];
+      a.slice(0, a.indexOf(meet)).concat(b.slice(0, b.indexOf(meet))).forEach(function (x) { on[x] = 1; });
+      on[meet + "@"] = 1;
+      stg.style.setProperty("--lit", getComputedStyle(el.querySelector(".fg")).stroke);
+    }
+    Array.prototype.forEach.call(stg.querySelectorAll(".tr-svg .e, .tr-svg .nd"), function (p) { p.classList.toggle("lit", !!(p.tagName === "circle" ? on[p.dataset.c + "@"] || on[p.dataset.c] : on[p.dataset.c])); });
+    Array.prototype.forEach.call(stg.querySelectorAll(".tr-ctx"), function (c) { c.classList.toggle("lit", !!on[c.dataset.node + "@"] || !!on[c.dataset.node]); });
+  }
+  window.addEventListener("resize", function () { treeKey = ""; seatTree(); });
   function seatCount(stg) {
+    Array.prototype.forEach.call(document.querySelectorAll(".seat-stats b"), function (el, j) {
+      var to = +el.dataset.n, t0 = 0, delay = 300 + j * 140, dur = 1100;
+      el.textContent = "0"; setTimeout(function () { el.textContent = to; }, delay + dur + 150);
+      function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, Math.max(0, (ts - t0 - delay) / dur)); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
     Array.prototype.forEach.call(stg.querySelectorAll(".pp-m"), function (el, j) {
       var to = +el.dataset.m, t0 = 0, delay = j * 120 + 450, dur = 1300;
       el.textContent = "0%"; setTimeout(function () { el.textContent = to + "%"; }, delay + dur + 150);
@@ -4562,6 +4760,7 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
     if (seatDrag) return;
     var t = e.target.closest && e.target.closest(".seat [data-emp]"); var cur = t ? t.dataset.emp : null;
     Array.prototype.forEach.call(document.querySelectorAll(".seat [data-emp]"), function (el) { el.classList.toggle("hl", el.dataset.emp === cur); });
+    seatPath(cur || ui.seatSit || null);
   });
   function seatKick() { if (seatRaf) return; seatRaf = requestAnimationFrame(function () { seatRaf = 0; seatSync(); }); }
   window.addEventListener("scroll", seatKick, { passive: true });
