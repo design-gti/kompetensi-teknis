@@ -1783,46 +1783,34 @@ table.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;t
 .ov-thr .thr-n b{white-space:normal}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:900px){.grid3{grid-template-columns:1fr}}
-#pcap{position:fixed;left:16px;bottom:16px;width:300px;max-width:calc(100vw - 32px);z-index:80}
-#pcap:empty{display:none}
-.tour{background:#fff;border:1px solid var(--n3);border-radius:16px;box-shadow:0 16px 48px rgba(15,23,42,.22);overflow:hidden;font-size:13px}
-.tour-role{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;color:#fff;font-family:var(--f-title);font-weight:700;font-size:12.5px;background:var(--p5)}
-.tour-role.sme{background:var(--s8)}
-.tour-role .pg{margin-left:auto;font-weight:600;opacity:.92;white-space:nowrap}
-.tour-role button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:6px;width:24px;height:24px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;padding:0}
-.tour-role button:hover{background:rgba(255,255,255,.35)}
-.tour-bar{height:3px;background:var(--n2)}.tour-bar i{display:block;height:100%;background:var(--p5);transition:width .3s}
-.tour-b{padding:12px 14px 4px;max-height:min(44vh,360px);overflow:auto}
-.tour-tt{font-family:var(--f-title);font-size:15px;line-height:1.35;margin:0 0 6px;color:var(--n9);font-weight:700}
-.tour-b p{margin:0 0 8px;line-height:1.6;color:var(--n7)}
-.tour-b p b{color:var(--n9)}
-.tour-try{background:var(--s1);border-radius:10px;padding:8px 10px;color:var(--n9)}
-.tour-try b{color:var(--s9)}
-.tour-tr{background:var(--p0);border-left:3px solid var(--p5);border-radius:6px;padding:8px 10px;color:var(--n9)}
-.tour-tr b{color:var(--p6)}
-.tour-tr .tk{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
-.tour-tr .tk i{font-style:normal;font-size:10.5px;padding:2px 7px;border-radius:999px;background:#fff;color:var(--n6);border:1px solid var(--n3)}
-.tour-tr .tk i.on{background:var(--p5);color:#fff;border-color:var(--p5)}
-.tour-f{display:flex;align-items:center;gap:8px;padding:8px 14px 12px}
-.tour-f .gap{flex:1}
-.tour-q{width:28px;height:28px;border-radius:50%;border:1px solid var(--n3);background:#fff;color:var(--n7);font-weight:700;cursor:pointer;padding:0}.tour-q:hover{border-color:var(--p4);color:var(--p5)}
+#pcap{display:none}
+.coach-t{position:relative;z-index:79;outline:3px solid var(--s5);outline-offset:3px;border-radius:8px;animation:coachp 1.6s ease-in-out infinite}
+@keyframes coachp{0%,100%{box-shadow:0 0 0 0 rgba(240,138,36,.45)}50%{box-shadow:0 0 0 9px rgba(240,138,36,0)}}
+#coach{position:fixed;z-index:90;width:320px;max-width:calc(100vw - 16px);background:var(--n9);color:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(15,23,42,.35);font-size:13px;line-height:1.55}
+#coach.dock{left:16px;bottom:16px;top:auto;width:300px}
+#coach .cr{border-radius:14px 14px 0 0;display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--p5);font-family:var(--f-title);font-weight:700;font-size:12.5px}
+#coach .cr.sme{background:var(--s8)}
+#coach .cr .pg{margin-left:auto;font-weight:600;opacity:.92;white-space:nowrap}
+#coach .cbar{height:3px;background:rgba(255,255,255,.18)}#coach .cbar i{display:block;height:100%;background:var(--s5);transition:width .3s}
+#coach .cbody{padding:12px 14px 12px}
 #coach .ctt{display:block;font-family:var(--f-title);font-size:14.5px;margin:0 0 4px}
-#coach .ct{display:flex;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.1);border-radius:8px;padding:7px 9px;margin:0 0 10px;font-size:12px}
+#coach p{margin:0 0 10px}
+#coach .ct{display:flex;gap:6px;background:rgba(255,255,255,.1);border-radius:8px;padding:7px 9px;margin:0 0 10px;font-size:12px;flex-wrap:wrap}
+#coach .ct .ci{flex:none;display:inline-flex;margin-top:1px}#coach .ct>span:nth-child(2){flex:1;min-width:0}
 #coach .ct .tk{display:flex;flex-wrap:wrap;gap:4px;flex-basis:100%}
 #coach .ct .tk i{font-style:normal;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#cfd6df}
 #coach .ct .tk i.on{background:var(--s5);border-color:var(--s5);color:var(--n9)}
 #coach .cw{color:#e3e8ee;font-size:12.5px}
-.tour.min .tour-f{padding:8px 14px}
-.coach-t{position:relative;z-index:79;outline:3px solid var(--s5);outline-offset:3px;border-radius:8px;animation:coachp 1.6s ease-in-out infinite}
-@keyframes coachp{0%,100%{box-shadow:0 0 0 0 rgba(240,138,36,.45)}50%{box-shadow:0 0 0 9px rgba(240,138,36,0)}}
-#coach{position:fixed;z-index:90;width:300px;max-width:calc(100vw - 16px);background:var(--n9);color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 14px 40px rgba(15,23,42,.35);font-size:13px;line-height:1.55}
-#coach p{margin:0 0 10px}
-#coach .cf{display:flex;align-items:center;gap:12px}
-#coach .cf button{border:0;border-radius:999px;background:var(--s5);color:var(--n9);font:inherit;font-weight:700;padding:5px 12px;cursor:pointer}
-#coach .cf button.lk{background:none;color:#cfd6df;font-weight:400;text-decoration:underline;padding:0}
-#coach::after{content:"";position:absolute;left:var(--ax,50%);width:12px;height:12px;background:var(--n9);transform:translateX(-50%) rotate(45deg)}
-#coach.below::after{top:-6px}#coach.above::after{bottom:-6px}
-.tour-lk{background:none;border:0;color:var(--n6);font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
+#coach .cnav{display:flex;align-items:center;gap:8px}#coach .cnav .gap{flex:1}
+#coach .cnav button{border:0;border-radius:999px;font:inherit;font-weight:700;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#coach .cnav .pv{background:rgba(255,255,255,.14);color:#fff}#coach .cnav .pv:hover{background:rgba(255,255,255,.24)}
+#coach .cnav .nx{background:var(--s5);color:var(--n9)}
+#coach .cnav .cq{width:28px;height:28px;padding:0;justify-content:center;background:none;border:1px solid rgba(255,255,255,.4);color:#fff}
+#coach .cf{display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+#coach .lk{background:none;border:0;color:#cfd6df;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
+#coach::after{content:"";position:absolute;left:var(--ax,50%);width:12px;height:12px;background:var(--n9);transform:translateX(-50%) rotate(45deg);z-index:-1}
+#coach.below.sme::after{background:var(--s8)}#coach.below.hr::after{background:var(--p5)}
+#coach.below::after{top:-6px}#coach.above::after{bottom:-6px}#coach.dock::after{display:none}
 .pc{background:#fff;border-top:2px solid #f08a24;box-shadow:0 -8px 24px rgba(0,0,0,.10);padding:14px 24px;display:flex;gap:28px;align-items:flex-start}
 .pc-l{flex:1;min-width:0}
 .pc-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 0 auto}
@@ -4242,26 +4230,15 @@ body.dragk .hg-newzone{display:block}
     if (p.alt && ui.cur === p.alt && p.alts) p = Object.assign({}, p, p.alts);
     return p.scr ? p : null;
   }
-  /* bar ramping: peran, progres, Prev/Next. Penjelasan ada di tooltip walkthrough */
-  function pcap() {
-    var p = tourStep(), inc = ui.cur === "s12b";
-    if (!p) { $pcap.innerHTML = ""; coachClear(); return; }
-    var tr = TOUR[p.scr] || {}, total = PS.length - 1, role = p.who === "hr" ? "hr" : "sme";
-    var asx = inc ? "Kamu jadi Incumbent" : (tr.as || (role === "hr" ? "Kamu jadi HR" : "Kamu jadi SME"));
-    var cl = CLUSTERS.filter(function (c) { return c.steps.indexOf(p.scr) >= 0; })[0], bp = PS[ui.step], alt = "";
-    if (bp.alt) { alt = ui.cur !== bp.alt ? '<button type="button" class="tour-lk" data-act="alt" data-v="' + bp.alt + '">' + bp.altLabel.replace(/ \(6B\)/, "") + "</button>" : '<button type="button" class="tour-lk" data-act="alt" data-v="' + bp.scr + '">' + bp.backLabel.replace(/ \(6A\)/, "") + "</button>"; }
-    $pcap.innerHTML = '<section class="tour slim" aria-label="Panduan tur">' +
-      '<div class="tour-role ' + role + '">' + I(role === "hr" ? "shield" : "user", "sm") + "<span>" + asx + '</span><span class="pg">' + ui.step + "/" + total + (cl ? " · " + cl.t.split(" · ")[0] : "") + "</span></div>" +
-      '<div class="tour-bar"><i style="width:' + Math.round(ui.step / total * 100) + '%"></i></div>' +
-      '<div class="tour-f"><button type="button" class="btn gray sm" data-pgo="' + (ui.step - 1) + '">' + I("arrow-left", "sm") + (ui.step === 1 ? "Ringkasan" : "Prev") + '</button><button type="button" class="tour-q" data-act="coach-show" title="Tampilkan petunjuk" aria-label="Tampilkan petunjuk">?</button>' + alt + '<span class="gap"></span>' +
-      (ui.step < total ? '<button type="button" class="btn primary sm" data-pgo="' + (ui.step + 1) + '">Next ' + I("arrow-right", "sm") + "</button>" : '<button type="button" class="btn primary sm" data-pgo="0">Selesai</button>') + "</div></section>";
-    if (!ui._coachFor || ui._coachFor !== ui.step + ui.cur) { ui._coachFor = ui.step + ui.cur; coach(); }
-  }
-  /* tooltip walkthrough: judul, penjelasan singkat, jejak behaviour, "Kenapa?" */
+  /* satu tooltip walkthrough: peran, progres, penjelasan, dan navigasi Prev/Next */
+  function pcap() { $pcap.innerHTML = ""; if (!tourStep()) { coachClear(); return; } coach(); }
   function coachClear() { var c = document.getElementById("coach"); if (c) c.remove(); document.querySelectorAll(".coach-t").forEach(function (e) { e.classList.remove("coach-t"); }); }
+  function coachKey() { var p = PS[ui.step]; return p && p.scr ? p.scr + (ui.cur === "s12b" ? "b" : "") : ""; }
+  function coachOpen() { return !ui.coachOff && !(ui.coachDone && ui.coachDone[coachKey()]); }
   function coachPlace() {
     var c = document.getElementById("coach"); if (!c) return;
-    var el = document.querySelector(".coach-t") || document.getElementById("pcap"); if (!el) return;
+    var el = document.querySelector(".coach-t");
+    if (!el || !coachOpen()) { c.className = "dock"; c.style.top = c.style.left = ""; return; }
     var r = el.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
     var below = r.bottom + h + 18 < vh || r.top - h - 18 < 0, top = below ? r.bottom + 12 : r.top - h - 12;
     top = Math.max(8, Math.min(vh - h - 8, top));
@@ -4269,27 +4246,37 @@ body.dragk .hg-newzone{display:block}
     c.style.top = top + "px"; c.style.left = left + "px"; c.className = below ? "below" : "above"; c.style.setProperty("--ax", ax + "px");
   }
   function coachHtml(p, tr) {
-    var inc = ui.cur === "s12b", ti = inc ? "Incumbent menceritakan pekerjaannya" : tr.title, sh = inc ? "Layar yang sama, tetapi pertanyaannya tentang apa yang dikerjakan sehari-hari. Ketuk mikrofon untuk bicara, atau ikon pensil untuk mengetik." : tr.short;
-    var tk = tr.trace ? '<div class="ct">' + I("flag", "sm") + "<span><b>Jejak behaviour.</b> " + tr.trace + '</span><div class="tk">' + TRACE_STEPS.map(function (s) { return '<i class="' + (s[0] === p.scr ? "on" : "") + '">' + s[1] + "</i>"; }).join("") + "</div></div>" : "";
-    return '<b class="ctt">' + ti + "</b><p>" + sh + "</p>" + tk + (ui.coachWhy ? '<p class="cw"><b>Kenapa.</b> ' + p.why + "</p>" : "") +
-      '<div class="cf"><button type="button" data-act="coach-ok">Mengerti</button><button type="button" class="lk" data-act="coach-why">' + (ui.coachWhy ? "Sembunyikan" : "Kenapa?") + '</button><button type="button" class="lk" data-act="coach-off">Matikan</button></div>';
+    var inc = ui.cur === "s12b", open = coachOpen(), total = PS.length - 1, role = p.who === "hr" ? "hr" : "sme", bp = PS[ui.step];
+    var asx = inc ? "Kamu jadi Incumbent" : (tr.as || (role === "hr" ? "Kamu jadi HR" : "Kamu jadi SME"));
+    var cl = CLUSTERS.filter(function (x) { return x.steps.indexOf(p.scr) >= 0; })[0];
+    var ti = inc ? "Incumbent menceritakan pekerjaannya" : tr.title, sh = inc ? "Layar yang sama, tetapi pertanyaannya tentang apa yang dikerjakan sehari-hari. Ketuk mikrofon untuk bicara, atau ikon pensil untuk mengetik." : tr.short;
+    var tk = tr.trace ? '<div class="ct"><span class="ci">' + I("flag", "sm") + "</span><span><b>Jejak behaviour.</b> " + tr.trace + '</span><div class="tk">' + TRACE_STEPS.map(function (s) { return '<i class="' + (s[0] === p.scr ? "on" : "") + '">' + s[1] + "</i>"; }).join("") + "</div></div>" : "";
+    var alt = "";
+    if (bp.alt) alt = ui.cur !== bp.alt ? '<button type="button" class="lk" data-act="alt" data-v="' + bp.alt + '">' + bp.altLabel.replace(/ \(6B\)/, "") + "</button>" : '<button type="button" class="lk" data-act="alt" data-v="' + bp.scr + '">' + bp.backLabel.replace(/ \(6A\)/, "") + "</button>";
+    return '<div class="cr ' + role + '">' + I(role === "hr" ? "shield" : "user", "sm") + "<span>" + asx + '</span><span class="pg">' + ui.step + "/" + total + (cl ? " · " + cl.t.split(" · ")[0] : "") + "</span></div>" +
+      '<div class="cbar"><i style="width:' + Math.round(ui.step / total * 100) + '%"></i></div><div class="cbody">' +
+      (open ? '<b class="ctt">' + ti + "</b><p>" + sh + "</p>" + tk + (ui.coachWhy ? '<p class="cw"><b>Kenapa.</b> ' + p.why + "</p>" : "") : "") +
+      '<div class="cnav"><button type="button" class="pv" data-pgo="' + (ui.step - 1) + '">' + I("arrow-left", "sm") + (ui.step === 1 ? "Ringkasan" : "Prev") + "</button>" +
+      (open ? "" : '<button type="button" class="cq" data-act="coach-show" title="Tampilkan petunjuk" aria-label="Tampilkan petunjuk">?</button>') + '<span class="gap"></span>' +
+      (ui.step < total ? '<button type="button" class="nx" data-pgo="' + (ui.step + 1) + '">Next ' + I("arrow-right", "sm") + "</button>" : '<button type="button" class="nx" data-pgo="0">Selesai</button>') + "</div>" +
+      (open ? '<div class="cf"><button type="button" class="lk" data-act="coach-why">' + (ui.coachWhy ? "Sembunyikan alasan" : "Kenapa?") + '</button><button type="button" class="lk" data-act="coach-ok">Ringkas</button><button type="button" class="lk" data-act="coach-off">Matikan</button>' + alt + "</div>" : (alt ? '<div class="cf">' + alt + "</div>" : "")) + "</div>";
   }
   function coach() {
-    coachClear();
-    var p = tourStep(); if (ui.mode !== "present" || !p || ui.coachOff) return;
-    var tr = TOUR[p.scr]; if (!tr || (ui.coachDone && ui.coachDone[p.scr + (ui.cur === "s12b" ? "b" : "")])) return;
+    var p = tourStep(); if (ui.mode !== "present" || !p) { coachClear(); return; }
+    var tr = TOUR[p.scr]; if (!tr) { coachClear(); return; }
+    var c = document.getElementById("coach"); if (!c) { c = document.createElement("div"); c.id = "coach"; c.setAttribute("role", "dialog"); document.body.appendChild(c); }
+    c.innerHTML = coachHtml(p, tr); coachPlace();
     setTimeout(function () {
-      if (ui.cur !== (PS[ui.step] && PS[ui.step].alt === ui.cur ? ui.cur : p.scr)) return;
-      var el = null; for (var i = 0; i < tr.sel.length && !el; i++) el = document.querySelector(tr.sel[i]);
-      coachClear(); if (el) el.classList.add("coach-t");
-      var c = document.createElement("div"); c.id = "coach"; c.setAttribute("role", "dialog"); c.innerHTML = coachHtml(p, tr);
-      document.body.appendChild(c); coachPlace();
+      var c2 = document.getElementById("coach"); if (!c2 || !tourStep()) return;
+      document.querySelectorAll(".coach-t").forEach(function (e) { e.classList.remove("coach-t"); });
+      if (coachOpen()) { var el = null; for (var i = 0; i < tr.sel.length && !el; i++) el = document.querySelector(tr.sel[i]); if (el) el.classList.add("coach-t"); }
+      c2.innerHTML = coachHtml(tourStep(), tr); coachPlace();
     }, 160);
   }
-  function coachRedraw() { var c = document.getElementById("coach"), p = tourStep(); if (c && p) { c.innerHTML = coachHtml(p, TOUR[p.scr] || {}); coachPlace(); } }
-  function coachDone() { var p = PS[ui.step]; ui.coachDone = ui.coachDone || {}; if (p && p.scr) ui.coachDone[p.scr + (ui.cur === "s12b" ? "b" : "")] = true; coachClear(); }
+  function coachRedraw() { var c = document.getElementById("coach"), p = tourStep(); if (c && p) { c.innerHTML = coachHtml(p, TOUR[p.scr] || {}); document.querySelectorAll(".coach-t").forEach(function (e) { if (!coachOpen()) e.classList.remove("coach-t"); }); coachPlace(); } }
+  function coachDone() { ui.coachDone = ui.coachDone || {}; ui.coachDone[coachKey()] = true; coachRedraw(); }
   window.addEventListener("scroll", coachPlace, true); window.addEventListener("resize", coachPlace);
-  document.addEventListener("click", function (e) { if (document.getElementById("coach") && !e.target.closest("#coach") && e.target.closest("#app")) coachDone(); }, true);
+  document.addEventListener("click", function (e) { if (document.getElementById("coach") && coachOpen() && !e.target.closest("#coach") && e.target.closest("#app")) coachDone(); }, true);
   function spot() {
     var p = PS[ui.step]; if (!p || !p.spot || (p.alt && ui.cur !== p.scr)) return;
     setTimeout(function () {
@@ -4300,7 +4287,7 @@ body.dragk .hg-newzone{display:block}
   }
   function pgo(n) {
     n = Math.max(0, Math.min(PS.length - 1, n));
-    if (n === 0) { resetDemo(); ui.coachDone = {}; ui._coachFor = null; coachClear(); }
+    if (n === 0) { resetDemo(); ui.coachDone = {}; coachClear(); }
     ui.mode = "present"; ui.step = n; var p = PS[n]; ui.cur = p.scr || "ov";
     if (p.setup) p.setup();
     ui._sc = n > 0; render(); if (n === 0) window.scrollTo(0, 0);
@@ -4351,7 +4338,7 @@ body.dragk .hg-newzone{display:block}
     document.body.classList.toggle("wide", tbl || (ui.cur === "s22" && !ui.prev && !pres));
     document.body.classList.toggle("rt-fs", tbl && !!ui.rtfs);
     rs = document.querySelector(".rt-scroll"); if (rs && rsp) { rs.scrollTop = rsp[0]; rs.scrollLeft = rsp[1]; }
-    if (pres) { $bar.innerHTML = ""; pcap(); } else { bar(); $pcap.innerHTML = ""; coachClear(); ui._coachFor = null; }
+    if (pres) { $bar.innerHTML = ""; pcap(); } else { bar(); $pcap.innerHTML = ""; coachClear(); }
     window.scrollTo(0, keep ? y : 0);
     var sc = scr(ui.cur);
     document.body.classList.toggle("iq-focus", ui.cur === "s12" || ui.cur === "s12b");
@@ -4438,8 +4425,8 @@ body.dragk .hg-newzone{display:block}
       case "taker": ui.taker[v] = !ui.taker[v]; render(true); break;
       case "coach-ok": coachDone(); break;
       case "coach-why": ui.coachWhy = !ui.coachWhy; coachRedraw(); break;
-      case "coach-show": ui.coachOff = false; if (ui.coachDone) delete ui.coachDone[PS[ui.step].scr + (ui.cur === "s12b" ? "b" : "")]; coach(); break;
-      case "coach-off": ui.coachOff = true; coachClear(); toast("Petunjuk dimatikan. Tombol ? di bawah menyalakannya lagi."); break;
+      case "coach-show": ui.coachOff = false; if (ui.coachDone) delete ui.coachDone[coachKey()]; coach(); break;
+      case "coach-off": ui.coachOff = true; coachRedraw(); toast("Petunjuk diringkas. Tombol ? menyalakannya lagi."); break;
       case "explore": ui.mode = "explore"; if (ui.cur === "ov") ui.cur = "map"; render(); break;
       case "present": pgo(1); break;
       case "pc-toggle": ui.pHide = !ui.pHide; render(true); break;
