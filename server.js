@@ -9,6 +9,8 @@ const os = require("os");
 const PORT = Number(process.env.PORT) || 5500;
 const PAGE = path.join(__dirname, "index.html");
 const rooms = new Map(); // room id -> Set of open event streams
+const live = new Set(); // local previews waiting for "index.html changed"
+const isLocal = (req) => /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host || "");
 // Baca .env.local (git-ignored) untuk key OpenAI saat dijalankan lokal.
 function loadEnv() {
   try {
@@ -27,6 +29,15 @@ http.createServer((req, res) => {
   const u = new URL(req.url, "http://x");
   const url = u.pathname;
   const room = roomOf(u);
+
+  // Live reload for local previews only: the page reloads itself when index.html is saved.
+  if (req.method === "GET" && url === "/__live" && isLocal(req)) {
+    res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache, no-transform", Connection: "keep-alive" });
+    res.write(": live\n\n");
+    live.add(res);
+    req.on("close", () => live.delete(res));
+    return;
+  }
 
   // AI interview (uji coba): sama dengan fungsi Vercel api/interview.js, supaya bisa dites lokal.
   if (url === "/api/interview" || url === "/api/tts") {
@@ -91,6 +102,13 @@ http.createServer((req, res) => {
   console.log("Open the page, press Share, and copy the link for each role.");
 });
 
+let liveT = 0;
+fs.watch(PAGE, () => {
+  clearTimeout(liveT);
+  liveT = setTimeout(() => { for (const c of live) c.write("data: reload\n\n"); }, 200);
+});
+
 setInterval(() => {
+  for (const c of live) c.write(": ping\n\n");
   for (const s of rooms.values()) for (const c of s) c.write(": ping\n\n");
 }, 15000);
