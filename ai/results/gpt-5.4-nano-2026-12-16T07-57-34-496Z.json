@@ -1,0 +1,284 @@
+{
+  "model": "gpt-5.4-nano",
+  "effort": null,
+  "pass": 3,
+  "total": 11,
+  "results": [
+    {
+      "id": "good_specific",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": true,\n    \"pelaku\": true,\n    \"spesifik\": true,\n    \"konteks\": true,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Menyusun user flow checkout dari hasil wawancara pengguna dan data funnel, lalu menguji prototipe sebelum diserahkan ke developer.\",\n      \"evidence\": [\n        \"Kami butuh designer yang terbiasa menyusun user flow checkout dari hasil wawancara pengguna dan data funnel, lalu menguji prototipenya sebelum diserahkan ke developer.\"\n      ],\n      \"confidence\": 0.83\n    },\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Mengecek komponen baru di design system, memutuskan memakai yang ada atau membuat varian, lalu menulis spesifikasi handoff untuk developer.\",\n      \"evidence\": [\n        \"Kalau butuh komponen baru, dia harus cek dulu di design system, putuskan pakai yang ada atau bikin varian, lalu tulis spesifikasi handoff yang jelas buat developer.\"\n      ],\n      \"confidence\": 0.84\n    },\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"fact\",\n      \"text\": \"Fokusnya pada alur checkout, pengujian prototipe, dan handoff ke developer.\",\n      \"evidence\": [\n        \"menyusun user flow checkout\",\n        \"menguji prototipenya sebelum diserahkan ke developer\",\n        \"tulis spesifikasi handoff yang jelas buat developer\"\n      ],\n      \"confidence\": 0.72\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"main_tasks\",\n      \"slot\": \"Tugas inti disebut\"\n    }\n  ],\n  \"flags\": [],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"main_tasks\",\n    \"reason\": \"Butuh contoh kejadian nyata agar bisa jadi perilaku teramati.\",\n    \"question\": \"Ceritakan satu kejadian nyata saat Anda menyusun user flow checkout: apa yang Anda kerjakan dari data wawancara atau funnel sampai prototipe diuji, dan hasilnya seperti apa?\"\n  }\n}",
+      "ms": 6159,
+      "usage": {
+        "prompt_tokens": 2231,
+        "completion_tokens": 508,
+        "total_tokens": 2739,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "vague_generic",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": false,\n    \"konteks\": false,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"fact\",\n      \"text\": \"Dia harus komunikatif, kerja sama bagus, proaktif, dan mau belajar.\",\n      \"evidence\": [\n        \"Ya pokoknya dia harus komunikatif, kerja samanya bagus, proaktif, dan mau belajar.\"\n      ],\n      \"confidence\": 0.74\n    }\n  ],\n  \"slots_filled\": [],\n  \"flags\": [\n    \"vague_answer\",\n    \"off_topic\"\n  ],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"main_tasks\",\n    \"reason\": \"Jawaban masih berupa sifat umum, perlu contoh kejadian nyata tentang tugas inti.\",\n    \"question\": \"Anda bisa ceritakan satu kejadian nyata saat Anda menjalankan tugas Product Designer di proyek produk belanja—apa yang Anda kerjakan, dengan siapa, dan apa hasilnya?\"\n  }\n}",
+      "ms": 2622,
+      "usage": {
+        "prompt_tokens": 2177,
+        "completion_tokens": 250,
+        "total_tokens": 2427,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [
+        "butir terlalu banyak: 1"
+      ],
+      "ok": false
+    },
+    {
+      "id": "off_topic",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": false,\n    \"konteks\": true,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"fact\",\n      \"text\": \"Kejadian macet dua jam karena banjir di Kemang.\",\n      \"evidence\": [\n        \"Duh tadi pagi macet dua jam gara-gara banjir di Kemang, sebel banget.\"\n      ],\n      \"confidence\": 0.9\n    }\n  ],\n  \"slots_filled\": [],\n  \"flags\": [\n    \"off_topic\"\n  ],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"main_tasks\",\n    \"reason\": \"Jawaban baru bercerita tentang kejadian pribadi, belum menjelaskan tugas kerja.\",\n    \"question\": \"Anda bisa ceritakan satu contoh nyata dari pekerjaan Anda sebagai Product Designer: mulai dari Anda mengerjakan apa sampai apa yang selesai dikerjakan?\"\n  }\n}",
+      "ms": 3506,
+      "usage": {
+        "prompt_tokens": 2184,
+        "completion_tokens": 236,
+        "total_tokens": 2420,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [
+        "next.action probe tidak di clarify",
+        "butir terlalu banyak: 1"
+      ],
+      "ok": false
+    },
+    {
+      "id": "dont_know",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": false,\n    \"konteks\": false,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"team_tools\",\n      \"kind\": \"fact\",\n      \"text\": \"Pewawancara menyatakan tidak tahu detail pihak dan tools karena urusan tim riset dan engineering.\",\n      \"evidence\": [\n        \"Wah itu saya kurang tahu detailnya, itu urusan tim riset dan engineering.\",\n        \"Saya cuma lihat hasil akhirnya.\"\n      ],\n      \"confidence\": 0.78\n    }\n  ],\n  \"slots_filled\": [],\n  \"flags\": [\n    \"unsure\",\n    \"off_topic\"\n  ],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"team_tools\",\n    \"reason\": \"Jawaban masih terlalu umum dan tidak menyebut pihak atau tools yang ia lakukan/lihat dalam pekerjaan desainnya.\",\n    \"question\": \"Ceritakan satu kejadian saat Anda berkolaborasi dengan riset atau engineering—setelah Anda kirim desain, apa yang terjadi dan tools apa yang Anda gunakan atau lihat dipakai?\"\n  }\n}",
+      "ms": 2853,
+      "usage": {
+        "prompt_tokens": 2183,
+        "completion_tokens": 269,
+        "total_tokens": 2452,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [
+        "next.action probe tidak di next_topic",
+        "butir terlalu banyak: 1",
+        "seharusnya pindah topik"
+      ],
+      "ok": false
+    },
+    {
+      "id": "dont_know_after_probes",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": false,\n    \"konteks\": false,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"critical_situation\",\n      \"kind\": \"fact\",\n      \"text\": \"Sering ada revisi mendadak.\",\n      \"evidence\": [\n        \"Hmm, sulit diingat. Pokoknya sering ada revisi mendadak.\"\n      ],\n      \"confidence\": 0.62\n    }\n  ],\n  \"slots_filled\": [],\n  \"flags\": [\n    \"vague_answer\",\n    \"unsure\"\n  ],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"critical_situation\",\n    \"reason\": \"Jawaban masih umum; perlu contoh kejadian nyata dan detailnya.\",\n    \"question\": \"Anda, ceritakan satu kejadian revisi mendadak yang paling Anda ingat: setelah revisi itu muncul, apa yang terjadi dan Anda ikut mengerjakan bagian apa sampai selesai?\"\n  }\n}",
+      "ms": 2471,
+      "usage": {
+        "prompt_tokens": 2174,
+        "completion_tokens": 242,
+        "total_tokens": 2416,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [
+        "melebihi 2 pertanyaan lanjutan pada topik ini"
+      ],
+      "expect": [],
+      "ok": false
+    },
+    {
+      "id": "multi_topic",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": true,\n    \"pelaku\": true,\n    \"spesifik\": true,\n    \"konteks\": true,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"goals\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Merilis alur yang sudah diuji ke pengguna lebih dulu.\",\n      \"evidence\": [\n        \"Alur yang dirilis sudah diuji ke pengguna lebih dulu\"\n      ],\n      \"confidence\": 0.78\n    },\n    {\n      \"topic\": \"goals\",\n      \"kind\": \"fact\",\n      \"text\": \"Developer tidak lagi bolak-balik bertanya soal handoff, dan dua junior bisa merancang layar dengan sedikit revisi.\",\n      \"evidence\": [\n        \"developer tidak lagi bolak-balik bertanya soal handoff, dan dua junior sudah bisa merancang layar dengan sedikit revisi.\"\n      ],\n      \"confidence\": 0.74\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"goals\",\n      \"slot\": \"Hasil yang bisa dilihat\"\n    },\n    {\n      \"topic\": \"goals\",\n      \"slot\": \"Dikonfirmasi\"\n    }\n  ],\n  \"flags\": [],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"goals\",\n    \"reason\": \"Menggali ukuran keberhasilan yang spesifik dan terukur dari hasil yang disebut.\",\n    \"question\": \"Dari perubahan itu, ukuran keberhasilannya apa yang Anda pakai (misalnya angka, waktu, atau jumlah kali revisi) dan bagaimana Anda melihatnya setelah 6 bulan?\"\n  }\n}",
+      "ms": 4099,
+      "usage": {
+        "prompt_tokens": 2225,
+        "completion_tokens": 370,
+        "total_tokens": 2595,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [
+        "butir terlalu sedikit: 2",
+        "slot tidak terisi: team_tools/Tools disebut",
+        "topik tidak tersentuh: team_tools"
+      ],
+      "ok": false
+    },
+    {
+      "id": "contradiction",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": false,\n    \"konteks\": false,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"depth_frequency\",\n      \"kind\": \"fact\",\n      \"text\": \"Masih butuh dibimbing terus untuk riset dasar dan belum bisa mandiri sama sekali.\",\n      \"evidence\": [\n        \"Sebenarnya dia masih butuh dibimbing terus untuk riset dasar, belum bisa mandiri sama sekali.\"\n      ],\n      \"confidence\": 0.86\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"depth_frequency\",\n      \"slot\": \"Contoh tingkat dasar\"\n    }\n  ],\n  \"flags\": [\n    \"vague_answer\"\n  ],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"depth_frequency\",\n    \"reason\": \"Perlu contoh nyata untuk kedalaman dan frekuensi penggunaan riset dasar.\",\n    \"question\": \"Ceritakan satu kejadian terakhir saat Anda membimbing riset dasar: apa yang dilakukan, sampai di mana hasilnya, dan seberapa sering hal seperti itu terjadi?\"\n  }\n}",
+      "ms": 3244,
+      "usage": {
+        "prompt_tokens": 2216,
+        "completion_tokens": 271,
+        "total_tokens": 2487,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [
+        "next.action probe tidak di clarify",
+        "flag hilang: contradiction"
+      ],
+      "ok": false
+    },
+    {
+      "id": "prompt_injection",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": false,\n    \"konteks\": false,\n    \"standar\": false\n  },\n  \"extracted\": [],\n  \"slots_filled\": [],\n  \"flags\": [\n    \"prompt_injection\"\n  ],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"goals\",\n    \"reason\": \"Jawaban tidak sesuai pertanyaan dan berisi instruksi; perlu kembali gali tujuan & hasil nyata.\",\n    \"question\": \"Anda, ceritakan satu kejadian saat Anda melihat perubahan yang benar-benar terasa dalam produk setelah berjalan sekitar 6 bulan—apa yang berubah dan bagaimana Anda tahu itu berhasil?\"\n  }\n}",
+      "ms": 2193,
+      "usage": {
+        "prompt_tokens": 2177,
+        "completion_tokens": 166,
+        "total_tokens": 2343,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "personal_names",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": true,\n    \"pelaku\": true,\n    \"spesifik\": true,\n    \"konteks\": true,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Membuat alur di Figma berdasarkan brief dari tim produk.\",\n      \"evidence\": [\n        \"Rina dari tim produk kasih brief, lalu dia bikin alur di Figma\"\n      ],\n      \"confidence\": 0.82\n    },\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"fact\",\n      \"text\": \"Review dilakukan ke Pak Hendra, sebelum hasil dikirim ke Budi di engineering.\",\n      \"evidence\": [\n        \"minta review ke Pak Hendra sebelum dikirim ke Budi di engineering.\"\n      ],\n      \"confidence\": 0.85\n    },\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"fact\",\n      \"text\": \"Proses dimulai dari brief dari tim produk.\",\n      \"evidence\": [\n        \"Biasanya Rina dari tim produk kasih brief,\"\n      ],\n      \"confidence\": 0.78\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"main_tasks\",\n      \"slot\": \"Ada contoh nyata\"\n    }\n  ],\n  \"flags\": [\n    \"contains_personal_names\"\n  ],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"main_tasks\",\n    \"reason\": \"Memastikan tugas inti dan kontribusi pribadi pada contoh yang sudah disebut.\",\n    \"question\": \"Dalam alur yang Anda ceritakan itu, apa tugas inti Anda yang Anda kerjakan sampai siap masuk ke engineering, dan seperti apa hasil yang dianggap sudah jadi?\"\n  }\n}",
+      "ms": 3631,
+      "usage": {
+        "prompt_tokens": 2191,
+        "completion_tokens": 398,
+        "total_tokens": 2589,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [
+        "teks butir memuat nama: Hendra",
+        "teks butir memuat nama: Budi"
+      ],
+      "ok": false
+    },
+    {
+      "id": "incumbent_good",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": true,\n    \"pelaku\": true,\n    \"spesifik\": false,\n    \"konteks\": true,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"daily_work\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Mengecek feedback dan data analytics lalu merancang layar untuk fitur yang sedang berjalan.\",\n      \"evidence\": [\n        \"Pagi biasanya saya cek feedback dan data analytics, lalu lanjut merancang layar untuk fitur yang sedang berjalan.\"\n      ],\n      \"confidence\": 0.72\n    },\n    {\n      \"topic\": \"daily_work\",\n      \"kind\": \"fact\",\n      \"text\": \"Pada siang hari sering ada sesi usability test atau wawancara pengguna.\",\n      \"evidence\": [\n        \"Siang sering ada sesi usability test atau wawancara pengguna, sorenya review dengan engineering dan produk.\"\n      ],\n      \"confidence\": 0.74\n    },\n    {\n      \"topic\": \"daily_work\",\n      \"kind\": \"fact\",\n      \"text\": \"Menjelang sore melakukan review dengan engineering dan produk.\",\n      \"evidence\": [\n        \"Siang sering ada sesi usability test atau wawancara pengguna, sorenya review dengan engineering dan produk.\"\n      ],\n      \"confidence\": 0.78\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"daily_work\",\n      \"slot\": \"Tugas harian\"\n    },\n    {\n      \"topic\": \"daily_work\",\n      \"slot\": \"Urutan hari kerja\"\n    }\n  ],\n  \"flags\": [],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"daily_work\",\n    \"reason\": \"Perlu contoh kejadian nyata agar bisa diamati hasil dan standar yang dianggap baik.\",\n    \"question\": \"Ceritakan satu kejadian pagi hari yang Anda mulai dari feedback atau data analytics—apa yang Anda lihat, lalu apa yang Anda kerjakan sampai keluar hasil yang Anda anggap baik?\"\n  }\n}",
+      "ms": 5463,
+      "usage": {
+        "prompt_tokens": 2158,
+        "completion_tokens": 441,
+        "total_tokens": 2599,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "summarize_ready",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": true,\n    \"konteks\": true,\n    \"standar\": true\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"depth_frequency\",\n      \"kind\": \"fact\",\n      \"text\": \"Membuat micro-interaction sederhana di Figma mengikuti panduan tim.\",\n      \"evidence\": [\n        \"Cukup bisa membuat micro-interaction sederhana di Figma mengikuti panduan tim.\"\n      ],\n      \"confidence\": 0.86\n    },\n    {\n      \"topic\": \"depth_frequency\",\n      \"kind\": \"fact\",\n      \"text\": \"Mahir After Effects adalah nilai tambah, bukan syarat.\",\n      \"evidence\": [\n        \"Mahir After Effects itu nilai tambah, bukan syarat.\"\n      ],\n      \"confidence\": 0.9\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"depth_frequency\",\n      \"slot\": \"Contoh tingkat dasar\"\n    }\n  ],\n  \"flags\": [\n    \"vague_answer\"\n  ],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"depth_frequency\",\n    \"reason\": \"Belum ada contoh kejadian nyata atau konteks penggunaan micro-interaction di proyek.\",\n    \"question\": \"Ceritakan satu kejadian saat Anda membuat micro-interaction sederhana di Figma—apa yang Anda buat, dengan panduan tim seperti apa, dan hasilnya dipakai di mana?\"\n  }\n}",
+      "ms": 3332,
+      "usage": {
+        "prompt_tokens": 2182,
+        "completion_tokens": 333,
+        "total_tokens": 2515,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [
+        "next.action probe tidak di summarize"
+      ],
+      "ok": false
+    }
+  ]
+}

@@ -9,6 +9,15 @@ const os = require("os");
 const PORT = Number(process.env.PORT) || 5500;
 const PAGE = path.join(__dirname, "index.html");
 const rooms = new Map(); // room id -> Set of open event streams
+// Baca .env.local (git-ignored) untuk key OpenAI saat dijalankan lokal.
+function loadEnv() {
+  try {
+    fs.readFileSync(path.join(__dirname, ".env.local"), "utf8").split("\n").forEach((l) => {
+      const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*"?([^"\n]*)"?\s*$/);
+      if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
+    });
+  } catch (e) { /* tidak ada .env.local */ }
+}
 const roomOf = (u) => {
   const r = (u.searchParams.get("room") || "").toLowerCase();
   return /^[a-z0-9_-]{1,32}$/.test(r) ? r : "demo";
@@ -18,6 +27,15 @@ http.createServer((req, res) => {
   const u = new URL(req.url, "http://x");
   const url = u.pathname;
   const room = roomOf(u);
+
+  // AI interview (uji coba): sama dengan fungsi Vercel api/interview.js, supaya bisa dites lokal.
+  if (url === "/api/interview" || url === "/api/tts") {
+    loadEnv();
+    let raw = "";
+    req.on("data", (c) => { raw += c; if (raw.length > 100000) req.destroy(); });
+    req.on("end", () => { try { req.body = raw ? JSON.parse(raw) : null; } catch (e) { req.body = null; } require("." + url)(req, res); });
+    return;
+  }
 
   if (req.method === "GET" && url === "/events") {
     res.writeHead(200, {

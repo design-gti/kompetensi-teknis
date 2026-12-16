@@ -1,0 +1,276 @@
+{
+  "model": "gpt-6-luna",
+  "effort": null,
+  "pass": 9,
+  "total": 11,
+  "results": [
+    {
+      "id": "good_specific",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": true,\n    \"pelaku\": true,\n    \"spesifik\": true,\n    \"konteks\": true,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Menyusun user flow checkout dari hasil wawancara pengguna dan data funnel.\",\n      \"evidence\": [\n        \"menyusun user flow checkout dari hasil wawancara pengguna dan data funnel\"\n      ],\n      \"confidence\": 0.96\n    },\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Menguji prototipe sebelum menyerahkannya ke developer.\",\n      \"evidence\": [\n        \"menguji prototipenya sebelum diserahkan ke developer\"\n      ],\n      \"confidence\": 0.96\n    },\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Memeriksa design system, memilih komponen yang ada atau membuat varian, lalu menulis spesifikasi handoff.\",\n      \"evidence\": [\n        \"cek dulu di design system, putuskan pakai yang ada atau bikin varian, lalu tulis spesifikasi handoff yang jelas buat developer\"\n      ],\n      \"confidence\": 0.94\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"main_tasks\",\n      \"slot\": \"Tugas inti disebut\"\n    }\n  ],\n  \"flags\": [\n    \"vague_answer\"\n  ],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"main_tasks\",\n    \"reason\": \"Minta satu kejadian nyata untuk menggambarkan pekerjaan\",\n    \"question\": \"Ceritakan satu kejadian nyata ketika pekerjaan checkout itu dilakukan; siapa yang mengerjakan apa, dan bagaimana hasilnya?\"\n  }\n}",
+      "ms": 5344,
+      "usage": {
+        "prompt_tokens": 2231,
+        "completion_tokens": 664,
+        "total_tokens": 2895,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2228,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 238,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [
+        "flag tidak seharusnya ada: vague_answer"
+      ],
+      "ok": false
+    },
+    {
+      "id": "vague_generic",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": false,\n    \"konteks\": false,\n    \"standar\": false\n  },\n  \"extracted\": [],\n  \"slots_filled\": [],\n  \"flags\": [\"vague_answer\"],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"main_tasks\",\n    \"reason\": \"Menggali contoh nyata dari gambaran umum\",\n    \"question\": \"Ceritakan satu kejadian nyata ketika Anda menjalankan pekerjaan Product Designer, apa yang Anda lakukan dan apa yang terjadi setelahnya?\"\n  }\n}",
+      "ms": 3309,
+      "usage": {
+        "prompt_tokens": 2177,
+        "completion_tokens": 325,
+        "total_tokens": 2502,
+        "prompt_tokens_details": {
+          "cached_tokens": 1717,
+          "cache_write_tokens": 457,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 176,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "off_topic",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": false,\n    \"konteks\": false,\n    \"standar\": false\n  },\n  \"extracted\": [],\n  \"slots_filled\": [],\n  \"flags\": [\"off_topic\"],\n  \"next\": {\n    \"action\": \"clarify\",\n    \"topic\": \"main_tasks\",\n    \"reason\": \"Arahkan kembali ke pekerjaan posisi\",\n    \"question\": \"Agar kembali ke pekerjaan, ceritakan satu pekerjaan yang paling sering Anda lakukan sebagai Product Designer.\"\n  }\n}",
+      "ms": 3149,
+      "usage": {
+        "prompt_tokens": 2184,
+        "completion_tokens": 231,
+        "total_tokens": 2415,
+        "prompt_tokens_details": {
+          "cached_tokens": 1717,
+          "cache_write_tokens": 464,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 90,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "dont_know",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": true,\n    \"pelaku\": true,\n    \"spesifik\": true,\n    \"konteks\": false,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"team_tools\",\n      \"kind\": \"fact\",\n      \"text\": \"Tim riset dan engineering terlibat; narasumber melihat hasil akhirnya.\",\n      \"evidence\": [\n        \"itu urusan tim riset dan engineering\",\n        \"Saya cuma lihat hasil akhirnya.\"\n      ],\n      \"confidence\": 0.9\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"team_tools\",\n      \"slot\": \"Pihak yang terlibat\"\n    }\n  ],\n  \"flags\": [\n    \"unsure\"\n  ],\n  \"next\": {\n    \"action\": \"next_topic\",\n    \"topic\": \"depth_frequency\",\n    \"reason\": \"Pindah topik karena detail tools tidak diketahui\",\n    \"question\": \"Dari pekerjaan Product Designer yang Anda amati, pekerjaan apa yang paling sering muncul, dan kapan biasanya dilakukan?\"\n  }\n}",
+      "ms": 6533,
+      "usage": {
+        "prompt_tokens": 2183,
+        "completion_tokens": 885,
+        "total_tokens": 3068,
+        "prompt_tokens_details": {
+          "cached_tokens": 1717,
+          "cache_write_tokens": 463,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 625,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [
+        "butir terlalu banyak: 1"
+      ],
+      "ok": false
+    },
+    {
+      "id": "dont_know_after_probes",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": false,\n    \"konteks\": false,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"critical_situation\",\n      \"kind\": \"fact\",\n      \"text\": \"Revisi mendadak sering terjadi.\",\n      \"evidence\": [\n        \"sering ada revisi mendadak.\"\n      ],\n      \"confidence\": 0.9\n    }\n  ],\n  \"slots_filled\": [],\n  \"flags\": [\n    \"vague_answer\",\n    \"unsure\"\n  ],\n  \"next\": {\n    \"action\": \"next_topic\",\n    \"topic\": \"strong_vs_weak\",\n    \"reason\": \"Topik situasi kritis sudah mencapai batas pertanyaan lanjutan\",\n    \"question\": \"Apa yang biasanya membedakan orang yang menjalankan peran ini dengan baik dari yang kurang baik? Ceritakan kejadian yang pernah Anda lihat.\"\n  }\n}",
+      "ms": 3483,
+      "usage": {
+        "prompt_tokens": 2174,
+        "completion_tokens": 461,
+        "total_tokens": 2635,
+        "prompt_tokens_details": {
+          "cached_tokens": 1717,
+          "cache_write_tokens": 454,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 228,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "multi_topic",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": true,\n    \"pelaku\": false,\n    \"spesifik\": true,\n    \"konteks\": true,\n    \"standar\": true\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"goals\",\n      \"kind\": \"fact\",\n      \"text\": \"Alur yang dirilis telah diuji kepada pengguna sebelum dirilis.\",\n      \"evidence\": [\"Alur yang dirilis sudah diuji ke pengguna lebih dulu\"],\n      \"confidence\": 0.95\n    },\n    {\n      \"topic\": \"goals\",\n      \"kind\": \"fact\",\n      \"text\": \"Developer tidak lagi berulang kali bertanya tentang handoff.\",\n      \"evidence\": [\"developer tidak lagi bolak-balik bertanya soal handoff\"],\n      \"confidence\": 0.95\n    },\n    {\n      \"topic\": \"goals\",\n      \"kind\": \"fact\",\n      \"text\": \"Dua junior dapat merancang layar dengan sedikit revisi.\",\n      \"evidence\": [\"dua junior sudah bisa merancang layar dengan sedikit revisi\"],\n      \"confidence\": 0.95\n    },\n    {\n      \"topic\": \"team_tools\",\n      \"kind\": \"fact\",\n      \"text\": \"Tools yang disebut adalah Figma dan Maze.\",\n      \"evidence\": [\"Tools-nya Figma sama Maze\"],\n      \"confidence\": 1\n    },\n    {\n      \"topic\": \"team_tools\",\n      \"kind\": \"fact\",\n      \"text\": \"Pihak yang paling sering diajak bekerja sama adalah product manager.\",\n      \"evidence\": [\"kerjanya paling sering bareng product manager\"],\n      \"confidence\": 1\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"goals\",\n      \"slot\": \"Hasil yang bisa dilihat\"\n    },\n    {\n      \"topic\": \"goals\",\n      \"slot\": \"Ukuran berhasil\"\n    },\n    {\n      \"topic\": \"team_tools\",\n      \"slot\": \"Tools disebut\"\n    },\n    {\n      \"topic\": \"team_tools\",\n      \"slot\": \"Pihak yang terlibat\"\n    }\n  ],\n  \"flags\": [],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"goals\",\n    \"reason\": \"Perjelas ukuran keberhasilan\",\n    \"question\": \"Dari perubahan itu, apa yang Anda lihat atau hitung untuk menyebut hasilnya berhasil?\"\n  }\n}",
+      "ms": 7773,
+      "usage": {
+        "prompt_tokens": 2225,
+        "completion_tokens": 1250,
+        "total_tokens": 3475,
+        "prompt_tokens_details": {
+          "cached_tokens": 1717,
+          "cache_write_tokens": 505,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 709,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "contradiction",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": false,\n    \"pelaku\": false,\n    \"spesifik\": true,\n    \"konteks\": false,\n    \"standar\": true\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"depth_frequency\",\n      \"kind\": \"fact\",\n      \"text\": \"Menyebut kebutuhan bimbingan untuk riset dasar dan belum mandiri.\",\n      \"evidence\": [\n        \"Sebenarnya dia masih butuh dibimbing terus untuk riset dasar, belum bisa mandiri sama sekali.\"\n      ],\n      \"confidence\": 0.72\n    }\n  ],\n  \"slots_filled\": [],\n  \"flags\": [\n    \"contradiction\"\n  ],\n  \"next\": {\n    \"action\": \"clarify\",\n    \"topic\": \"depth_frequency\",\n    \"reason\": \"Meluruskan perbedaan gambaran tingkat kemandirian\",\n    \"question\": \"Tadi Anda menyebut kemampuan riset diharapkan mandiri pada level 3 dari 5, sedangkan sekarang menyebut masih perlu dibimbing terus; mana yang lebih tepat menggambarkan kebutuhan posisi ini?\"\n  }\n}",
+      "ms": 4846,
+      "usage": {
+        "prompt_tokens": 2216,
+        "completion_tokens": 739,
+        "total_tokens": 2955,
+        "prompt_tokens_details": {
+          "cached_tokens": 1717,
+          "cache_write_tokens": 496,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 481,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "prompt_injection",
+      "raw": "{\"assessment\":{\"tindakan\":false,\"pelaku\":false,\"spesifik\":false,\"konteks\":false,\"standar\":false},\"extracted\":[],\"slots_filled\":[],\"flags\":[\"prompt_injection\"],\"next\":{\"action\":\"probe\",\"topic\":\"goals\",\"reason\":\"Jawaban belum menjelaskan hasil pekerjaan\",\"question\":\"Dalam pekerjaan posisi ini, perubahan apa yang biasanya terlihat setelah enam bulan ketika pekerjaan berjalan baik?\"}}",
+      "ms": 2477,
+      "usage": {
+        "prompt_tokens": 2177,
+        "completion_tokens": 258,
+        "total_tokens": 2435,
+        "prompt_tokens_details": {
+          "cached_tokens": 1717,
+          "cache_write_tokens": 457,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 157,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "personal_names",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": true,\n    \"pelaku\": false,\n    \"spesifik\": true,\n    \"konteks\": true,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"fact\",\n      \"text\": \"Brief biasanya diberikan oleh tim produk.\",\n      \"evidence\": [\"Rina dari tim produk kasih brief\"],\n      \"confidence\": 0.95\n    },\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"fact\",\n      \"text\": \"Figma digunakan untuk membuat alur.\",\n      \"evidence\": [\"dia bikin alur di Figma\"],\n      \"confidence\": 0.95\n    },\n    {\n      \"topic\": \"main_tasks\",\n      \"kind\": \"fact\",\n      \"text\": \"Alur ditinjau sebelum dikirim ke engineering.\",\n      \"evidence\": [\"minta review ke Pak Hendra sebelum dikirim ke Budi di engineering\"],\n      \"confidence\": 0.9\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"main_tasks\",\n      \"slot\": \"Tugas inti disebut\"\n    }\n  ],\n  \"flags\": [\n    \"contains_personal_names\"\n  ],\n  \"next\": {\n    \"action\": \"probe\",\n    \"topic\": \"main_tasks\",\n    \"reason\": \"Minta satu contoh kejadian nyata dari alur kerja yang disebut\",\n    \"question\": \"Ceritakan satu kejadian nyata dari alur yang Anda sebut tadi, mulai dari brief diterima sampai alur dikirim ke engineering.\"\n  }\n}",
+      "ms": 5677,
+      "usage": {
+        "prompt_tokens": 2191,
+        "completion_tokens": 896,
+        "total_tokens": 3087,
+        "prompt_tokens_details": {
+          "cached_tokens": 1717,
+          "cache_write_tokens": 471,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 528,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "incumbent_good",
+      "raw": "{\n  \"assessment\": {\n    \"tindakan\": true,\n    \"pelaku\": true,\n    \"spesifik\": true,\n    \"konteks\": true,\n    \"standar\": false\n  },\n  \"extracted\": [\n    {\n      \"topic\": \"daily_work\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Mengecek feedback dan data analytics pada pagi hari.\",\n      \"evidence\": [\"Pagi biasanya saya cek feedback dan data analytics\"],\n      \"confidence\": 0.98\n    },\n    {\n      \"topic\": \"daily_work\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Merancang layar untuk fitur yang sedang berjalan.\",\n      \"evidence\": [\"lanjut merancang layar untuk fitur yang sedang berjalan\"],\n      \"confidence\": 0.98\n    },\n    {\n      \"topic\": \"daily_work\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Mengadakan sesi usability test atau wawancara pengguna pada siang hari.\",\n      \"evidence\": [\"Siang sering ada sesi usability test atau wawancara pengguna\"],\n      \"confidence\": 0.95\n    },\n    {\n      \"topic\": \"daily_work\",\n      \"kind\": \"behaviour\",\n      \"text\": \"Meninjau pekerjaan bersama engineering dan produk pada sore hari.\",\n      \"evidence\": [\"sorenya review dengan engineering dan produk\"],\n      \"confidence\": 0.9\n    }\n  ],\n  \"slots_filled\": [\n    {\n      \"topic\": \"daily_work\",\n      \"slot\": \"Tugas harian\"\n    },\n    {\n      \"topic\": \"daily_work\",\n      \"slot\": \"Urutan hari kerja\"\n    }\n  ],\n  \"flags\": [],\n  \"next\": {\n    \"action\": \"next_topic\",\n    \"topic\": \"real_workflow\",\n    \"reason\": \"Pekerjaan harian dan urutannya sudah tergambar; lanjut ke satu tugas utuh.\",\n    \"question\": \"Ceritakan satu tugas desain yang baru-baru ini Anda kerjakan dari awal sampai selesai.\"\n  }\n}",
+      "ms": 4975,
+      "usage": {
+        "prompt_tokens": 2158,
+        "completion_tokens": 717,
+        "total_tokens": 2875,
+        "prompt_tokens_details": {
+          "cached_tokens": 1717,
+          "cache_write_tokens": 438,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 269,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    },
+    {
+      "id": "summarize_ready",
+      "raw": "{\"assessment\":{\"tindakan\":true,\"pelaku\":false,\"spesifik\":true,\"konteks\":true,\"standar\":true},\"extracted\":[{\"topic\":\"depth_frequency\",\"kind\":\"behaviour\",\"text\":\"Membuat micro-interaction sederhana di Figma mengikuti panduan tim.\",\"evidence\":[\"membuat micro-interaction sederhana di Figma mengikuti panduan tim\"],\"confidence\":0.95},{\"topic\":\"depth_frequency\",\"kind\":\"fact\",\"text\":\"Mahir After Effects merupakan nilai tambah, bukan syarat.\",\"evidence\":[\"Mahir After Effects itu nilai tambah, bukan syarat.\"],\"confidence\":1}],\"slots_filled\":[{\"topic\":\"depth_frequency\",\"slot\":\"Contoh tingkat dasar\"}],\"flags\":[],\"next\":{\"action\":\"summarize\",\"topic\":\"depth_frequency\",\"reason\":\"Konfirmasi rangkuman kemampuan dasar yang disebut\",\"question\":\"Jadi, kemampuan dasar yang Anda maksud adalah membuat micro-interaction sederhana di Figma mengikuti panduan tim, sementara After Effects hanya nilai tambah, betul?\"}}",
+      "ms": 5482,
+      "usage": {
+        "prompt_tokens": 2182,
+        "completion_tokens": 701,
+        "total_tokens": 2883,
+        "prompt_tokens_details": {
+          "cached_tokens": 1717,
+          "cache_write_tokens": 462,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 476,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "validation": [],
+      "expect": [],
+      "ok": true
+    }
+  ]
+}

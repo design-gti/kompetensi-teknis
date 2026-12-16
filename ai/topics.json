@@ -1,0 +1,33 @@
+{
+  "sme": {
+    "label": "SME / manager: bercerita tentang posisi dan harapan",
+    "topics": [
+      { "id": "main_tasks", "name": "Tugas utama", "slots": ["Tugas inti disebut", "Ada contoh nyata", "Dikonfirmasi"] },
+      { "id": "goals", "name": "Tujuan & hasil", "slots": ["Hasil yang bisa dilihat", "Ukuran berhasil", "Dikonfirmasi"] },
+      { "id": "critical_situation", "name": "Situasi kritis", "slots": ["Kejadian nyata (STAR)", "Aksi penentu", "Konsekuensi jika gagal", "Isyarat pemicu"] },
+      { "id": "strong_vs_weak", "name": "Performer kuat vs lemah", "slots": ["Perilaku si kuat", "Perilaku si lemah", "Pembeda"] },
+      { "id": "team_tools", "name": "Konteks tim & tools", "slots": ["Tools disebut", "Pihak yang terlibat", "Standar tim"] },
+      { "id": "depth_frequency", "name": "Kedalaman & frekuensi", "slots": ["Level diharapkan", "Frekuensi pakai", "Contoh tingkat dasar"] }
+    ],
+    "sufficiency": { "min_full_topics": 3, "min_behaviours": 10, "mandatory_full": ["critical_situation", "strong_vs_weak"], "needs_confirmed_summary": true }
+  },
+  "incumbent": {
+    "label": "Incumbent: menceritakan pekerjaan aktual (tanpa menanyakan level yang diharapkan)",
+    "topics": [
+      { "id": "daily_work", "name": "Pekerjaan harian", "slots": ["Tugas harian", "Urutan hari kerja"] },
+      { "id": "real_workflow", "name": "Alur kerja nyata", "slots": ["Satu tugas utuh", "Urutan langkah", "Dikonfirmasi"] },
+      { "id": "daily_challenges", "name": "Tantangan sehari-hari", "slots": ["Kejadian nyata", "Tindakan sendiri", "Hasilnya"] },
+      { "id": "tools_collab", "name": "Tools & kolaborasi", "slots": ["Tools", "Pihak kolaborasi"] },
+      { "id": "hard_to_learn", "name": "Yang sulit dipelajari", "slots": ["Hal yang sulit", "Cara menguasainya"] },
+      { "id": "frequency_load", "name": "Frekuensi & beban", "slots": ["Frekuensi tugas utama", "Beban puncak", "Durasi per tugas"] }
+    ],
+    "sufficiency": { "min_full_topics": 3, "min_behaviours": 6, "mandatory_full": ["real_workflow", "hard_to_learn", "frequency_load"], "needs_confirmed_summary": true }
+  },
+  "elements": {
+    "tindakan": "Ada tindakan yang teramati (kata kerja konkret), bukan sifat atau niat.",
+    "pelaku": "Jelas siapa yang melakukan: orang pada posisi ini, bukan 'tim' atau 'kami' yang kabur.",
+    "spesifik": "Ada objek, contoh, atau angka yang konkret, bukan generalisasi.",
+    "konteks": "Jelas kapan, dalam situasi apa, atau dengan apa tindakan itu dilakukan.",
+    "standar": "Ada ukuran baik, cukup, atau gagal, atau hasil yang diharapkan."
+  }
+}
