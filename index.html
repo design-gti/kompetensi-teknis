@@ -1594,7 +1594,25 @@ body.rt-rng,body.rt-rng *{user-select:none!important;cursor:cell!important}
 .rt-in{display:flex;gap:6px}.rt-in .input{flex:1;min-width:0}.rt-in .btn{flex:none}
 .rt-typ{display:flex;gap:4px;padding:6px 2px}.rt-typ i{width:6px;height:6px;border-radius:50%;background:var(--n5);animation:rt-ty 1s infinite}.rt-typ i:nth-child(2){animation-delay:.15s}.rt-typ i:nth-child(3){animation-delay:.3s}
 @keyframes rt-ty{50%{opacity:.25}}
-body.rt-agon .wf-float{right:400px}
+/* the table ends above the floating buttons and grows as the page scrolls; the agent is docked to the screen edge, always full height */
+@media (min-width:901px){
+.rt-slot{min-height:calc(100vh - 148px)}
+.rt-wrap:not(.fs){display:flex;flex-direction:column;height:var(--rth,calc(100vh - 148px));min-height:260px}
+.rt-wrap .rt-bar{flex:none}
+.rt-wrap .rt-body{flex:1}
+.rt-wrap .rt-scroll,.rt-wrap .rt-ag{height:auto;min-height:0}
+.rt-ag{container-type:size}
+.rt-wrap:not(.fs) .rt-ag{position:fixed;top:52px;right:0;bottom:0;z-index:14;box-shadow:-6px 0 20px rgba(2,23,39,.06)}
+body.rt-agon:not(.rt-fs) .page{padding-right:390px}
+body.rt-agon .wf-float{right:394px}
+}
+@container (max-height:520px){
+.rt-ag header{padding:8px 14px}
+.rt-ag footer{padding:8px 14px 10px}
+.rt-ag .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.rt-ag .chips .chip{flex:none}
+.rt-ag .d7-cxs{max-height:60px}
+}
 @media (max-width:900px){.rt-ag,.rt-wrap.fs .rt-ag{position:fixed;left:0;right:0;bottom:0;z-index:60;width:auto;height:62vh;border-left:0;border-top:1px solid var(--n3);border-radius:16px 16px 0 0;box-shadow:0 -12px 32px rgba(2,23,39,.18)}body.rt-agon .wf-float{display:none}}
 @media (prefers-reduced-motion:reduce){.rt-tx.flash,.rt-typ i{animation:none}}
 .rt-mbtn .i{width:14px;height:14px}
@@ -4505,6 +4523,12 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
     var A = rtA(); if (A.busy) return; A.open = true; A.draft = ""; A.chat.push({ r: "u", t: text, c: A.ctx.map(function (c) { return rtWhere(c.k); }) }); A.busy = true; rtTbHide(); render(true); rtDown();
     setTimeout(function () { var a = rtAgent(m, arg); A.busy = false; A.chat.push({ r: "a", t: a.h, props: a.P }); if (ui.cur === "s22" && !ui.prev) { var el = document.getElementById("rtain"), f = document.activeElement === el; if (document.activeElement && document.activeElement.classList.contains("rt-ed")) { rtLater(); return; } render(true); rtDown(); if (f) document.getElementById("rtain").focus(); } }, 550);
   }
+  function rtFit() {
+    var s = document.querySelector(".rt-slot"); if (!s) return;
+    var gap = document.querySelector(".wf-float") && ui.mode !== "present" ? 84 : 16;
+    s.style.setProperty("--rth", Math.max(260, Math.round(innerHeight - gap - Math.max(64, s.getBoundingClientRect().top))) + "px");
+  }
+  window.addEventListener("scroll", rtFit, { passive: true }); window.addEventListener("resize", rtFit);
   function rtDown() { var t = document.querySelector(".rt-ag .thread"), u = t && t.querySelectorAll(".msg-u"); if (t) t.scrollTop = u.length ? u[u.length - 1].offsetTop - t.offsetTop - 12 : 0; }
   /* find the proposal's text again: rows may have moved since the agent answered */
   function rtFind(k, from) { if (rtGet(k) === from) return k; var p = rtP(k), q = sk(p.id); if (p.t !== "K" || !q) return null; for (var j = 0; j < q.kb.length; j++) if (rtGet("K:" + p.id + ":" + j) === from) return "K:" + p.id + ":" + j; return null; }
@@ -4610,7 +4634,7 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
     else if (a === "rt-tb") {
       var tg = A.tg.slice(); if (!tg.length) return; if (document.activeElement && document.activeElement.classList.contains("rt-ed")) document.activeElement.blur();
       if (m === "del") { var ks = tg.map(function (x) { return x.k; }).sort(function (x, y) { return rtP(y).j - rtP(x).j; }); var cnt = {}; ks.forEach(function (x) { var i = rtP(x).id; cnt[i] = (cnt[i] || 0) + 1; }); if (Object.keys(cnt).some(function (i) { return sk(i).kb.length <= cnt[i]; })) { toast("Sisakan minimal satu key behaviour per aspek."); return; } rtSnap(); ks.forEach(function (x) { rtDel(rtP(x).id, rtP(x).j); }); rtTbHide(); render(true); toast(ks.length + " KB dihapus. Ctrl+Z untuk membatalkan."); return; }
-      if (m === "ask" || m === "add") { if (m === "ask") A.ctx = []; rtCtx(tg); A.open = true; rtTbHide(); getSelection().removeAllRanges(); render(true); rtDown(); var n = document.getElementById("rtain"); if (m === "ask" && n) n.focus(); return; }
+      if (m === "ask" || m === "add") { if (m === "ask") A.ctx = []; rtCtx(tg); A.open = true; rtTbHide(); getSelection().removeAllRanges(); render(true); rtDown(); var n = document.getElementById("rtain"); if (m === "ask" && n) n.focus({ preventScroll: true }); return; }
       A.ctx = []; rtCtx(tg); getSelection().removeAllRanges(); rtSay(RTSAY[m], m);
     }
   }
@@ -4724,11 +4748,11 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
   function rtView() {
     var ks = aspOrder(), lj = libJob(), allOpen = ks.every(function (k) { return ui.rto && ui.rto[k.id]; });
     var fsOn = !!ui.rtfs, n = SK.length, dec = SK.filter(function (k) { return k.hr !== "pending"; }).length;
-    return '<div class="rt-wrap' + (fsOn ? " fs" : "") + '"><div class="rt-bar">' + (fsOn ? '<span class="row" style="gap:10px;flex-wrap:wrap"><b class="t" style="font-size:14px;color:var(--n9)">Review hasil intake · Product Designer</b><span class="badge ' + (dec === n ? "success" : "outline") + '">' + dec + " dari " + n + " diputuskan</span></span>" : '<span class="sub">' + I("info", "sm") + " Klik " + I("chevron-right", "sm") + " untuk key &amp; core behaviour. Klik teks untuk mengedit, blok teks atau seret beberapa sel untuk tanya agen.</span>") +
+    return '<div class="rt-slot"><div class="rt-wrap' + (fsOn ? " fs" : "") + '"><div class="rt-bar">' + (fsOn ? '<span class="row" style="gap:10px;flex-wrap:wrap"><b class="t" style="font-size:14px;color:var(--n9)">Review hasil intake · Product Designer</b><span class="badge ' + (dec === n ? "success" : "outline") + '">' + dec + " dari " + n + " diputuskan</span></span>" : '<span class="sub">' + I("info", "sm") + " Klik " + I("chevron-right", "sm") + " untuk key &amp; core behaviour. Klik teks untuk mengedit, blok teks atau seret beberapa sel untuk tanya agen.</span>") +
       '<span class="row" style="gap:6px">' + (fsOn && dec < n && !ui.pub.spec ? '<button type="button" class="btn outline sm" data-act="ai-all" title="Setujui semua aspek yang belum diputuskan. Gabung atau terpisah mengikuti pilihan saat ini (default terpisah).">' + I("check-circle", "sm") + "Setujui semua aspek</button>" : "") + '<button type="button" class="icon-btn rt-ur" data-act="rt-undo" aria-label="Batalkan perubahan" title="Batalkan (Ctrl+Z)"' + (rtA().undo.length ? "" : " disabled") + ">" + IC_UNDO + '</button><button type="button" class="icon-btn rt-ur fl" data-act="rt-redo" aria-label="Ulangi perubahan" title="Ulangi (Ctrl+Y)"' + (rtA().redo.length ? "" : " disabled") + ">" + IC_UNDO + '</button><button type="button" class="btn ' + (rtA().open ? "primary" : "outline") + ' sm" data-act="rt-ag" aria-pressed="' + rtA().open + '">' + I("sparkles", "sm") + 'Agen</button><button type="button" class="btn gray sm" data-act="rt-all">' + I(allOpen ? "chevron-up" : "chevron-down", "sm") + (allOpen ? "Tutup semua" : "Buka semua") + '</button><button type="button" class="btn gray sm" data-x="csv">' + I("download", "sm") + 'Unduh .xlsx</button><button type="button" class="btn ' + (fsOn ? "primary" : "outline") + ' sm" data-act="rt-fs" title="' + (fsOn ? "Keluar dari layar penuh (Esc)" : "Tampilkan tabel selayar penuh") + '">' + I(fsOn ? "collapse" : "expand", "sm") + (fsOn ? "Keluar layar penuh" : "Layar penuh") + "</button></span></div>" +
       '<div class="rt-body"><div class="rt-scroll"><table class="rt"><colgroup><col style="width:34px"><col style="width:40px"><col style="min-width:260px">' + (libOn() ? '<col style="width:250px">' : "") + '<col style="width:104px"><col style="width:120px"><col style="width:140px"><col style="width:176px"><col style="width:130px"><col style="width:48px"><col style="width:180px"></colgroup>' +
       "<thead><tr><th></th><th>#</th><th>" + (libOn() ? "Aspek · hasil intake</th><th class=\"rt-lh\">" + tip(G.lib, I("layers", "sm") + " Aspek di library" + I("info", "sm"), "tip-start tip-below") : "Aspek") + "</th><th>Kategori</th><th>Status library</th><th>" + tip(G.std, "Level target" + I("info", "sm"), "tip-start tip-below") + "</th><th>" + tip(G.used, "Frekuensi" + I("info", "sm"), "tip-start tip-below") + "</th><th>" + tip("Orang yang menyebut aspek ini dan level yang mereka pilih.", "Disebut oleh · level" + I("info", "sm"), "tip-start tip-below") + "</th><th>" + tip("Jumlah key behaviour di semua level: dari intake dan contoh AI.", "KB" + I("info", "sm"), "tip-end tip-below") + "</th><th>Keputusan</th></tr></thead><tbody>" +
-      ks.map(rtRow).join("") + lj.map(function (x, j) { return rtLjRow(x, ks.length + j); }).join("") + "</tbody></table></div>" + rtAgH() + "</div></div>";
+      ks.map(rtRow).join("") + lj.map(function (x, j) { return rtLjRow(x, ks.length + j); }).join("") + "</tbody></table></div>" + rtAgH() + "</div></div></div>";
   }
   function rvProg() {
     var n = SK.length, d = SK.filter(function (k) { return k.hr !== "pending"; }).length;
@@ -5773,7 +5797,7 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
     document.body.classList.toggle("rt-fs", tbl && !!ui.rtfs); document.body.classList.toggle("rt-agon", tbl && rtA().open); if (document.getElementById("rttb") && (!tbl || !rtTb().hidden)) rtTbHide();
     rs = document.querySelector(".rt-scroll"); if (rs && rsp) { rs.scrollTop = rsp[0]; rs.scrollLeft = rsp[1]; }
     if (pres) { $bar.innerHTML = ""; pcap(); } else { bar(); $pcap.innerHTML = ""; }
-    window.scrollTo(0, keep ? y : 0);
+    window.scrollTo(0, keep ? y : 0); rtFit();
     var seatEl = document.querySelector(".seat");
     if (seatEl) { seatEl.classList.add("seat-np"); seatSync(); void seatEl.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { seatEl.classList.remove("seat-np"); }); }); }
     var sc = scr(ui.cur);
