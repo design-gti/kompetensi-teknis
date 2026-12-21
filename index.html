@@ -1493,7 +1493,7 @@ body.rt-lock{overflow:hidden}
 .rl-as.miss .rl-ah{border-bottom-color:var(--er5)}
 .rl-lk{border:0;background:none;padding:0;font:inherit;color:var(--p5);cursor:pointer;text-decoration:underline}
 .rl-info{padding:8px 0 10px;border-bottom:1px solid var(--n2)}.rl-info .rl-m{font-size:12.5px;margin:0;min-height:26px}.rl-info .rl-m b{color:inherit}
-.rl-ma{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 6px;opacity:0}.rl-it:hover .rl-ma,.rl-it.rl-cur .rl-ma,.rl-it.sel .rl-ma,.rl-ah:hover~.rl-info .rl-ma,.rl-info:hover .rl-ma,.rl-ma:focus-within{opacity:1}@media (hover:none){.rl-ma{opacity:1}}
+.rl-ma{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 6px;opacity:0}.rl-it:hover .rl-ma,.rl-it.rl-cur .rl-ma,.rl-it.sel .rl-ma,.rl-ah:hover~.rl-info .rl-ma,.rl-info:hover .rl-ma,.rl-ma:focus-within,.rl-info .rl-ma{opacity:1}@media (hover:none){.rl-ma{opacity:1}}
 .rl-mb{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--p5);font:600 12px/1 var(--f-title);white-space:nowrap;cursor:pointer}.rl-mb:hover{background:var(--p1,var(--n2))}.rl-mb[data-v="new"]{color:var(--n7)}.rl-mb .i{width:14px;height:14px}.rl-ma .mw{margin:0}
 .rl-m .rl-lk{color:inherit;text-decoration-color:var(--n4)}.rl-it:hover .rl-m .rl-lk,.rl-info:hover .rl-lk,.rl-m .rl-lk:focus-visible{color:var(--p5);text-decoration-color:currentColor}
 /* narrow: only the tapped row shows its actions */
@@ -2602,7 +2602,7 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
   SK.forEach(function (k) { k.recLevel = k.level; k.recScale = k.scale; k.lv = LV[k.id].map(function (t) { return t || k.high; }); k.mgr = "pending"; k.hr = "pending"; k.mgrNote = null; });
   var EV = { strong: ["Strong", "success"], mod: ["Moderate", "orange"], weak: ["Weak", "weak"] };
   var EXTRA = {
-    a1: { ev: "strong", evWhy: "Satu kejadian konkret diceritakan, lengkap dengan dampaknya.", match: null, link: "new" },
+    a1: { ev: "strong", evWhy: "Satu kejadian konkret diceritakan, lengkap dengan dampaknya.", match: { name: "Desain Berbasis Riset Pengguna", def: "Memakai temuan riset pengguna untuk menyusun dan menguji solusi desain.", used: 3, conf: 90 }, link: "linked" },
     a2: { ev: "weak", evWhy: "Disebut sekali, dalam satu kalimat, tanpa contoh.", match: { name: "Prototyping Interaksi", def: "Membuat prototipe interaksi untuk menguji dan menjelaskan perilaku antarmuka.", used: 4, conf: 95 }, link: "linked" },
     a3: { ev: "mod", evWhy: "Level naik dari 2 ke 3 dibanding spec sebelumnya; behaviour-nya sama dengan library.", match: { name: "Konsistensi Antarmuka", def: "Menjaga tampilan dan perilaku antarmuka tetap seragam dengan memakai komponen dan standar bersama.", used: 3, conf: 88 }, link: "linked" },
     a4: { ev: "mod", evWhy: "Level sama dengan spec sebelumnya; ada behaviour baru dari intake.", match: { name: "Pembimbingan Rekan Kerja", def: "Membantu rekan kerja berkembang lewat arahan, contoh, dan umpan balik yang rutin.", used: 5, conf: 92 }, link: "linked" }
@@ -4193,7 +4193,7 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
     return t.length ? '<span class="badge success">' + I("check-circle", "sm") + "Library diupload: " + t.map(function (x) { return u.done[x] + " " + LIBUP[x].label; }).join(" · ") + "</span>" : "";
   }
   var PEOPLE = [{ n: "Iqbal", r: "Manager · SME" }, { n: "Rina", r: "SME" }, { n: "Doni", r: "Incumbent" }];
-  var INT = { a1: { lv: { Iqbal: 3, Rina: 3 } }, a2: { prev: 1, lv: { Rina: 1, Doni: 1 } }, a3: { prev: 2, lv: { Iqbal: 3, Rina: 3, Doni: 2 } }, a4: { prev: 3, lv: { Iqbal: 3, Doni: 3 } } };
+  var INT = { a1: { prev: 3, lv: { Iqbal: 3, Rina: 3 } }, a2: { prev: 1, lv: { Rina: 1, Doni: 1 } }, a3: { prev: 2, lv: { Iqbal: 3, Rina: 3, Doni: 2 } }, a4: { prev: 3, lv: { Iqbal: 3, Doni: 3 } } };
   (function () { var X = { a2: [["Rina"], ["Rina", "Doni"], ["Doni"]], a3: [["Iqbal", "Rina"], ["Iqbal"], ["Doni"]], a4: [["Iqbal"], ["Iqbal", "Doni"], ["Doni"]] }; SK.forEach(function (k) { if (X[k.id]) k.kbs = X[k.id]; }); })();
   /* Library matches (prototype data, shown only after a library is uploaded) */
   var CBM = {
@@ -4214,7 +4214,7 @@ body.seat-dragging,body.seat-dragging *{cursor:grabbing!important;user-select:no
   };
   /* where the library aspects live in other jobs: [job, level, [[core behaviour, key behaviour], ...]]. "r" is an aspect this job does not have */
   var XJ = {
-    r: [["UX Researcher", 4, [["Menguji solusi ke pengguna sebelum diterapkan", "Menjalankan usability test dan melaporkan temuannya ke tim produk"], ["Menyusun solusi berdasarkan temuan riset", "Menyusun user flow dari hasil riset pengguna"]]],
+    a1: [["UX Researcher", 4, [["Menguji solusi ke pengguna sebelum diterapkan", "Menjalankan usability test dan melaporkan temuannya ke tim produk"], ["Menyusun solusi berdasarkan temuan riset", "Menyusun user flow dari hasil riset pengguna"]]],
       ["UX Writer", 2, [["Menguji solusi ke pengguna sebelum diterapkan", "Menguji pilihan kata pada tombol dan pesan error ke pengguna"]]],
       ["Product Manager", 2, [["Menyusun solusi berdasarkan temuan riset", "Menulis kebutuhan fitur dari temuan wawancara pengguna"]]]],
     a2: [["Motion Designer", 4, [["Membuat contoh solusi mengikuti panduan", "Membuat animasi transisi antar layar sesuai panduan gerak"], ["Memastikan hasil akhir sesuai rancangan", "Memeriksa durasi dan easing animasi di aplikasi sebelum rilis"]]],
