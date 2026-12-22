@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "required": [
+    "standard_level",
+    "level_confidence",
+    "level_reason",
+    "evidence_specific",
+    "level_texts",
+    "low_anchor",
+    "high_anchor",
+    "behaviours"
+  ],
+  "properties": {
+    "standard_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "level_confidence": {
+      "enum": [
+        "high",
+        "low"
+      ]
+    },
+    "level_reason": {
+      "type": "string"
+    },
+    "level_texts": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "string"
+      }
+    },
+    "low_anchor": {
+      "type": "string"
+    },
+    "high_anchor": {
+      "type": "string"
+    },
+    "behaviours": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "level",
+          "text",
+          "core",
+          "context",
+          "evidence_ids"
+        ],
+        "properties": {
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "text": {
+            "type": "string"
+          },
+          "core": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "evidence_specific": {
+      "type": "boolean"
+    }
+  }
+}

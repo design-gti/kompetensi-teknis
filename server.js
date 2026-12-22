@@ -29,7 +29,7 @@ http.createServer((req, res) => {
   const room = roomOf(u);
 
   // AI interview (uji coba): sama dengan fungsi Vercel api/interview.js, supaya bisa dites lokal.
-  if (url === "/api/interview" || url === "/api/tts") {
+  if (url === "/api/interview" || url === "/api/tts" || url === "/api/draft") {
     loadEnv();
     let raw = "";
     req.on("data", (c) => { raw += c; if (raw.length > 100000) req.destroy(); });

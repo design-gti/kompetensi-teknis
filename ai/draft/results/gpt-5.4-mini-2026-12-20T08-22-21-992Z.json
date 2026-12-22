@@ -1,0 +1,1537 @@
+[
+ {
+  "id": "rich",
+  "errs": [
+   "aspek 8 > 6",
+   "ada aspek gagal disusun"
+  ],
+  "draft": {
+   "aspects": [
+    {
+     "id": "d1",
+     "name": "Perancangan Alur Checkout",
+     "def": "Menyusun alur checkout berdasarkan hasil riset pengguna dan data perilaku untuk memastikan proses transaksi dapat dipahami dan diselesaikan dengan baik.",
+     "cluster": "Teknikal",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "main",
+     "evIds": [
+      "e1",
+      "e2",
+      "e12"
+     ],
+     "link": "new",
+     "flags": [],
+     "level": 4,
+     "scale": 5,
+     "levelReason": "Posisi ini diharapkan mampu menyusun alur checkout dari riset dan data, menemukan titik putus, serta melakukan validasi secara rutin dalam siklus sprint dua mingguan.",
+     "levelConf": "high",
+     "levelTexts": [
+      "Membantu menyusun alur checkout dasar dengan arahan detail dari hasil riset yang sudah disiapkan.",
+      "Menerapkan pola checkout standar menggunakan temuan riset dan data perilaku yang tersedia.",
+      "Menyusun alur checkout sendiri untuk kasus umum berdasarkan wawancara pengguna dan data funnel.",
+      "Menganalisis titik putus checkout dari data dan sesi, lalu membimbing perbaikan alur bersama tim.",
+      "Menetapkan standar perancangan checkout berbasis riset dan data untuk dipakai lintas tim dan produk."
+     ],
+     "low": "Membantu mengubah masukan riset menjadi bagian alur checkout dengan arahan detail.",
+     "high": "Menyusun user flow checkout dari wawancara pengguna dan data funnel untuk kasus transaksi umum.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Membantu merapikan bagian alur checkout berdasarkan arahan detail dari desainer lain.",
+        "core": "Membantu alur checkout dasar.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Menerapkan pola checkout standar dengan arahan sesekali saat menggunakan hasil riset yang tersedia.",
+        "core": "Menerapkan alur checkout standar.",
+        "ctx": "hasil riset",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Menyusun alur checkout untuk kasus umum dengan mempertimbangkan wawancara pengguna dan data perilaku.",
+        "core": "Menyusun alur checkout mandiri untuk kasus umum.",
+        "ctx": "wawancara pengguna, data perilaku",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "4": [
+       {
+        "t": "Menganalisis titik putus checkout dari data funnel dan rekaman sesi untuk membimbing perbaikan alur.",
+        "core": "Mengidentifikasi hambatan checkout dari data perilaku pengguna.",
+        "ctx": "data funnel, rekaman sesi",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "kalau pengguna berhenti di tengah checkout, dia harus bisa cari tahu di mana putusnya dari data funnel dan rekaman sesi",
+        "evIds": [
+         "e2"
+        ]
+       },
+       {
+        "t": "Menyusun user flow checkout berdasarkan wawancara pengguna dan data funnel untuk memastikan alur dapat diselesaikan.",
+        "core": "Menyusun alur checkout dari riset dan data.",
+        "ctx": "user flow, wawancara pengguna, data funnel",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "terbiasa menyusun user flow checkout dari hasil wawancara pengguna dan data funnel",
+        "evIds": [
+         "e1"
+        ]
+       },
+       {
+        "t": "Melakukan validasi alur checkout secara rutin dalam siklus sprint dua mingguan saat ada riset atau pengujian.",
+        "core": "Memvalidasi alur checkout secara berkala.",
+        "ctx": "sprint dua mingguan, riset, validasi",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "hampir tiap sprint dua mingguan ada riset atau validasi",
+        "evIds": [
+         "e12"
+        ]
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan praktik perancangan checkout berbasis riset dan data yang dipakai lintas tim dan produk.",
+        "core": "Menetapkan standar perancangan checkout.",
+        "ctx": "lintas tim, produk",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "mod",
+     "evWhy": "2 butir behaviour dari 1 topik interview.",
+     "src": [
+      "Iqbal"
+     ]
+    },
+    {
+     "id": "d2",
+     "name": "Validasi Prototipe ke Pengguna",
+     "def": "Menguji dan memvalidasi prototipe atau alur ke pengguna sebelum masuk ke tahap development agar masalah desain tidak terlambat ditemukan.",
+     "cluster": "Teknikal",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "main",
+     "evIds": [
+      "e3",
+      "e4",
+      "e5",
+      "e12"
+     ],
+     "link": "new",
+     "flags": [
+      "Level dan behaviour belum bisa disusun. Coba buat ulang draf."
+     ],
+     "failed": true
+    },
+    {
+     "id": "d3",
+     "name": "Pengelolaan Komponen Design System",
+     "def": "Menilai ketersediaan komponen dan token design system, lalu memutuskan memakai yang ada atau membuat varian baru beserta alasannya.",
+     "cluster": "Teknikal",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "mid",
+     "evIds": [
+      "e6",
+      "e7",
+      "e16",
+      "e17"
+     ],
+     "link": "new",
+     "flags": [],
+     "level": 3,
+     "scale": 5,
+     "levelReason": "Posisi ini perlu mampu menilai komponen dan token design system secara mandiri lalu memutuskan memakai komponen yang ada atau membuat varian baru dengan alasan yang jelas.",
+     "levelConf": "high",
+     "levelTexts": [
+      "Mengecek komponen dan token design system hanya setelah diarahkan saat mulai mendesain.",
+      "Mengecek komponen dan token yang tersedia sebelum mendesain dan mengikuti arahan saat memilih komponen.",
+      "Menilai komponen dan token secara mandiri lalu memutuskan memakai yang ada atau membuat varian baru beserta alasannya.",
+      "Menentukan kapan variasi layak menjadi komponen baru dan menjelaskan pertimbangannya kepada tim.",
+      "Menetapkan aturan pemakaian dan pembentukan komponen baru di design system untuk dipakai lintas tim."
+     ],
+     "low": "Mengecek komponen dan token hanya setelah diberi arahan saat mulai mendesain.",
+     "high": "Menilai komponen dan token secara mandiri lalu memutuskan memakai yang ada atau membuat varian baru beserta alasannya.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Mengenali komponen design system hanya setelah diberi arahan rinci.",
+        "core": "Mengenali komponen yang tersedia dengan bimbingan.",
+        "ctx": "design system",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Mengecek design system saat diminta dan mengikuti panduan pemakaian komponen yang sudah ada.",
+        "core": "Menggunakan komponen sesuai arahan.",
+        "ctx": "design system",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Mengecek komponen dan token design system sebelum memulai desain agar memakai aset yang tersedia.",
+        "core": "Memeriksa ketersediaan komponen dan token sebelum mendesain.",
+        "ctx": "design system",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "kalau butuh komponen baru, dia harus cek dulu di design system",
+        "evIds": [
+         "e6"
+        ]
+       },
+       {
+        "t": "Memutuskan memakai komponen yang ada atau membuat varian baru sambil menjelaskan alasan pilihannya.",
+        "core": "Memilih solusi dari design system dan menjelaskan alasannya.",
+        "ctx": "komponen, varian",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "putuskan pakai yang ada atau bikin varian, dan bisa jelaskan alasannya",
+        "evIds": [
+         "e7"
+        ]
+       }
+      ],
+      "4": [
+       {
+        "t": "Membedakan kapan variasi cukup dipakai sebagai varian dan kapan perlu dijadikan komponen baru.",
+        "core": "Mengevaluasi batas antara varian dan komponen baru.",
+        "ctx": "varian, komponen baru",
+        "kind": "i",
+        "who": "Doni",
+        "role": "incumbent",
+        "quote": "yang paling susah dipelajari itu memutuskan kapan variasi layak jadi komponen baru dan kapan cukup varian",
+        "evIds": [
+         "e17"
+        ]
+       }
+      ],
+      "5": [
+       {
+        "t": "Menyusun aturan pemakaian komponen dan varian agar keputusan design system konsisten lintas tim.",
+        "core": "Menetapkan standar pemakaian komponen di organisasi.",
+        "ctx": "design system, tim",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "strong",
+     "evWhy": "3 butir behaviour dari 2 topik interview dan 2 narasumber.",
+     "src": [
+      "Iqbal",
+      "Doni"
+     ]
+    },
+    {
+     "id": "d4",
+     "name": "Dokumentasi Handoff Desain",
+     "def": "Menulis spesifikasi handoff yang jelas per layar agar developer memahami detail implementasi, termasuk kondisi kosong, error, dan loading.",
+     "cluster": "Teknikal",
+     "freq": "daily",
+     "dir": "expected",
+     "cond": "",
+     "pri": "main",
+     "evIds": [
+      "e8",
+      "e14",
+      "e16"
+     ],
+     "link": "new",
+     "flags": [],
+     "level": 3,
+     "scale": 5,
+     "levelReason": "Posisi ini diharapkan menulis handoff per layar yang jelas untuk developer, termasuk kondisi kosong, error, dan loading, sehingga menuntut kerja mandiri pada situasi umum.",
+     "levelConf": "high",
+     "levelTexts": [
+      "Menuliskan catatan desain dasar yang masih membutuhkan arahan detail sebelum dipakai developer.",
+      "Menyusun handoff standar untuk layar yang sudah didefinisikan, dengan arahan sesekali dari tim lain.",
+      "Menulis spesifikasi handoff per layar secara mandiri agar developer memahami implementasi, termasuk kondisi kosong, error, dan loading.",
+      "Mengurai kebutuhan implementasi yang kompleks per layar dan membantu rekan menyusun handoff yang konsisten.",
+      "Menetapkan standar handoff desain lintas tim agar detail implementasi konsisten dipakai di seluruh organisasi."
+     ],
+     "low": "Menuliskan catatan desain yang masih perlu arahan rinci sebelum diteruskan ke developer.",
+     "high": "Menulis spesifikasi handoff per layar yang jelas agar developer memahami detail implementasi, termasuk kondisi kosong, error, dan loading.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Mencatat detail desain dasar setelah menerima arahan lengkap sebelum handoff ke developer.",
+        "core": "Mencatat detail desain dasar untuk handoff.",
+        "ctx": "catatan desain",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Menyusun handoff standar untuk layar yang sudah jelas dengan arahan sesekali dari tim terkait.",
+        "core": "Menyusun handoff standar untuk layar.",
+        "ctx": "handoff per layar",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Menulis spesifikasi handoff per layar secara mandiri agar developer memahami implementasi yang perlu dibangun.",
+        "core": "Menulis spesifikasi handoff yang jelas untuk implementasi.",
+        "ctx": "spesifikasi handoff per layar",
+        "kind": "i",
+        "who": "Rina",
+        "role": "sme",
+        "quote": "lalu tulis spesifikasi handoff yang jelas buat developer, jangan cuma kirim link Figma",
+        "evIds": [
+         "e8",
+         "e14"
+        ]
+       },
+       {
+        "t": "Mencantumkan kondisi kosong, error, dan loading dalam catatan handoff setiap selesai merancang layar.",
+        "core": "Mencatat kondisi implementasi pada handoff.",
+        "ctx": "catatan handoff per layar",
+        "kind": "i",
+        "who": "Doni",
+        "role": "incumbent",
+        "quote": "tiap selesai desain saya tulis catatan handoff per layar, termasuk kondisi kosong, error, dan loading",
+        "evIds": [
+         "e14"
+        ]
+       }
+      ],
+      "4": [
+       {
+        "t": "Mengantisipasi skenario implementasi yang lebih kompleks dan membantu rekan menyusun handoff yang konsisten.",
+        "core": "Mengantisipasi kebutuhan implementasi yang kompleks.",
+        "ctx": "hand off lintas layar",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan praktik handoff desain yang dipakai konsisten oleh tim lintas fungsi dalam organisasi.",
+        "core": "Menetapkan standar handoff desain organisasi.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "mod",
+     "evWhy": "2 butir behaviour dari 2 topik interview dan 2 narasumber.",
+     "src": [
+      "Rina",
+      "Doni"
+     ]
+    },
+    {
+     "id": "d5",
+     "name": "Komunikasi Trade-off Desain",
+     "def": "Menjelaskan pilihan desain beserta trade-off dan dampaknya ke pengguna, produk, dan bisnis agar tim non-desain bisa mengambil keputusan.",
+     "cluster": "General",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "mid",
+     "evIds": [
+      "e9",
+      "e10"
+     ],
+     "link": "new",
+     "flags": [],
+     "level": 4,
+     "scale": 5,
+     "levelReason": "Peran ini diharapkan mampu menjelaskan trade-off desain dan dampaknya ke pengguna serta bisnis kepada tim non-desain, yang selaras dengan kemampuan level 4 untuk menjadi rujukan dan membimbing keputusan.",
+     "levelConf": "high",
+     "levelTexts": [
+      "Memahami bahwa desain memiliki konsekuensi, tetapi masih perlu arahan untuk menjelaskan pilihan kepada orang lain.",
+      "Menjelaskan pilihan desain dasar dan dampak sederhana saat diminta, dengan arahan sesekali dari rekan yang lebih senior.",
+      "Menyusun alasan pilihan desain untuk situasi umum dan menjabarkan dampaknya kepada tim lintas fungsi secara mandiri.",
+      "Menawarkan beberapa opsi desain, lalu menjelaskan trade-off dan dampaknya ke pengguna serta bisnis kepada tim non-desain.",
+      "Menetapkan cara tim membahas trade-off desain dan membantu organisasi memakai pertimbangan itu secara konsisten."
+     ],
+     "low": "Menjelaskan pilihan desain sederhana hanya setelah diminta dan masih membutuhkan bantuan untuk menguraikan dampaknya.",
+     "high": "Menawarkan beberapa opsi desain, lalu menjelaskan trade-off dan dampaknya ke pengguna serta bisnis kepada tim non-desain.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Mengikuti arahan detail untuk memilih desain dan belum menjelaskan konsekuensinya sendiri.",
+        "core": "Mengikuti arahan dalam pemilihan desain.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Menjelaskan satu solusi desain yang sudah dipilih ketika diminta oleh rekan kerja.",
+        "core": "Menjelaskan solusi desain yang dipilih.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Menguraikan alasan pilihan desain untuk konteks umum saat bekerja mandiri dengan tim lintas fungsi.",
+        "core": "Menjelaskan alasan di balik pilihan desain.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "4": [
+       {
+        "t": "Menawarkan beberapa opsi solusi sebelum mendorong tim non-desain memilih arah desain.",
+        "core": "Menyajikan beberapa opsi desain untuk keputusan tim.",
+        "ctx": "opsi solusi kepada tim non-desain",
+        "kind": "i",
+        "who": "Rina",
+        "role": "sme",
+        "quote": "dia tidak cuma kasih satu solusi, tapi dua atau tiga pilihan ke tim non-desain",
+        "evIds": [
+         "e10"
+        ]
+       },
+       {
+        "t": "Menjelaskan trade-off desain kepada tim produk dengan mengaitkannya ke dampak pengguna dan bisnis.",
+        "core": "Menjelaskan trade-off desain beserta dampaknya.",
+        "ctx": "tim produk; dampak ke pengguna dan bisnis",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "yang kuat itu bisa jelaskan trade-off desainnya ke tim produk, dampaknya ke pengguna dan ke bisnis",
+        "evIds": [
+         "e9"
+        ]
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan praktik bersama untuk membahas trade-off desain agar keputusan lintas tim konsisten.",
+        "core": "Menetapkan standar pembahasan trade-off desain.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "mod",
+     "evWhy": "2 butir behaviour dari 1 topik interview dan 2 narasumber.",
+     "src": [
+      "Rina",
+      "Iqbal"
+     ]
+    },
+    {
+     "id": "d6",
+     "name": "Pembinaan Desain Junior",
+     "def": "Memberi review dan arahan rutin kepada junior designer untuk meningkatkan kualitas keputusan desain dan konsistensi hasil kerja.",
+     "cluster": "General",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "sup",
+     "evIds": [
+      "e11",
+      "e18"
+     ],
+     "link": "new",
+     "flags": [],
+     "level": 4,
+     "scale": 5,
+     "levelReason": "Peran ini diharapkan rutin membimbing dua junior melalui design critique, yang menunjukkan kemampuan membina orang lain dan menjadi rujukan kerja desain.",
+     "levelConf": "high",
+     "levelTexts": [
+      "Menerima arahan langsung saat meninjau hasil desain junior satu per satu.",
+      "Memberi umpan balik standar kepada junior pada sesi review yang terjadwal.",
+      "Menjelaskan alasan keputusan desain kepada junior dan menyelaraskan hasil revisi.",
+      "Membimbing dua junior secara rutin melalui kritik desain dan arahan perbaikan.",
+      "Menetapkan cara review desain untuk tim dan menjadi rujukan pembinaan junior."
+     ],
+     "low": "Menerima arahan langsung saat meninjau hasil desain junior satu per satu.",
+     "high": "Membimbing dua junior secara rutin melalui kritik desain dan arahan perbaikan.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Meninjau hasil desain junior dengan arahan detail dari reviewer senior.",
+        "core": "Meninjau desain junior dengan arahan detail.",
+        "ctx": "review desain",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Memberi umpan balik dasar kepada junior pada sesi review yang sudah dijadwalkan.",
+        "core": "Memberi umpan balik dasar kepada junior.",
+        "ctx": "sesi review terjadwal",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Menjelaskan alasan keputusan desain kepada junior saat memberi masukan.",
+        "core": "Menjelaskan alasan desain.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "4": [
+       {
+        "t": "Membimbing dua junior secara rutin melalui kritik desain dan arahan perbaikan.",
+        "core": "Membina junior designer secara rutin.",
+        "ctx": "design critique",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "juga diharapkan bisa review desain dua junior designer secara rutin lewat design critique",
+        "evIds": [
+         "e11",
+         "e18"
+        ]
+       },
+       {
+        "t": "Memberikan review berkala atas desain junior untuk membantu mereka memperbaiki hasil kerja.",
+        "core": "Memberi review rutin pada junior designer.",
+        "ctx": "review desain mingguan",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "juga diharapkan bisa review desain dua junior designer secara rutin lewat design critique",
+        "evIds": [
+         "e11",
+         "e18"
+        ]
+       },
+       {
+        "t": "Mengarahkan junior dengan umpan balik yang konsisten agar kualitas keputusan desain meningkat.",
+        "core": "Mengarahkan keputusan desain junior.",
+        "ctx": "feedback desain",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "juga diharapkan bisa review desain dua junior designer secara rutin lewat design critique",
+        "evIds": [
+         "e11",
+         "e18"
+        ]
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan praktik pembinaan desain yang dipakai lintas tim dan memastikan konsistensinya.",
+        "core": "Menetapkan standar pembinaan desain.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "mod",
+     "evWhy": "2 butir behaviour dari 2 topik interview dan 2 narasumber.",
+     "src": [
+      "Iqbal",
+      "Doni"
+     ]
+    },
+    {
+     "id": "d7",
+     "name": "Pembuatan Micro-Interaction",
+     "def": "Membuat contoh gerakan atau micro-interaction sederhana untuk membantu memvisualisasikan perilaku fitur saat dibutuhkan.",
+     "cluster": "Teknikal",
+     "freq": "rare",
+     "dir": "situational",
+     "cond": "Saat fitur membutuhkan contoh gerakan atau animasi sederhana.",
+     "pri": "sup",
+     "evIds": [
+      "e13"
+     ],
+     "link": "new",
+     "flags": [
+      "Bukti lemah: 1 butir behaviour dari 1 topik interview."
+     ],
+     "level": 2,
+     "scale": 5,
+     "levelReason": "Bukti SME menyatakan kemampuan yang dibutuhkan adalah membuat micro-interaction sederhana di Figma saat fitur memerlukan contoh gerakan, yang menunjukkan penerapan metode standar dengan arahan sesekali.",
+     "levelConf": "high",
+     "levelTexts": [
+      "Belum mampu menggambarkan gerakan fitur secara sederhana saat diminta.",
+      "Membuat micro-interaction sederhana di Figma ketika fitur memerlukan contoh gerakan.",
+      "Menyusun micro-interaction mandiri untuk menjelaskan perilaku fitur pada skenario umum.",
+      "Menangani micro-interaction untuk kebutuhan kompleks dan membantu tim menerapkan pendekatan yang sesuai.",
+      "Menetapkan praktik pembuatan micro-interaction dan menjadi acuan lintas tim."
+     ],
+     "low": "Membuat contoh gerakan sederhana hanya setelah mendapat arahan detail.",
+     "high": "Membuat micro-interaction sederhana di Figma ketika fitur memerlukan contoh gerakan.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Mengikuti arahan detail untuk menyiapkan contoh gerakan dasar pada fitur yang sudah ditentukan.",
+        "core": "Menyiapkan contoh gerakan dasar untuk fitur.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Membuat micro-interaction sederhana di Figma saat fitur memerlukan contoh gerakan.",
+        "core": "Membuat contoh gerakan sederhana untuk memvisualisasikan perilaku fitur.",
+        "ctx": "Figma",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "untuk animasi tidak harus mahir After Effects, minimal bisa bikin micro-interaction sederhana di Figma saat fitur butuh contoh gerakan",
+        "evIds": [
+         "e13"
+        ]
+       }
+      ],
+      "3": [
+       {
+        "t": "Menyusun micro-interaction mandiri untuk menjelaskan perilaku fitur pada kebutuhan yang umum.",
+        "core": "Menyusun contoh gerakan untuk menjelaskan perilaku fitur.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "4": [
+       {
+        "t": "Menangani micro-interaction yang lebih kompleks dan membantu orang lain memilih bentuk gerakan yang sesuai.",
+        "core": "Menangani contoh gerakan kompleks dan membimbing tim.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan standar pembuatan micro-interaction dan menyelaraskan praktiknya di seluruh tim.",
+        "core": "Menetapkan praktik pembuatan contoh gerakan lintas tim.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "weak",
+     "evWhy": "1 butir behaviour dari 1 topik interview.",
+     "src": [
+      "Iqbal"
+     ]
+    },
+    {
+     "id": "d8",
+     "name": "Review Implementasi Staging",
+     "def": "Meninjau hasil implementasi developer di staging sebelum rilis dan memberi catatan jika ada perbedaan dari desain.",
+     "cluster": "Teknikal",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "mid",
+     "evIds": [
+      "e15"
+     ],
+     "link": "new",
+     "flags": [
+      "Bukti lemah: 1 butir behaviour dari 1 topik interview."
+     ],
+     "level": 3,
+     "scale": 5,
+     "levelReason": "Bukti menunjukkan praktik mandiri meninjau implementasi di staging sebelum rilis dan memberi catatan saat ada perbedaan, yang sesuai dengan kerja mandiri pada situasi umum.",
+     "levelConf": "high",
+     "levelTexts": [
+      "Memeriksa implementasi di staging hanya saat diarahkan dan mencocokkan hasil dengan desain dasar.",
+      "Meninjau implementasi di staging dengan arahan sesekali dan mencatat perbedaan yang terlihat.",
+      "Meninjau hasil implementasi developer di staging sebelum rilis dan memberi catatan saat ada perbedaan dari desain.",
+      "Menangani review staging untuk kasus yang lebih rumit dan membimbing orang lain saat menilai kesesuaian implementasi.",
+      "Menetapkan standar review implementasi staging dan memastikan praktik tersebut dipakai konsisten lintas tim."
+     ],
+     "low": "Memeriksa implementasi di staging hanya saat diarahkan dan mencocokkan hasil dengan desain dasar.",
+     "high": "Meninjau hasil implementasi developer di staging sebelum rilis dan memberi catatan saat ada perbedaan dari desain.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Memeriksa implementasi di staging saat diarahkan untuk menemukan perbedaan yang jelas.",
+        "core": "Memeriksa implementasi dengan arahan.",
+        "ctx": "staging",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Meninjau implementasi di staging dengan arahan sesekali dan mencatat perbedaan yang terlihat.",
+        "core": "Meninjau implementasi dengan arahan sesekali.",
+        "ctx": "staging",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Meninjau hasil implementasi developer di staging sebelum rilis.",
+        "core": "Meninjau implementasi sebelum rilis.",
+        "ctx": "staging",
+        "kind": "i",
+        "who": "Doni",
+        "role": "incumbent",
+        "quote": "sebelum rilis saya cek hasil developer di staging dan kasih catatan kalau ada yang melenceng",
+        "evIds": [
+         "e15"
+        ]
+       },
+       {
+        "t": "Memberi catatan saat menemukan hasil yang melenceng dari desain.",
+        "core": "Memberi catatan atas perbedaan dari desain.",
+        "ctx": "catatan review",
+        "kind": "i",
+        "who": "Doni",
+        "role": "incumbent",
+        "quote": "sebelum rilis saya cek hasil developer di staging dan kasih catatan kalau ada yang melenceng",
+        "evIds": [
+         "e15"
+        ]
+       }
+      ],
+      "4": [
+       {
+        "t": "Menangani kasus implementasi yang rumit dengan mengarahkan orang lain saat menilai kesesuaiannya.",
+        "core": "Mengarahkan penilaian implementasi yang rumit.",
+        "ctx": "staging",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan cara review staging yang dipakai konsisten oleh tim sebelum setiap rilis.",
+        "core": "Menetapkan standar review implementasi.",
+        "ctx": "staging",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "weak",
+     "evWhy": "1 butir behaviour dari 1 topik interview.",
+     "src": [
+      "Doni"
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "aspect": "d2",
+     "type": "failed",
+     "note": "Validasi Prototipe ke Pengguna: belum bisa disusun"
+    },
+    {
+     "aspect": "d7",
+     "type": "check",
+     "note": "Pembuatan Micro-Interaction: Bukti lemah: 1 butir behaviour dari 1 topik interview."
+    },
+    {
+     "aspect": "d8",
+     "type": "check",
+     "note": "Review Implementasi Staging: Bukti lemah: 1 butir behaviour dari 1 topik interview."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Belum ada bukti tentang prioritas atau manajemen banyak pekerjaan sekaligus."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Belum ada bukti tentang analisis data kuantitatif yang lebih luas di luar funnel dan rekaman sesi."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Belum ada bukti tentang koordinasi lintas fungsi formal dengan product manager atau engineer."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Belum ada bukti tentang pemahaman aksesibilitas atau standar compliance desain."
+    },
+    {
+     "aspect": null,
+     "type": "topic",
+     "note": "Topik interview belum tergali penuh: Kedalaman dan frekuensi"
+    }
+   ],
+   "stats": {
+    "evidence": 18,
+    "behaviours": 15,
+    "unused": 0,
+    "ms": 11200,
+    "tokens": {
+     "in": 20519,
+     "out": 8216,
+     "calls": 12
+    }
+   }
+  }
+ },
+ {
+  "id": "thin",
+  "errs": [],
+  "draft": {
+   "aspects": [
+    {
+     "id": "d1",
+     "name": "Perancangan Antarmuka Aplikasi",
+     "def": "Menyusun desain antarmuka yang baik untuk aplikasi agar produk siap digunakan dan menarik bagi pengguna.",
+     "cluster": "Teknikal",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "main",
+     "evIds": [
+      "e1",
+      "e3"
+     ],
+     "link": "new",
+     "flags": [
+      "Bukti lemah: 2 butir behaviour dari 2 topik interview. Isinya masih umum, belum ada contoh konkret.",
+      "Level standar belum jelas dari bukti (dipilih 3). Mohon konfirmasi SME."
+     ],
+     "level": 3,
+     "scale": 5,
+     "levelReason": "Bukti SME masih umum dan tidak menunjukkan kompleksitas, kemandirian, atau standar lintas tim yang jelas, sehingga level kebutuhan paling aman adalah level 3.",
+     "levelConf": "low",
+     "levelTexts": [
+      "Membutuhkan arahan detail untuk menyusun rancangan antarmuka dasar sesuai permintaan.",
+      "Menerapkan pola desain standar pada layar umum dengan sesekali mendapat arahan.",
+      "Menyusun antarmuka aplikasi secara mandiri agar produk layak digunakan dan menarik bagi pengguna.",
+      "Menangani kebutuhan antarmuka yang lebih kompleks serta menjadi rujukan bagi desainer lain.",
+      "Menetapkan standar perancangan antarmuka dan praktik desain lintas tim di organisasi."
+     ],
+     "low": "Menyusun layar sederhana hanya setelah menerima arahan detail.",
+     "high": "Menyusun antarmuka aplikasi secara mandiri agar produk layak digunakan dan menarik bagi pengguna.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Menyusun layout dasar mengikuti arahan detail dan contoh yang sudah disiapkan.",
+        "core": "Mengikuti arahan untuk membangun antarmuka dasar.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Menerapkan pola antarmuka standar pada fitur umum dengan arahan sesekali.",
+        "core": "Menerapkan pola desain standar pada antarmuka umum.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Menyusun antarmuka aplikasi secara mandiri agar produk layak digunakan dan menarik bagi pengguna.",
+        "core": "Menyusun desain antarmuka yang siap dipakai pengguna.",
+        "ctx": "aplikasi",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "ya bikin desain yang bagus buat aplikasi",
+        "evIds": [
+         "e1",
+         "e3"
+        ]
+       }
+      ],
+      "4": [
+       {
+        "t": "Menangani kebutuhan antarmuka yang kompleks dan membantu rekan lain menyelesaikan desainnya.",
+        "core": "Menangani desain antarmuka yang kompleks dan membimbing orang lain.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan standar perancangan antarmuka yang dipakai konsisten lintas tim dan produk.",
+        "core": "Menetapkan standar desain antarmuka di organisasi.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "weak",
+     "evWhy": "2 butir behaviour dari 2 topik interview. Isinya masih umum, belum ada contoh konkret.",
+     "src": [
+      "Iqbal"
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "aspect": "d1",
+     "type": "check",
+     "note": "Perancangan Antarmuka Aplikasi: Bukti lemah: 2 butir behaviour dari 2 topik interview. Isinya masih umum, belum ada contoh konkret."
+    },
+    {
+     "aspect": "d1",
+     "type": "check",
+     "note": "Perancangan Antarmuka Aplikasi: Level standar belum jelas dari bukti (dipilih 3). Mohon konfirmasi SME."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Kolaborasi dengan product dan engineering belum tergambar dalam evidence perilaku."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Proses riset pengguna dan validasi desain belum tercakup."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Penggunaan Figma hanya muncul sebagai fakta alat, belum cukup untuk membentuk aspek tersendiri."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Tidak ada bukti tentang design system, prototyping, atau handoff."
+    },
+    {
+     "aspect": null,
+     "type": "topic",
+     "note": "Topik interview belum tergali penuh: Situasi kritis"
+    },
+    {
+     "aspect": null,
+     "type": "topic",
+     "note": "Topik interview belum tergali penuh: Kedalaman dan frekuensi"
+    }
+   ],
+   "stats": {
+    "evidence": 4,
+    "behaviours": 2,
+    "unused": 0,
+    "ms": 6104,
+    "tokens": {
+     "in": 4483,
+     "out": 1106,
+     "calls": 3
+    }
+   }
+  }
+ },
+ {
+  "id": "conflict",
+  "errs": [],
+  "draft": {
+   "aspects": [
+    {
+     "id": "d1",
+     "name": "Pengujian Prototipe Pengguna",
+     "def": "Menguji prototipe kepada pengguna untuk memvalidasi rancangan sebelum handoff ke developer.",
+     "cluster": "Teknikal",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "main",
+     "evIds": [
+      "e1",
+      "e5"
+     ],
+     "link": "new",
+     "flags": [
+      "Level standar belum jelas dari bukti (dipilih 3). Mohon konfirmasi SME."
+     ],
+     "level": 3,
+     "scale": 5,
+     "levelReason": "Bukti hanya menunjukkan kewajiban menguji prototipe ke pengguna sebelum handoff, tanpa rincian kompleksitas, kemandirian, atau pembimbingan yang cukup untuk menaikkan level secara pasti.",
+     "levelConf": "low",
+     "levelTexts": [
+      "Memahami perlunya uji prototipe, tetapi masih menunggu arahan detail untuk pelaksanaannya.",
+      "Menerapkan uji prototipe pengguna dengan metode standar dan arahan sesekali sebelum handoff.",
+      "Menguji prototipe ke pengguna secara mandiri untuk memvalidasi rancangan sebelum diserahkan ke developer.",
+      "Menangani skenario uji yang lebih kompleks dan membantu orang lain menyiapkan pengujian prototipe.",
+      "Menetapkan standar pengujian prototipe pengguna dan mendorong penerapannya lintas tim."
+     ],
+     "low": "Memahami bahwa prototipe perlu diuji, tetapi belum menjalankan pengujian secara mandiri.",
+     "high": "Menguji prototipe ke pengguna secara mandiri sebelum handoff ke developer.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Memahami bahwa prototipe perlu diuji ke pengguna sebelum diserahkan.",
+        "core": "Memahami kebutuhan validasi pengguna.",
+        "ctx": "prototipe, handoff ke developer",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Mengikuti arahan saat menjalankan uji prototipe kepada pengguna sebelum handoff.",
+        "core": "Menjalankan uji prototipe dengan panduan.",
+        "ctx": "prototipe, handoff ke developer",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Menguji prototipe kepada pengguna sebelum menyerahkan rancangan ke developer.",
+        "core": "Memvalidasi rancangan dengan pengguna sebelum handoff.",
+        "ctx": "prototipe, handoff ke developer",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "prototipenya wajib diuji ke pengguna sebelum diserahkan ke developer",
+        "evIds": [
+         "e1",
+         "e5"
+        ]
+       }
+      ],
+      "4": [
+       {
+        "t": "Mengoordinasikan uji prototipe pada situasi lebih kompleks dan membimbing rekan menyiapkan sesi pengujian.",
+        "core": "Membimbing pelaksanaan uji prototipe pada kasus kompleks.",
+        "ctx": "prototipe, sesi pengujian",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan praktik pengujian prototipe pengguna dan memastikan penerapannya di seluruh tim.",
+        "core": "Menstandarkan praktik uji prototipe lintas tim.",
+        "ctx": "prototipe, praktik tim",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "mod",
+     "evWhy": "2 butir behaviour dari 1 topik interview dan 2 narasumber.",
+     "src": [
+      "Iqbal",
+      "Rina"
+     ]
+    },
+    {
+     "id": "d2",
+     "name": "Perumusan Alur Berbasis Riset",
+     "def": "Menyusun alur atau solusi desain dari temuan wawancara pengguna agar keputusan tidak bertumpu pada asumsi.",
+     "cluster": "Teknikal",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "main",
+     "evIds": [
+      "e2"
+     ],
+     "link": "new",
+     "flags": [
+      "Bukti lemah: 1 butir behaviour dari 1 topik interview.",
+      "Level standar belum jelas dari bukti (dipilih 3). Mohon konfirmasi SME."
+     ],
+     "level": 3,
+     "scale": 5,
+     "levelReason": "Bukti SME hanya menunjukkan kebutuhan menyusun alur dari temuan wawancara pengguna, tetapi tidak cukup untuk membedakan apakah posisi ini harus level 2 atau 3; karena itu ditetapkan level 3 dengan keyakinan rendah.",
+     "levelConf": "low",
+     "levelTexts": [
+      "Mengikuti arahan detail untuk menyusun alur sederhana dari temuan wawancara pengguna.",
+      "Menerapkan pola alur yang sudah ada dengan arahan sesekali saat mengolah hasil wawancara pengguna.",
+      "Menyusun alur dari temuan wawancara pengguna secara mandiri untuk menghindari keputusan berbasis asumsi.",
+      "Merumuskan alur yang lebih kompleks dari temuan pengguna dan membantu rekan lain menilai dasar risetnya.",
+      "Menetapkan cara baku penyusunan alur berbasis riset agar keputusan desain konsisten lintas tim."
+     ],
+     "low": "Mengikuti contoh dan arahan rinci saat menerjemahkan temuan wawancara ke alur sederhana.",
+     "high": "Menyusun alur dari temuan wawancara pengguna secara mandiri agar keputusan tidak bertumpu pada asumsi.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Mengumpulkan temuan wawancara pengguna lalu menyusun bagian alur dengan panduan rinci.",
+        "core": "Menerapkan temuan riset dengan bimbingan dekat.",
+        "ctx": "wawancara pengguna",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Mengolah temuan wawancara pengguna mengikuti arahan saat menyusun alur desain yang sudah terdefinisi.",
+        "core": "Menggunakan temuan riset untuk mengisi alur yang ada.",
+        "ctx": "wawancara pengguna",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Menyusun alur desain dari temuan wawancara pengguna tanpa bergantung pada asumsi pribadi.",
+        "core": "Menerjemahkan temuan riset menjadi alur desain.",
+        "ctx": "wawancara pengguna",
+        "kind": "i",
+        "who": "Iqbal",
+        "role": "sme",
+        "quote": "alur disusun dari hasil wawancara pengguna, jangan dari asumsi",
+        "evIds": [
+         "e2"
+        ]
+       }
+      ],
+      "4": [
+       {
+        "t": "Meninjau alur yang lebih kompleks dari riset pengguna dan membantu rekan lain memvalidasi dasar keputusannya.",
+        "core": "Membimbing penerapan riset pada alur yang lebih kompleks.",
+        "ctx": "alur, wawancara pengguna",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan standar penyusunan alur berbasis temuan pengguna agar tim mengambil keputusan desain secara konsisten.",
+        "core": "Menetapkan praktik baku berbasis riset untuk organisasi.",
+        "ctx": "",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "weak",
+     "evWhy": "1 butir behaviour dari 1 topik interview.",
+     "src": [
+      "Iqbal"
+     ]
+    },
+    {
+     "id": "d3",
+     "name": "Penyusunan Handoff Desain",
+     "def": "Menyiapkan spesifikasi desain yang jelas agar developer dapat mengimplementasikan rancangan dengan tepat.",
+     "cluster": "Teknikal",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "mid",
+     "evIds": [
+      "e6"
+     ],
+     "link": "new",
+     "flags": [
+      "Bukti lemah: 1 butir behaviour dari 1 topik interview.",
+      "Level standar belum jelas dari bukti (dipilih 3). Mohon konfirmasi SME.",
+      "Pertentangan antar narasumber: Ada perbedaan pandangan apakah posisi ini perlu kemampuan coding front-end atau cukup handoff spesifikasi desain."
+     ],
+     "level": 3,
+     "scale": 5,
+     "levelReason": "Bukti SME hanya menunjukkan ekspektasi umum untuk menyerahkan spesifikasi yang jelas ke developer, tanpa detail kompleksitas atau cakupan yang cukup untuk menaikkan standar di atas level 3.",
+     "levelConf": "low",
+     "levelTexts": [
+      "Menyerahkan rancangan tanpa spesifikasi lengkap sehingga developer masih perlu banyak arahan.",
+      "Menyusun spesifikasi desain standar dan meminta penjelasan tambahan saat ada bagian yang belum jelas.",
+      "Menyiapkan spesifikasi desain yang jelas agar developer dapat mengimplementasikan rancangan secara mandiri.",
+      "Mengurai kebutuhan kompleks menjadi spesifikasi yang konsisten dan membantu tim lain menafsirkan rancangan.",
+      "Menetapkan standar handoff desain yang dipakai lintas tim dan membimbing praktik implementasinya."
+     ],
+     "low": "Menyerahkan rancangan tanpa spesifikasi lengkap sehingga developer masih perlu banyak arahan.",
+     "high": "Menyiapkan spesifikasi desain yang jelas agar developer dapat mengimplementasikan rancangan secara mandiri.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Menyerahkan rancangan dasar kepada developer dengan arahan yang masih sangat detail.",
+        "core": "Menyerahkan rancangan dasar.",
+        "ctx": "rancangan",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Menyusun spesifikasi desain standar dari rancangan yang sudah final untuk kebutuhan implementasi developer.",
+        "core": "Menyusun spesifikasi desain untuk implementasi developer.",
+        "ctx": "spesifikasi desain",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Menyiapkan spesifikasi desain yang jelas agar developer dapat mengimplementasikan rancangan secara mandiri.",
+        "core": "Menyiapkan spesifikasi desain yang jelas.",
+        "ctx": "spesifikasi desain",
+        "kind": "i",
+        "who": "Rina",
+        "role": "sme",
+        "quote": "desainer tidak perlu ngoding, cukup serahkan spesifikasi yang jelas ke developer",
+        "evIds": [
+         "e6"
+        ]
+       }
+      ],
+      "4": [
+       {
+        "t": "Mengurai keputusan desain yang kompleks menjadi spesifikasi yang dapat dijadikan rujukan implementasi tim.",
+        "core": "Mengurai keputusan desain menjadi spesifikasi rujukan.",
+        "ctx": "spesifikasi desain",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan standar handoff desain yang dipakai lintas tim dan membimbing praktik implementasinya.",
+        "core": "Menetapkan standar handoff desain lintas tim.",
+        "ctx": "standar handoff desain",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "weak",
+     "evWhy": "1 butir behaviour dari 1 topik interview.",
+     "src": [
+      "Rina"
+     ]
+    },
+    {
+     "id": "d4",
+     "name": "Pemanfaatan Design System",
+     "def": "Menggunakan komponen design system untuk menjaga konsistensi antarmuka dalam pekerjaan desain.",
+     "cluster": "Teknikal",
+     "freq": "weekly",
+     "dir": "expected",
+     "cond": "",
+     "pri": "mid",
+     "evIds": [
+      "e8"
+     ],
+     "link": "new",
+     "flags": [
+      "Bukti lemah: 1 butir behaviour dari 1 topik interview.",
+      "Level standar belum jelas dari bukti (dipilih 3). Mohon konfirmasi SME."
+     ],
+     "level": 3,
+     "scale": 5,
+     "levelReason": "Bukti SME hanya menunjukkan penggunaan komponen design system untuk menjaga konsistensi, tanpa detail tingkat kemandirian atau kompleksitas yang cukup untuk memastikan level di atas atau di bawah 3.",
+     "levelConf": "low",
+     "levelTexts": [
+      "Menggunakan komponen dasar design system dengan arahan detail saat membuat layar sederhana.",
+      "Menerapkan komponen design system pada alur umum dengan arahan sesekali untuk menjaga konsistensi.",
+      "Memilih dan memakai komponen design system secara mandiri untuk menjaga konsistensi antarmuka pada pekerjaan desain.",
+      "Menangani penggunaan design system pada kasus kompleks dan membantu orang lain menyamakan penerapan komponen.",
+      "Menetapkan aturan penggunaan design system agar konsistensi antarmuka terjaga di seluruh tim."
+     ],
+     "low": "Menggunakan komponen design system hanya setelah diarahkan pada tugas desain yang sederhana.",
+     "high": "Memilih dan memakai komponen design system secara mandiri untuk menjaga konsistensi antarmuka pada pekerjaan desain.",
+     "behaviours": {
+      "1": [
+       {
+        "t": "Menggunakan komponen design system yang ditunjukkan saat mengerjakan desain sederhana.",
+        "core": "Mengikuti arahan penggunaan komponen design system.",
+        "ctx": "design system",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "2": [
+       {
+        "t": "Menerapkan komponen design system pada layar atau alur umum dengan arahan sesekali.",
+        "core": "Menerapkan komponen design system secara konsisten.",
+        "ctx": "design system",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "3": [
+       {
+        "t": "Memilih dan memakai komponen design system secara mandiri untuk menjaga konsistensi antarmuka.",
+        "core": "Menggunakan komponen design system untuk menjaga konsistensi.",
+        "ctx": "design system",
+        "kind": "i",
+        "who": "Rina",
+        "role": "sme",
+        "quote": "pakai komponen design system supaya konsisten",
+        "evIds": [
+         "e8"
+        ]
+       }
+      ],
+      "4": [
+       {
+        "t": "Menyesuaikan penerapan design system pada kasus yang lebih kompleks dan membimbing orang lain.",
+        "core": "Menangani penerapan design system pada situasi kompleks.",
+        "ctx": "design system",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ],
+      "5": [
+       {
+        "t": "Menetapkan praktik penggunaan design system agar konsistensi terjaga di seluruh tim.",
+        "core": "Menetapkan standar penggunaan design system di organisasi.",
+        "ctx": "design system",
+        "kind": "ai",
+        "who": null,
+        "role": null,
+        "quote": null,
+        "evIds": []
+       }
+      ]
+     },
+     "ev": "weak",
+     "evWhy": "1 butir behaviour dari 1 topik interview.",
+     "src": [
+      "Rina"
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "aspect": "d1",
+     "type": "check",
+     "note": "Pengujian Prototipe Pengguna: Level standar belum jelas dari bukti (dipilih 3). Mohon konfirmasi SME."
+    },
+    {
+     "aspect": "d2",
+     "type": "check",
+     "note": "Perumusan Alur Berbasis Riset: Bukti lemah: 1 butir behaviour dari 1 topik interview."
+    },
+    {
+     "aspect": "d2",
+     "type": "check",
+     "note": "Perumusan Alur Berbasis Riset: Level standar belum jelas dari bukti (dipilih 3). Mohon konfirmasi SME."
+    },
+    {
+     "aspect": "d3",
+     "type": "check",
+     "note": "Penyusunan Handoff Desain: Bukti lemah: 1 butir behaviour dari 1 topik interview."
+    },
+    {
+     "aspect": "d3",
+     "type": "check",
+     "note": "Penyusunan Handoff Desain: Level standar belum jelas dari bukti (dipilih 3). Mohon konfirmasi SME."
+    },
+    {
+     "aspect": "d3",
+     "type": "check",
+     "note": "Penyusunan Handoff Desain: Pertentangan antar narasumber: Ada perbedaan pandangan apakah posisi ini perlu kemampuan coding front-end atau cukup handoff spesifikasi desain."
+    },
+    {
+     "aspect": "d4",
+     "type": "check",
+     "note": "Pemanfaatan Design System: Bukti lemah: 1 butir behaviour dari 1 topik interview."
+    },
+    {
+     "aspect": "d4",
+     "type": "check",
+     "note": "Pemanfaatan Design System: Level standar belum jelas dari bukti (dipilih 3). Mohon konfirmasi SME."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Bukti belum menjelaskan kebutuhan kolaborasi harian dengan product dan engineering."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Bukti belum menunjukkan penggunaan data analytics atau metrik produk dalam pengambilan keputusan desain."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Bukti belum menjelaskan scope desain mobile secara spesifik seperti native pattern atau platform guideline."
+    },
+    {
+     "aspect": null,
+     "type": "gap",
+     "note": "Belum tercakup bukti: Bukti belum menyinggung prioritas kerja saat rilis dua mingguan."
+    },
+    {
+     "aspect": null,
+     "type": "unused",
+     "note": "3 butir behaviour belum masuk aspek mana pun."
+    }
+   ],
+   "stats": {
+    "evidence": 8,
+    "behaviours": 8,
+    "unused": 3,
+    "ms": 8033,
+    "tokens": {
+     "in": 9121,
+     "out": 3696,
+     "calls": 6
+    }
+   }
+  }
+ }
+]

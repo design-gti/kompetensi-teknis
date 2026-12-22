@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "required": ["aspects", "conflicts", "gaps"],
+  "properties": {
+    "aspects": {
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["name", "definition", "cluster", "freq", "direction", "condition", "priority", "evidence_ids", "rationale"],
+        "properties": {
+          "name": { "type": "string" },
+          "definition": { "type": "string" },
+          "cluster": { "enum": ["Teknikal", "General"] },
+          "freq": { "enum": ["daily", "weekly", "monthly", "rare"] },
+          "direction": { "enum": ["expected", "situational"] },
+          "condition": { "type": "string" },
+          "priority": { "enum": ["main", "mid", "sup"] },
+          "evidence_ids": { "type": "array", "items": { "type": "string" } },
+          "rationale": { "type": "string" }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": { "type": "object", "required": ["note", "evidence_ids"], "properties": { "note": { "type": "string" }, "evidence_ids": { "type": "array", "items": { "type": "string" } } } }
+    },
+    "gaps": { "type": "array", "maxItems": 4, "items": { "type": "string" } }
+  }
+}

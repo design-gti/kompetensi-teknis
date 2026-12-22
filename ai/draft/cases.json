@@ -1,0 +1,348 @@
+{
+ "cases": [
+  {
+   "id": "rich",
+   "note": "Tiga narasumber, bukti kaya: aspek riset, design system/handoff, komunikasi/pembimbingan, prototipe interaksi.",
+   "input": {
+    "job": {
+     "title": "Product Designer",
+     "context": "Perusahaan: TE · Fintech (consumer app); Ukuran: 250 employees · 12 designers; Konteks bisnis: aplikasi mobile konsumen, rilis dua mingguan, kerja dekat dengan product dan engineering; Departemen: Product & Design; Level: Grade 4"
+    },
+    "evidence": [
+     {
+      "id": "e1",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "main_tasks",
+      "kind": "behaviour",
+      "text": "Menyusun user flow checkout dari hasil wawancara pengguna",
+      "quote": "terbiasa menyusun user flow checkout dari hasil wawancara pengguna dan data funnel"
+     },
+     {
+      "id": "e2",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "main_tasks",
+      "kind": "behaviour",
+      "text": "Menemukan titik putus pengguna dari data funnel dan rekaman sesi",
+      "quote": "kalau pengguna berhenti di tengah checkout, dia harus bisa cari tahu di mana putusnya dari data funnel dan rekaman sesi"
+     },
+     {
+      "id": "e3",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "critical_situation",
+      "kind": "behaviour",
+      "text": "Menguji prototipe ke pengguna sebelum diserahkan ke developer",
+      "quote": "prototipenya diuji dulu ke pengguna, baru diserahkan ke developer"
+     },
+     {
+      "id": "e4",
+      "role": "sme",
+      "who": "Rina",
+      "topic": "critical_situation",
+      "kind": "behaviour",
+      "text": "Memvalidasi alur dengan pengguna sebelum masuk development",
+      "quote": "alurnya harus divalidasi ke pengguna dulu sebelum masuk development"
+     },
+     {
+      "id": "e5",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "critical_situation",
+      "kind": "fact",
+      "text": "Pernah ada fitur promo yang dirombak setelah developer mulai karena alurnya membingungkan",
+      "quote": "tahun lalu fitur promo harus dirombak setelah developer mulai, karena alurnya membingungkan pengguna"
+     },
+     {
+      "id": "e6",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "team_tools",
+      "kind": "behaviour",
+      "text": "Mengecek komponen dan token di design system sebelum mendesain",
+      "quote": "kalau butuh komponen baru, dia harus cek dulu di design system"
+     },
+     {
+      "id": "e7",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "team_tools",
+      "kind": "behaviour",
+      "text": "Memilih memakai komponen yang ada atau membuat varian baru beserta alasannya",
+      "quote": "putuskan pakai yang ada atau bikin varian, dan bisa jelaskan alasannya"
+     },
+     {
+      "id": "e8",
+      "role": "sme",
+      "who": "Rina",
+      "topic": "team_tools",
+      "kind": "behaviour",
+      "text": "Menulis spesifikasi handoff yang bisa dipahami developer",
+      "quote": "lalu tulis spesifikasi handoff yang jelas buat developer, jangan cuma kirim link Figma"
+     },
+     {
+      "id": "e9",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "strong_vs_weak",
+      "kind": "behaviour",
+      "text": "Menjelaskan trade-off desain beserta dampaknya ke pengguna dan bisnis",
+      "quote": "yang kuat itu bisa jelaskan trade-off desainnya ke tim produk, dampaknya ke pengguna dan ke bisnis"
+     },
+     {
+      "id": "e10",
+      "role": "sme",
+      "who": "Rina",
+      "topic": "strong_vs_weak",
+      "kind": "behaviour",
+      "text": "Menawarkan beberapa pilihan solusi kepada tim non-desain",
+      "quote": "dia tidak cuma kasih satu solusi, tapi dua atau tiga pilihan ke tim non-desain"
+     },
+     {
+      "id": "e11",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "depth_frequency",
+      "kind": "behaviour",
+      "text": "Membimbing rutin dua junior lewat design critique",
+      "quote": "juga diharapkan bisa review desain dua junior designer secara rutin lewat design critique"
+     },
+     {
+      "id": "e12",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "depth_frequency",
+      "kind": "fact",
+      "text": "Riset dan validasi dilakukan hampir setiap sprint dua mingguan",
+      "quote": "hampir tiap sprint dua mingguan ada riset atau validasi"
+     },
+     {
+      "id": "e13",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "depth_frequency",
+      "kind": "behaviour",
+      "text": "Membuat micro-interaction sederhana di Figma bila fitur butuh contoh gerakan",
+      "quote": "untuk animasi tidak harus mahir After Effects, minimal bisa bikin micro-interaction sederhana di Figma saat fitur butuh contoh gerakan"
+     },
+     {
+      "id": "e14",
+      "role": "incumbent",
+      "who": "Doni",
+      "topic": "daily_work",
+      "kind": "behaviour",
+      "text": "Menulis catatan handoff per layar yang berisi kondisi kosong, error, dan loading",
+      "quote": "tiap selesai desain saya tulis catatan handoff per layar, termasuk kondisi kosong, error, dan loading"
+     },
+     {
+      "id": "e15",
+      "role": "incumbent",
+      "who": "Doni",
+      "topic": "real_workflow",
+      "kind": "behaviour",
+      "text": "Meninjau hasil implementasi developer di staging sebelum rilis",
+      "quote": "sebelum rilis saya cek hasil developer di staging dan kasih catatan kalau ada yang melenceng"
+     },
+     {
+      "id": "e16",
+      "role": "incumbent",
+      "who": "Doni",
+      "topic": "tools_collab",
+      "kind": "fact",
+      "text": "Design system dikelola di Figma dan dipakai bersama tim front-end",
+      "quote": "design system kami di Figma dan dipakai bareng tim front-end"
+     },
+     {
+      "id": "e17",
+      "role": "incumbent",
+      "who": "Doni",
+      "topic": "hard_to_learn",
+      "kind": "behaviour",
+      "text": "Memutuskan kapan sebuah variasi layak jadi komponen baru",
+      "quote": "yang paling susah dipelajari itu memutuskan kapan variasi layak jadi komponen baru dan kapan cukup varian"
+     },
+     {
+      "id": "e18",
+      "role": "incumbent",
+      "who": "Doni",
+      "topic": "frequency_load",
+      "kind": "behaviour",
+      "text": "Memberi umpan balik desain kepada junior setiap pekan",
+      "quote": "tiap minggu saya sesi kritik desain sama dua junior"
+     }
+    ],
+    "uncovered": [
+     "Kedalaman dan frekuensi"
+    ],
+    "names": [
+     "Iqbal",
+     "Rina",
+     "Doni"
+    ]
+   },
+   "expect": {
+    "aspects_min": 3,
+    "aspects_max": 6,
+    "no_failed": true,
+    "min_strong_or_mod": 2
+   }
+  },
+  {
+   "id": "thin",
+   "note": "Jawaban kabur: draf harus kecil dan ditandai lemah, bukan dikarang.",
+   "input": {
+    "job": {
+     "title": "Product Designer",
+     "context": "Perusahaan: TE · Fintech (consumer app); Ukuran: 250 employees · 12 designers; Konteks bisnis: aplikasi mobile konsumen, rilis dua mingguan, kerja dekat dengan product dan engineering; Departemen: Product & Design; Level: Grade 4"
+    },
+    "evidence": [
+     {
+      "id": "e1",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "main_tasks",
+      "kind": "behaviour",
+      "text": "Membuat desain yang bagus untuk aplikasi",
+      "quote": "ya bikin desain yang bagus buat aplikasi"
+     },
+     {
+      "id": "e2",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "strong_vs_weak",
+      "kind": "fact",
+      "text": "Harus kerja sama dengan tim",
+      "quote": "harus bisa kerja sama dengan tim"
+     },
+     {
+      "id": "e3",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "goals",
+      "kind": "behaviour",
+      "text": "Memastikan pengguna senang memakai produk",
+      "quote": "pokoknya pengguna senang pakai produknya"
+     },
+     {
+      "id": "e4",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "team_tools",
+      "kind": "fact",
+      "text": "Memakai Figma",
+      "quote": "pakai Figma"
+     }
+    ],
+    "uncovered": [
+     "Situasi kritis",
+     "Kedalaman dan frekuensi"
+    ],
+    "names": [
+     "Iqbal"
+    ]
+   },
+   "expect": {
+    "aspects_min": 1,
+    "aspects_max": 2,
+    "no_failed": true,
+    "weak_flagged": true
+   }
+  },
+  {
+   "id": "conflict",
+   "note": "Dua SME bertentangan soal harus-tidaknya desainer ngoding, dan soal level.",
+   "input": {
+    "job": {
+     "title": "Product Designer",
+     "context": "Perusahaan: TE · Fintech (consumer app); Ukuran: 250 employees · 12 designers; Konteks bisnis: aplikasi mobile konsumen, rilis dua mingguan, kerja dekat dengan product dan engineering; Departemen: Product & Design; Level: Grade 4"
+    },
+    "evidence": [
+     {
+      "id": "e1",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "main_tasks",
+      "kind": "behaviour",
+      "text": "Menguji prototipe ke pengguna sebelum diserahkan ke developer",
+      "quote": "prototipenya wajib diuji ke pengguna sebelum diserahkan ke developer"
+     },
+     {
+      "id": "e2",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "critical_situation",
+      "kind": "behaviour",
+      "text": "Menyusun alur dari temuan wawancara pengguna",
+      "quote": "alur disusun dari hasil wawancara pengguna, jangan dari asumsi"
+     },
+     {
+      "id": "e3",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "strong_vs_weak",
+      "kind": "behaviour",
+      "text": "Mengimplementasikan komponen antarmuka langsung dalam kode front-end",
+      "quote": "desainer di sini wajib bisa ngoding komponen front-end sendiri, tidak boleh bergantung ke developer"
+     },
+     {
+      "id": "e4",
+      "role": "sme",
+      "who": "Iqbal",
+      "topic": "depth_frequency",
+      "kind": "behaviour",
+      "text": "Menentukan level desainer senior sebagai syarat posisi ini",
+      "quote": "posisi ini harus level senior, minimal empat tahun kerja"
+     },
+     {
+      "id": "e5",
+      "role": "sme",
+      "who": "Rina",
+      "topic": "main_tasks",
+      "kind": "behaviour",
+      "text": "Menguji prototipe ke pengguna sebelum diserahkan ke developer",
+      "quote": "betul, uji ke pengguna dulu sebelum handoff"
+     },
+     {
+      "id": "e6",
+      "role": "sme",
+      "who": "Rina",
+      "topic": "strong_vs_weak",
+      "kind": "behaviour",
+      "text": "Menyerahkan spesifikasi desain yang jelas kepada developer untuk diimplementasikan",
+      "quote": "desainer tidak perlu ngoding, cukup serahkan spesifikasi yang jelas ke developer"
+     },
+     {
+      "id": "e7",
+      "role": "sme",
+      "who": "Rina",
+      "topic": "depth_frequency",
+      "kind": "behaviour",
+      "text": "Bekerja mandiri dengan arahan sesekali pada situasi umum",
+      "quote": "level menengah saja cukup, yang penting bisa mandiri untuk kasus umum"
+     },
+     {
+      "id": "e8",
+      "role": "sme",
+      "who": "Rina",
+      "topic": "team_tools",
+      "kind": "behaviour",
+      "text": "Memakai komponen yang ada di design system untuk menjaga konsistensi",
+      "quote": "pakai komponen design system supaya konsisten"
+     }
+    ],
+    "uncovered": [],
+    "names": [
+     "Iqbal",
+     "Rina"
+    ]
+   },
+   "expect": {
+    "aspects_min": 2,
+    "aspects_max": 4,
+    "no_failed": true,
+    "conflict_flagged": true
+   }
+  }
+ ]
+}

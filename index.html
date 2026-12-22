@@ -549,6 +549,8 @@
 .tx-u.flash{animation:trxf 1.6s ease 1}
 @keyframes trxf{0%,60%{background:#ffe08a}100%{background:var(--p0)}}
 .tx-s{background:#ffe08a;color:var(--n9);border-radius:2px}
+.tx-rf{border:1px solid var(--p2);background:#fff;color:var(--p6,#5b3fd1);font:inherit;font-size:11px;font-weight:600;border-radius:999px;padding:0 7px;margin:0 3px;cursor:pointer;vertical-align:baseline;line-height:17px}.tx-rf:hover{background:var(--p0)}
+.d7-an.flash{animation:trxf 1.6s ease 1;border-radius:6px}
 .trx-hint{margin:0 16px 8px;font-size:12px;color:var(--n6)}
 .trx-c{margin:0 12px 8px;padding:12px;border-radius:12px;background:var(--p0);border:1px solid var(--p2);display:flex;flex-direction:column;gap:8px}
 .trx-c .cq{margin:0;font-size:12.5px;color:var(--n7);line-height:1.5}
@@ -846,9 +848,56 @@ body.iq-focus .topbar{display:none}
 .orb.listening{animation:orbL 1.1s ease-in-out infinite;box-shadow:0 0 90px rgba(47,149,222,.65),inset -10px -14px 30px rgba(0,46,74,.35)}
 .orb.listening .orb-ring{animation:orbR 1.8s ease-out infinite}
 .orb.listening .orb-ring.r2{animation-delay:.9s}
-.ai-voice{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--n7)}
-.ai-voice label{display:flex;align-items:center;gap:6px}
-.ai-voice select{font:inherit;font-size:12.5px;padding:4px 8px;border:1px solid var(--n3);border-radius:8px;background:#fff;color:var(--n9);max-width:200px}
+.dft-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.dft-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dft-empty p{margin:0}
+.dft-load{display:flex;gap:14px;align-items:center;padding:18px 4px}
+.dft-load p{margin:2px 0 0}
+.dft-spin{display:inline-flex;animation:dftspin 1s linear infinite;color:var(--p5)}
+.dft-spin .i{width:28px;height:28px}
+@keyframes dftspin{to{transform:rotate(360deg)}}
+.dft-stale{display:flex;align-items:center;gap:10px;background:var(--p1);border:1px solid var(--p3);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--p6)}
+.dft-stale span{flex:1}
+.dft-check{background:#fffaf0;border-color:#f6d9a8}
+.dft-check h3{display:flex;align-items:center;gap:6px;margin:0 0 6px}
+.dft-check ul{margin:0;padding-left:18px;font-size:13px;color:var(--n8);line-height:1.6}
+.dft-a{display:flex;flex-direction:column;gap:10px}
+.dft-h p{margin:4px 0 0}
+.dft-grid{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.dft-col{border:1px solid var(--n2);border-radius:12px;padding:10px;background:#fff;min-width:0}
+.dft-col.stdl{background:var(--p1);border-color:var(--p3)}
+.dft-a .dft-l{margin:0;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--n6)}
+.dft-a .dft-col.stdl .dft-l{color:var(--p6)}
+.dft-a .dft-lt{margin:4px 0 8px;font-size:12px;line-height:1.5;color:var(--n6)}
+.dft-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dft-b{display:flex;gap:8px;align-items:flex-start}
+.dft-a .dft-b p{margin:0;font-size:13px;line-height:1.45;color:var(--n9)}
+.dft-a .dft-b q{display:block;margin-top:3px;font-size:11.5px;line-height:1.4;color:var(--n6);font-style:italic;quotes:"\201C" "\201D";display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dft-a .dft-who{font-size:11px;color:var(--n6)}
+.dft-dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--p5)}
+.dft-b.gen .dft-dot{background:transparent;border:1.5px dashed var(--n5)}
+.dft-warn,.dft-flags li{display:flex;gap:6px;align-items:flex-start;margin:0;font-size:12.5px;color:#9a5b00}
+.dft-flags{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.vp-wrap{position:relative;display:flex;justify-content:center;margin-top:2px}
+.vp{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--n3);background:#fff;border-radius:999px;padding:6px 10px 6px 12px;font:inherit;font-size:12.5px;color:var(--n6);cursor:pointer;transition:background .15s,border-color .15s}
+.vp:hover,.vp[aria-expanded="true"]{background:var(--n1);border-color:var(--n4)}
+.vp b{font-weight:600;color:var(--n9)}
+.vp b+span::before{content:"·";margin-right:8px;color:var(--n4)}
+.vpop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:292px;max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--n3);border-radius:16px;box-shadow:0 14px 36px rgba(15,35,60,.16);padding:8px;text-align:left;z-index:30}
+.vp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;color:var(--n9);cursor:pointer;text-align:left}
+button.vp-row:hover{background:var(--n1)}
+.vp-row .sub{font-size:11.5px;color:var(--n6);margin-left:4px}
+.vp-row.on{color:var(--p6);font-weight:600}
+.vp-h{margin:0;padding:8px 10px 4px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--n6)}
+.vp-hr{height:1px;background:var(--n2);margin:6px 2px}
+.vp-sw{width:34px;height:20px;border-radius:999px;background:var(--n4);position:relative;border:0;cursor:pointer;flex:none;transition:background .15s}
+.vp-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.vp-sw[aria-checked="true"]{background:var(--p5)}
+.vp-sw[aria-checked="true"]::after{left:16px}
+.vp-seg{display:flex;gap:4px;padding:2px 10px 6px}
+.vp-seg button{flex:1;border:1px solid var(--n3);background:#fff;border-radius:999px;padding:6px 0;font:inherit;font-size:12px;color:var(--n7);cursor:pointer}
+.vp-seg button[aria-pressed="true"]{background:var(--p1);border-color:var(--p3);color:var(--p6);font-weight:600}
+.vp-note{margin:0;padding:4px 10px 6px;font-size:11.5px;color:var(--n6)}
 .orb.speaking{animation:orbL 2s ease-in-out infinite}
 .orb.thinking::after{animation:orbS 1.4s linear infinite}
 .iq-side{position:absolute;top:0;right:0;bottom:0;width:340px;max-width:100%;background:#fff;border-left:1px solid var(--n2);box-shadow:-12px 0 32px rgba(0,0,0,.06);padding:16px 18px;overflow:auto;z-index:4;animation:iqSlide .25s}
@@ -2039,7 +2088,7 @@ body.dragk .hg-newzone{display:block}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></symbol><symbol id="i-collapse" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M9 4v16"/><path d="M15 10l-2 2l2 2"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M9 4v16"/><path d="M14 10l2 2l-2 2"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 16v.01"/><path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5"/><path d="M19 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12"/><path d="M19 16h-12a2 2 0 0 0 -2 2"/><path d="M9 8h6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol><symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 4l-8 4l8 4l8 -4l-8 -4"/><path d="M4 12l8 4l8 -4"/><path d="M4 16l8 4l8 -4"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 9l5 -5l5 5"/><path d="M12 4l0 12"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6 -6"/></symbol><symbol id="i-thumb-up" viewBox="0 0 24 24"><path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"/></symbol><symbol id="i-thumb-down" viewBox="0 0 24 24"><path d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21l18 0"/><path d="M9 8l1 0"/><path d="M9 12l1 0"/><path d="M9 16l1 0"/><path d="M14 8l1 0"/><path d="M14 12l1 0"/><path d="M14 16l1 0"/><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/><path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25"/><path d="M12.5 15.5l2 2"/><path d="M15 13l2 2"/></symbol><symbol id="i-list-check" viewBox="0 0 24 24"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></symbol><symbol id="i-file-desc" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 17h6"/><path d="M9 13h6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M5.7 5.7l12.6 12.6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"/><path d="M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M14 4l0 4l-6 0l0 -4"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></symbol><symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M6 15l6 -6l6 6"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></symbol><symbol id="i-message-q" viewBox="0 0 24 24"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M14 18h-1l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4.5"/><path d="M19 22v.01"/><path d="M19 19a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></symbol><symbol id="i-loader" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></symbol><symbol id="i-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M4 5v14l12 -7l-12 -7"/><path d="M20 5l0 14"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/><path d="M12 12l0 .01"/><path d="M3 13a20 20 0 0 0 18 0"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M5 7a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -10"/></symbol><symbol id="i-circle-dashed" viewBox="0 0 24 24"><path d="M8.56 3.69a9 9 0 0 0 -2.92 1.95"/><path d="M3.69 8.56a9 9 0 0 0 -.69 3.44"/><path d="M3.69 15.44a9 9 0 0 0 1.95 2.92"/><path d="M8.56 20.31a9 9 0 0 0 3.44 .69"/><path d="M15.44 20.31a9 9 0 0 0 2.92 -1.95"/><path d="M20.31 15.44a9 9 0 0 0 .69 -3.44"/><path d="M20.31 8.56a9 9 0 0 0 -1.95 -2.92"/><path d="M15.44 3.69a9 9 0 0 0 -3.44 -.69"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9"/><path d="M5 21v-7"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235"/></symbol><symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M11 6h5a2 2 0 0 1 2 2v8"/><path d="M14 9l-3 -3l3 -3"/><path d="M13 18h-5a2 2 0 0 1 -2 -2v-8"/><path d="M10 15l3 3l-3 3"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/></symbol><symbol id="i-users-group" viewBox="0 0 24 24"><path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1"/><path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M17 10h2a2 2 0 0 1 2 2v1"/><path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M3 13v-1a2 2 0 0 1 2 -2h2"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12"/><path d="M9.5 9h.01"/><path d="M14.5 9h.01"/><path d="M9.5 13a3.5 3.5 0 0 0 5 0"/></symbol><symbol id="i-user-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855"/></symbol><symbol id="i-wand" viewBox="0 0 24 24"><path d="M6 21l15 -15l-3 -3l-15 15l3 3"/><path d="M15 6l3 3"/><path d="M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"/><path d="M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"/></symbol><symbol id="i-percent" viewBox="0 0 24 24"><path d="M16 17a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M6 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M6 18l12 -12"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M12 8l0 4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889"/><path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889"/></symbol><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M5 11a2 2 0 0 1 2 2v2h10v-2a2 2 0 1 1 4 0v4a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2"/><path d="M5 11v-5a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v5"/><path d="M6 19v2"/><path d="M18 19v2"/></symbol><symbol id="i-file-search" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/><path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/><path d="M18.5 19.5l2.5 2.5"/></symbol><symbol id="i-file-import" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 13v-8a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5.5m-9.5 -2h7m-3 -3l3 3l-3 3"/></symbol><symbol id="i-selector" viewBox="0 0 24 24"><path d="M8 9l4 -4l4 4"/><path d="M16 15l-4 4l-4 -4"/></symbol><symbol id="i-player-pause" viewBox="0 0 24 24"><path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/></symbol><symbol id="i-player-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M8 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8"/><path d="M4 10a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-volume" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></symbol><symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464"/><path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615"/><path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664"/><path d="M3 3l18 18"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></symbol><symbol id="i-collapse" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M9 4v16"/><path d="M15 10l-2 2l2 2"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M9 4v16"/><path d="M14 10l2 2l-2 2"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 16v.01"/><path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5"/><path d="M19 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12"/><path d="M19 16h-12a2 2 0 0 0 -2 2"/><path d="M9 8h6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol><symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 4l-8 4l8 4l8 -4l-8 -4"/><path d="M4 12l8 4l8 -4"/><path d="M4 16l8 4l8 -4"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 9l5 -5l5 5"/><path d="M12 4l0 12"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6 -6"/></symbol><symbol id="i-thumb-up" viewBox="0 0 24 24"><path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"/></symbol><symbol id="i-thumb-down" viewBox="0 0 24 24"><path d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21l18 0"/><path d="M9 8l1 0"/><path d="M9 12l1 0"/><path d="M9 16l1 0"/><path d="M14 8l1 0"/><path d="M14 12l1 0"/><path d="M14 16l1 0"/><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/><path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25"/><path d="M12.5 15.5l2 2"/><path d="M15 13l2 2"/></symbol><symbol id="i-list-check" viewBox="0 0 24 24"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></symbol><symbol id="i-file-desc" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 17h6"/><path d="M9 13h6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M5.7 5.7l12.6 12.6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"/><path d="M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M14 4l0 4l-6 0l0 -4"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></symbol><symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M6 15l6 -6l6 6"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></symbol><symbol id="i-message-q" viewBox="0 0 24 24"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M14 18h-1l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4.5"/><path d="M19 22v.01"/><path d="M19 19a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></symbol><symbol id="i-loader" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></symbol><symbol id="i-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M4 5v14l12 -7l-12 -7"/><path d="M20 5l0 14"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/><path d="M12 12l0 .01"/><path d="M3 13a20 20 0 0 0 18 0"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><path d="M5 7a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -10"/></symbol><symbol id="i-circle-dashed" viewBox="0 0 24 24"><path d="M8.56 3.69a9 9 0 0 0 -2.92 1.95"/><path d="M3.69 8.56a9 9 0 0 0 -.69 3.44"/><path d="M3.69 15.44a9 9 0 0 0 1.95 2.92"/><path d="M8.56 20.31a9 9 0 0 0 3.44 .69"/><path d="M15.44 20.31a9 9 0 0 0 2.92 -1.95"/><path d="M20.31 15.44a9 9 0 0 0 .69 -3.44"/><path d="M20.31 8.56a9 9 0 0 0 -1.95 -2.92"/><path d="M15.44 3.69a9 9 0 0 0 -3.44 -.69"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9"/><path d="M5 21v-7"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235"/></symbol><symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M11 6h5a2 2 0 0 1 2 2v8"/><path d="M14 9l-3 -3l3 -3"/><path d="M13 18h-5a2 2 0 0 1 -2 -2v-8"/><path d="M10 15l3 3l-3 3"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/></symbol><symbol id="i-users-group" viewBox="0 0 24 24"><path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1"/><path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M17 10h2a2 2 0 0 1 2 2v1"/><path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M3 13v-1a2 2 0 0 1 2 -2h2"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12"/><path d="M9.5 9h.01"/><path d="M14.5 9h.01"/><path d="M9.5 13a3.5 3.5 0 0 0 5 0"/></symbol><symbol id="i-user-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855"/></symbol><symbol id="i-wand" viewBox="0 0 24 24"><path d="M6 21l15 -15l-3 -3l-15 15l3 3"/><path d="M15 6l3 3"/><path d="M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"/><path d="M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"/></symbol><symbol id="i-percent" viewBox="0 0 24 24"><path d="M16 17a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M6 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M6 18l12 -12"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M12 8l0 4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889"/><path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889"/></symbol><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M5 11a2 2 0 0 1 2 2v2h10v-2a2 2 0 1 1 4 0v4a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2"/><path d="M5 11v-5a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v5"/><path d="M6 19v2"/><path d="M18 19v2"/></symbol><symbol id="i-file-search" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/><path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/><path d="M18.5 19.5l2.5 2.5"/></symbol><symbol id="i-file-import" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 13v-8a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5.5m-9.5 -2h7m-3 -3l3 3l-3 3"/></symbol><symbol id="i-selector" viewBox="0 0 24 24"><path d="M8 9l4 -4l4 4"/><path d="M16 15l-4 4l-4 -4"/></symbol><symbol id="i-player-pause" viewBox="0 0 24 24"><path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/></symbol><symbol id="i-player-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M8 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8"/><path d="M4 10a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol></svg>
 
 <!-- Rail Admin Settings: gambaran letak modul, tidak bisa diklik. -->
 <aside class="side" aria-label="Admin Settings menu">
@@ -2198,7 +2247,7 @@ body.dragk .hg-newzone{display:block}
   var METHODS = { sjt: "SJT (penilaian situasi)", bars: "BARS (level hasil observasi)", likert: "Likert (frekuensi)" };
   var WHO = { self: "Diri sendiri", sup: "Atasan langsung", peer: "Rekan kerja" };
 
-  var ui = { pHide: true, qopen: {}, qall: false, chat: [], chatAdded: {}, log: [], edited: {}, seeded: false, mv: null, seed: "empty", room: "demo", locked: false, share: false, view: "list", sel: {}, agent: {}, newJob: false, bl: {}, smeSkip: false, obj: {}, kbe: {}, scale: 5, hrx: {}, adj: {}, lvo: {}, cur: "map", noteOpen: false, asm: "a1", doc: 0, specsDone: false, allDone: false, confirm: false, example: false, typed: false, div: null, divBy: null, role: "iq", msgs: [], peers: {}, typingAt: {}, cursors: { }, draft: null,
+  var ui = { aiOn: true, pHide: true, qopen: {}, qall: false, chat: [], chatAdded: {}, log: [], edited: {}, seeded: false, mv: null, seed: "empty", room: "demo", locked: false, share: false, view: "list", sel: {}, agent: {}, newJob: false, bl: {}, smeSkip: false, obj: {}, kbe: {}, scale: 5, hrx: {}, adj: {}, lvo: {}, cur: "map", noteOpen: false, asm: "a1", doc: 0, specsDone: false, allDone: false, confirm: false, example: false, typed: false, div: null, divBy: null, role: "iq", msgs: [], peers: {}, typingAt: {}, cursors: { }, draft: null,
     jc: { company: "TE · Fintech (consumer app)", size: "250 employees · 12 designers", biz: "Consumer mobile app, two-week release cycle, close work with product and engineering", title: "Product Designer", dept: "Product & Design", grade: "Grade 4", purpose: "" },
     ctx: { scope: "role", values: { Ownership: true, Kolaborasi: true, Keandalan: true, "Belajar Terus": false } },
     edit: {}, merge: { m1: "L3", m2: "accept" }, open: {}, hrMode: "quick", sme: {}, smeEdit: {}, pub: { spec: false, bank: false }, smeCheck: false, smeSent: false, smeDone: false, up: { open: false, tab: "aspect", pick: {}, done: {} } };
@@ -2340,11 +2389,38 @@ body.dragk .hg-newzone{display:block}
       "<li>Fidelitas mid-fi: layar statis dengan interaksi seperlunya, data contoh Product Designer.</li></ol></details></div>";
   }
 
+  /* job description: tulis/tempel, rekam suara (dikte Web Speech id-ID), atau upload file */
+  var jdRec = null;
+  function jdUi() {
+    var jd = ui.jc.jd || "", L = !!ui.jdListening;
+    return '<div class="jd"><div class="row" style="gap:8px;flex-wrap:wrap">' +
+      (aiSRC() ? '<button type="button" class="btn outline sm" data-act="jd-mic" aria-pressed="' + L + '">' + I(L ? "stop" : "mic", "sm") + (L ? "Berhenti merekam" : "Rekam suara") + "</button>" : "") +
+      '<button type="button" class="btn outline sm" data-x="upload">' + I("upload", "sm") + "Upload file</button>" +
+      (jd ? '<button type="button" class="btn subtle sm" data-act="jd-clear">Hapus teks</button>' : "") + "</div>" +
+      '<textarea class="input" id="jdTa" data-jc="jd" rows="5" maxlength="4000" style="margin-top:8px;resize:vertical" aria-label="Existing job description" placeholder="Ketik atau tempel job description di sini. Atau tekan Rekam suara dan ceritakan isinya.">' + esc(jd) + "</textarea>" +
+      '<p class="sub" style="margin-top:4px">' + (L ? "Mendengarkan\u2026 bicaralah, teks muncul di kotak. Tekan Berhenti bila selesai, lalu edit seperlunya." : ui.jdErr ? esc(ui.jdErr) : "Opsional. Bila diisi, AI memakainya sebagai titik awal pertanyaan interview (maksimal 1.200 karakter dikirim). Teks ini dikirim ke penyedia AI saat interview mode AI.") + "</p></div>";
+  }
+  function jdMic() {
+    if (jdRec) { try { jdRec.stop(); } catch (e) { /* abaikan */ } return; }
+    var R = aiSRC(); if (!R) return;
+    var rec = new R(), base = (ui.jc.jd || "").replace(/\s+$/, "");
+    rec.lang = "id-ID"; rec.continuous = true; rec.interimResults = true; ui.jdErr = "";
+    rec.onresult = function (ev) {
+      var t = ""; for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+      ui.jc.jd = ((base ? base + " " : "") + t.trim()).slice(0, 4000);
+      var ta = document.getElementById("jdTa"); if (ta) { ta.value = ui.jc.jd; ta.scrollTop = ta.scrollHeight; }
+    };
+    rec.onerror = function (e) { ui.jdErr = e.error === "not-allowed" || e.error === "service-not-allowed" ? "Mikrofon belum diizinkan di browser ini. Ketik atau tempel teksnya." : e.error === "no-speech" ? "" : "Perekaman terhenti. Coba lagi atau ketik teksnya."; };
+    rec.onend = function () { jdRec = null; ui.jdListening = false; if (ui.cur === "s01") render(true); };
+    jdRec = rec; ui.jdListening = true;
+    try { rec.start(); } catch (e) { jdRec = null; ui.jdListening = false; }
+    render(true);
+  }
   function rS01() {
     return crumbs([{ t: "Job & Position", go: "s01" }, { t: "New job" }]) + '<div class="stack"><section class="card stack" style="gap:12px"><div><h1 class="h1">Create job</h1><p class="sub" style="margin-top:4px">Outside Kelola there is no job index, so HR creates the job here. A new job has no aspects yet: the specification is built from scratch from the SME interview.</p></div>' +
       '<div class="ctx-grid"><div><label class="lbl">Job title</label><input class="input" data-jc="title" value="' + esc(ui.jc.title) + '"></div><div><label class="lbl">Department</label><input class="input" data-jc="dept" value="' + esc(ui.jc.dept) + '"></div>' +
       '<div><label class="lbl">Grade / seniority</label><input class="input" data-jc="grade" value="' + esc(ui.jc.grade) + '"></div><div><label class="lbl">Purpose of the job <span class="opt">optional</span></label><input class="input" data-jc="purpose" value="' + esc(ui.jc.purpose) + '" placeholder="One or two sentences"></div>' +
-      '<div style="grid-column:1/-1"><label class="lbl">Existing job description <span class="opt">optional</span></label><div class="row" style="gap:8px"><button type="button" class="btn outline sm" data-x="upload">' + I("upload", "sm") + 'Upload file</button><span class="sub">or paste text. If given, the AI uses it as a starting point for the interview questions.</span></div></div></div>' +
+      '<div style="grid-column:1/-1"><label class="lbl">Existing job description <span class="opt">optional</span></label>' + jdUi() + '</div></div>' +
       '<div class="row" style="justify-content:flex-end"><button type="button" class="btn primary" data-go="s02">Create job and invite SME ' + I("arrow-right", "sm") + "</button></div></section></div>";
   }
   function rS02() {
@@ -2525,7 +2601,7 @@ body.dragk .hg-newzone{display:block}
     var action = ui.confirm
       ? '<div class="confirm lv-' + cr.lvl + '"><b class="t">' + (cr.lvl === "green" ? "Semua sudah tergali." : cr.lvl === "red" ? "Masih ada yang wajib digali." : "Masih ada bukti yang bisa digali.") + "</b>" +
         "<ul>" + cr.mand.map(function (x) { return "<li><b>" + x[0] + "</b> (wajib)</li>"; }).join("") + open.slice(0, 3).map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" +
-        '<p style="margin:8px 0 0">Kalau diakhiri sekarang, rekomendasinya akan lebih umum di bagian itu.</p><div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="btn gray sm" data-go="s13d">Akhiri saja</button><button type="button" class="btn primary sm" data-act="keep">Gali sebentar</button></div></div>'
+        '<p style="margin:8px 0 0">Kalau diakhiri sekarang, rekomendasinya akan lebih umum di bagian itu.</p><div class="row" style="margin-top:10px;justify-content:flex-end"><button type="button" class="btn gray sm" ' + (aiLive() ? 'data-act="ai-draft"' : 'data-go="s13d"') + '>Akhiri saja</button><button type="button" class="btn primary sm" data-act="keep">Gali sebentar</button></div></div>'
       : '<div class="iq-endlink"><button type="button" class="iq-end" data-act="iq-end"><i class="rd ' + cr.lvl + '"></i>Akhiri interview</button></div>';
     return '<aside class="iq-side mapping"><div class="between"><h3 class="h2">Topik tercakup</h3><span class="sub num"><b class="t" style="color:var(--n9)">' + cov + "</b> dari 6</span><button type=\"button\" class=\"iq-x\" data-act=\"iq-side\" data-v=\"\" aria-label=\"Tutup\">" + I("x", "sm") + '</button></div><ul class="slots" style="margin-top:6px">' + slots + "</ul>" + action + "</aside>";
   }
@@ -2565,7 +2641,7 @@ body.dragk .hg-newzone{display:block}
   function aiApply(s, ans, out) {
     s.turns.push({ q: s.cur.question, topic: s.cur.topic, a: ans, out: out });
     out.slots_filled.forEach(function (x) { var l = s.filled[x.topic] = s.filled[x.topic] || []; if (l.indexOf(x.slot) < 0) l.push(x.slot); });
-    out.extracted.forEach(function (x) { s.items.push({ topic: x.topic, kind: x.kind, text: x.text }); });
+    out.extracted.forEach(function (x) { s.items.push({ topic: x.topic, kind: x.kind, text: x.text, quote: (x.evidence || []).join(" … ").slice(0, 600), ev: (x.evidence || []).slice(), turn: s.turns.length - 1 }); });
     if (out.next.action === "probe" && out.next.topic === s.cur.topic) s.probes[s.cur.topic] = (s.probes[s.cur.topic] || 0) + 1;
     s.cur = { topic: out.next.topic, question: out.next.question }; s.last = out.next; s.draft = ""; s.edit = false;
   }
@@ -2589,12 +2665,30 @@ body.dragk .hg-newzone{display:block}
     return vs.slice().sort(function (a, b) { return sc(b) - sc(a); })[0];
   }
   function aiVoiceUi() {
-    var vs = aiVoices(), nv = aiNeuralVoice(), cur = aiPick(), s = aiSess();
-    var opts = '<optgroup label="Natural (AI)">' + AI_NV.map(function (x) { return '<option value="ai:' + x[0] + '"' + (nv === x[0] && !(s && s.neuralOff) ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</optgroup>" +
-      (vs.length ? '<optgroup label="Suara browser">' + vs.map(function (v) { return '<option value="' + esc(v.name) + '"' + ((!nv || (s && s.neuralOff)) && cur && v.name === cur.name ? " selected" : "") + ">" + esc(v.name) + "</option>"; }).join("") + "</optgroup>" : "");
-    return '<div class="ai-voice"><label>Suara<select id="aiVoice">' + opts + '</select></label>' +
-      '<label>Kecepatan<select id="aiRate">' + [[0.85, "Pelan"], [1, "Normal"], [1.15, "Cepat"]].map(function (x) { return '<option value="' + x[0] + '"' + ((ui.aiRate || 1) === x[0] ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select></label></div>" +
-      (s && s.neuralOff ? '<p class="sub" style="margin:0;text-align:center">Suara natural tidak tersedia, memakai suara browser.</p>' : "");
+    var vs = aiVoices(), nv = aiNeuralVoice(), cur = aiPick(), s = aiSess(), off = !!(s && s.neuralOff), neural = nv && !off;
+    var rates = [[0.85, "Pelan"], [1, "Normal"], [1.15, "Cepat"]], rl = rates.filter(function (x) { return x[0] === (ui.aiRate || 1); })[0][1];
+    var nm = neural ? AI_NV.filter(function (x) { return x[0] === nv; })[0][1].split(" (")[0] : cur ? cur.name : "Suara browser";
+    var pill = '<button type="button" class="vp" data-act="ai-menu" aria-expanded="' + !!ui.aiMenu + '" aria-haspopup="true">' + I(s && s.mute ? "volume-off" : "volume") + (s && s.mute ? "<span>Suara mati</span>" : "<b>" + esc(nm) + "</b><span>" + rl + "</span>") + I("chevron-down", "sm") + "</button>";
+    var pop = "";
+    if (ui.aiMenu) {
+      pop = '<div class="vpop" role="menu"><div class="vp-row" style="cursor:default"><span>Bacakan pertanyaan</span><button type="button" class="vp-sw" role="switch" aria-checked="' + !(s && s.mute) + '" aria-label="Bacakan pertanyaan" data-act="ai-mute"></button></div><div class="vp-hr"></div>' +
+        '<p class="vp-h">Natural (AI)</p>' + AI_NV.map(function (x) { var on = neural && nv === x[0], p = x[1].split(" ("); return '<button type="button" class="vp-row' + (on ? " on" : "") + '" role="menuitemradio" aria-checked="' + on + '" data-act="ai-voice" data-v="ai:' + x[0] + '"><span>' + p[0] + ' <span class="sub">' + (p[1] || "").replace(")", "") + "</span></span>" + (on ? I("check", "sm") : "") + "</button>"; }).join("") +
+        (vs.length ? '<p class="vp-h">Suara browser</p>' + vs.map(function (v) { var on = !neural && cur && v.name === cur.name; return '<button type="button" class="vp-row' + (on ? " on" : "") + '" role="menuitemradio" aria-checked="' + on + '" data-act="ai-voice" data-v="' + esc(v.name) + '"><span>' + esc(v.name) + "</span>" + (on ? I("check", "sm") : "") + "</button>"; }).join("") : "") +
+        '<div class="vp-hr"></div><p class="vp-h">Kecepatan</p><div class="vp-seg">' + rates.map(function (x) { return '<button type="button" aria-pressed="' + ((ui.aiRate || 1) === x[0]) + '" data-act="ai-rate" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+        (off ? '<p class="vp-note">Suara natural tidak tersedia saat ini, memakai suara browser.</p>' : "") + "</div>";
+    }
+    return '<div class="vp-wrap">' + pill + pop + "</div>";
+  }
+  function aiSample() {
+    var s = aiSess(); if (!s || s.mute || s.busy) return;
+    var wasL = s.listening;
+    if (wasL) { clearTimeout(aiSil); if (aiRec) { aiRec.onend = null; aiRec.onerror = null; aiRec.onresult = null; try { aiRec.abort(); } catch (x) { /* abaikan */ } aiRec = null; } s.listening = false; }
+    aiAudioStop(); try { window.speechSynthesis.cancel(); } catch (x) { /* abaikan */ }
+    s.speaking = true; var tk = s.tok = (s.tok || 0) + 1; render(true);
+    aiSpeak("Halo, ini suara untuk pertanyaan interview. Bagaimana menurut Anda?", function () {
+      if (s.tok !== tk || aiSess() !== s) return;
+      s.speaking = false; if (wasL && !s.busy) aiListen(); else render(true);
+    });
   }
   /* suara natural dari server (OpenAI TTS); bila gagal, jatuh ke suara bawaan browser */
   var aiAudio = null, aiBlobs = {}, AI_NV = [["coral", "Coral (hangat)"], ["nova", "Nova (ceria)"], ["sage", "Sage (tenang)"], ["shimmer", "Shimmer (lembut)"], ["ash", "Ash (pria)"], ["alloy", "Alloy (netral)"]];
@@ -2634,7 +2728,7 @@ body.dragk .hg-newzone{display:block}
       for (var i = 0; i < e.results.length; i++) { if (e.results[i].isFinal) fin += e.results[i][0].transcript; else itm += e.results[i][0].transcript; }
       s.draft = (base + " " + fin + " " + itm).replace(/\s+/g, " ").trim();
       var ta = document.getElementById("aiTa"); if (ta) ta.value = s.draft;
-      clearTimeout(aiSil); aiSil = setTimeout(aiFinish, 3000);
+      clearTimeout(aiSil); aiSil = setTimeout(function () { aiFinish(); }, 3000);
     };
     rec.onerror = function (e) {
       s.listening = false;
@@ -2644,13 +2738,13 @@ body.dragk .hg-newzone{display:block}
     };
     rec.onend = function () {
       var f = s.finishing; s.finishing = false; s.listening = false; aiRec = null;
-      if (f && (s.draft || "").trim()) aiSend(); else render(true);
+      if (f && (s.draft || "").trim()) aiSend(); else { render(true); if (s.stopped) { s.stopped = false; var ta = document.getElementById("aiTa"); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } } }
     };
     try { rec.start(); s.listening = true; s.err = null; render(true); } catch (e) { s.listening = false; }
   }
-  function aiFinish() {
+  function aiFinish(manual) {
     var s = aiSess(); clearTimeout(aiSil); if (!s || !aiRec) return;
-    s.finishing = true; try { aiRec.stop(); } catch (e) { s.finishing = false; }
+    s.finishing = manual !== true; s.stopped = manual === true; try { aiRec.stop(); } catch (e) { s.finishing = false; s.stopped = false; }
   }
   function aiAsk() {
     var s = aiSess(); if (!s || s.done) return;
@@ -2665,7 +2759,14 @@ body.dragk .hg-newzone{display:block}
   /* konteks tahap 1 (diisi HR) yang dikirim bersama setiap jawaban; server membatasi panjangnya */
   function aiJob() {
     var j = ui.jc;
-    return { title: j.title, department: j.dept, grade: j.grade, purpose: j.purpose, company: j.company, size: j.size, business: j.biz, scope: ui.ctx.scope, values: Object.keys(ui.ctx.values).filter(function (v) { return ui.ctx.values[v]; }) };
+    return { title: j.title, department: j.dept, grade: j.grade, purpose: j.purpose, jd: (j.jd || "").slice(0, 1200), company: j.company, size: j.size, business: j.biz, scope: ui.ctx.scope, values: Object.keys(ui.ctx.values).filter(function (v) { return ui.ctx.values[v]; }) };
+  }
+  /* pembuka dari konteks tahap 1 (jabatan, departemen, tujuan) + minta contoh nyata seminggu terakhir */
+  function aiOpener(p) {
+    var j = ui.jc || {}, t = (j.title || "").trim() || "posisi ini", d = (j.dept || "").trim(), pu = (j.purpose || "").replace(/\s+/g, " ").trim();
+    if (pu.length > 120) pu = pu.slice(0, 117).replace(/\s+\S*$/, "") + "\u2026";
+    if (p === "incumbent") return "Terima kasih sudah meluangkan waktu. Coba ingat seminggu terakhir Anda sebagai " + t + (d ? " di " + d : "") + ": pekerjaan apa saja yang Anda kerjakan, mulai dari yang paling sering?";
+    return "Halo Iqbal. " + (d ? "Dari data yang diisi HR, posisi " + t + " ini ada di " + d + (pu ? " dengan tujuan: " + pu + (/[.!?\u2026]$/.test(pu) ? "" : ".") : ".") + " " : "") + "Coba bayangkan seminggu terakhir tim Anda: apa saja pekerjaan utama yang dikerjakan " + t + " di sana?";
   }
   function aiSend() {
     var s = aiSess(), ta = document.getElementById("aiTa"), ans = ((ta ? ta.value : s.draft) || "").trim(), who = aiProf() === "incumbent" ? "Doni" : "Iqbal";
@@ -2701,29 +2802,133 @@ body.dragk .hg-newzone{display:block}
         '<label class="ai-f">Kode akses<input type="password" id="aiCode" class="input" autocomplete="off" value="' + esc(code) + '"></label>' +
         '<label class="ai-c"><input type="checkbox" id="aiConsent"' + (s && s.gateOk ? " checked" : "") + '> Saya setuju jawaban saya diproses AI untuk uji coba ini.</label>' +
         '<button type="button" class="btn primary" data-act="ai-start">' + I("sparkles", "sm") + "Mulai</button>" +
-        '<button type="button" class="btn gray" data-act="iq-mode" style="margin-top:8px">Kembali ke mode contoh</button></div></div>');
+        '<button type="button" class="btn gray" data-act="iq-mode" style="margin-top:8px">Lihat mode contoh (data simulasi)</button></div></div>');
     }
     var m = iqMap(), cov = m.filter(function (x) { return x[2] === "full"; }).length, crit = iqCrit(m, cov);
     var head = '<div class="iq-top">' + job + '<span class="iq-tools">' + tools + '<button type="button" class="iq-end" data-act="iq-end" title="Akhiri interview"><i class="rd ' + crit.lvl + '"></i>Akhiri</button><button type="button" class="iq-btn" data-act="iq-side" data-v="hist" title="Lihat percakapan" aria-pressed="' + (ui.iqSide === "hist") + '">' + I("history", "sm") + "</button></span></div>";
     var side = ui.iqSide ? iqSide(m, cov) : "";
-    if (s.done) return shell(head, '<div class="iq-main"><p class="iq-topic">Interview selesai</p><h1 class="iq-q">Terima kasih, ' + who + ". Cukup untuk menyusun draf.</h1><p class=\"iq-hint\">Review SME berikutnya masih memakai data contoh, bukan jawabanmu.</p><button type=\"button\" class=\"btn primary\" data-go=\"s13d\">" + I("sparkles", "sm") + "Buat draf</button></div>", side);
+    if (s.done) return shell(head, '<div class="iq-main"><p class="iq-topic">Interview selesai</p><h1 class="iq-q">Terima kasih, ' + who + ". Cukup untuk menyusun draf.</h1><p class=\"iq-hint\">Draf disusun dari jawabanmu. Review SME setelah itu masih memakai data contoh.</p><button type=\"button\" class=\"btn primary\" data-act=\"ai-draft\">" + I("sparkles", "sm") + "Buat draf</button></div>", side);
     var T = AI_T[p], ti = Math.max(0, T.map(function (t) { return t.id; }).indexOf(s.cur.topic));
     var sum = s.last && s.last.action === "summarize" && !s.summaryOK && !s.edit;
-    var hint = s.busy ? "Memahami jawabanmu…" : s.listening ? "Mendengarkan… diam 3 detik untuk mengirim, atau ketuk mikrofon bila sudah selesai" : s.speaking ? "AI sedang bertanya…" : !aiSRC() ? "Browser ini belum mendukung suara. Pakai Chrome atau Safari, atau ketik jawabanmu." : s.voiceOff ? "Mikrofon tidak aktif. Ketik jawabanmu." : "Ketuk mikrofon untuk bicara, atau ketik";
+    var hint = s.busy ? "Memahami jawabanmu…" : s.listening ? "Mendengarkan… diam 3 detik untuk mengirim otomatis, atau ketuk stop untuk berhenti dan mengedit dulu" : s.speaking ? "AI sedang bertanya…" : !aiSRC() ? "Browser ini belum mendukung suara. Pakai Chrome atau Safari, atau ketik jawabanmu." : s.voiceOff ? "Mikrofon tidak aktif. Ketik jawabanmu." : "Ketuk mikrofon untuk bicara, atau ketik";
     var input = sum ? '<div class="iq-ctl"><button type="button" class="btn primary" data-act="ai-yes">Ya, betul</button><button type="button" class="btn gray" data-act="ai-edit">Ada yang perlu diubah</button></div>' :
       '<div class="iq-type"><textarea id="aiTa" placeholder="Bicara, atau tulis jawabanmu di sini…" rows="3"' + (s.busy ? " disabled" : "") + ">" + esc(s.draft || "") + '</textarea></div><div class="iq-ctl">' +
-      (aiSRC() && !s.voiceOff ? '<button type="button" class="iq-mic ' + (s.busy ? "thinking" : s.listening ? "listening" : "") + '" data-act="ai-mic" aria-label="' + (s.listening ? "Selesai bicara" : "Bicara") + '" title="' + (s.listening ? "Selesai bicara" : "Bicara") + '">' + I(s.listening ? "stop" : "mic") + "</button>" : "") +
-      '<button type="button" class="btn primary" data-act="ai-send"' + (s.busy ? " disabled" : "") + ">" + I("send", "sm") + (s.busy ? "Memahami…" : "Kirim") + '</button></div><p class="iq-hint">' + hint + '</p><button type="button" class="iq-mode" data-act="ai-mute">' + (s.mute ? "Suara pertanyaan: mati" : "Suara pertanyaan: nyala") + "</button>" + aiVoiceUi();
+      (aiSRC() && !s.voiceOff ? '<button type="button" class="iq-mic ' + (s.busy ? "thinking" : s.listening ? "listening" : "") + '" data-act="ai-mic" aria-label="' + (s.listening ? "Berhenti, lalu edit" : "Bicara") + '" title="' + (s.listening ? "Berhenti, lalu edit teks" : "Bicara") + '">' + I(s.listening ? "stop" : "mic") + "</button>" : "") +
+      '<button type="button" class="btn primary" data-act="ai-send"' + (s.busy ? " disabled" : "") + ">" + I("send", "sm") + (s.busy ? "Memahami…" : "Kirim") + '</button></div><p class="iq-hint">' + hint + '</p>';
     var err = s.err ? '<p class="ai-err">' + esc(s.err) + ' <button type="button" class="ai-lk" data-act="ai-skip">Lanjut dengan pertanyaan naskah</button></p>' : "";
     return shell(head, '<div class="iq-main"><p class="iq-topic">' + esc(T[ti].name) + " · " + (ti + 1) + ' dari 6</p><h1 class="iq-q" key="' + s.turns.length + '">' + esc(s.cur.question) + '</h1><div class="orb ' + (s.busy ? "thinking" : s.listening ? "listening" : s.speaking ? "speaking" : "") + '"><span class="orb-ring"></span><span class="orb-ring r2"></span></div>' + input + err + "</div>", side);
   }
+
+  /* ===== Draf AI: hasil interview (mode AI) dikirim ke /api/draft; kutipan di draf diambil dari jawaban asli ===== */
+  var DR_ERR = { bad_code: "Kode akses salah atau kedaluwarsa. Kembali ke interview dan masukkan kode lagi.", rate_limited: "Terlalu banyak permintaan. Coba lagi beberapa menit lagi.", not_configured: "Server AI belum dikonfigurasi.", too_little_evidence: "Belum cukup jawaban untuk menyusun draf. Jawab beberapa pertanyaan lagi di interview, lalu coba lagi.", invalid_output: "AI belum bisa menyusun draf yang lolos pemeriksaan. Coba buat ulang.", llm_failed: "AI belum bisa menyusun draf. Coba buat ulang." };
+  function aiEvidence() {
+    var list = [], unc = [], code = "", n = 0;
+    [["sme", "Iqbal"], ["incumbent", "Doni"]].forEach(function (pr) {
+      var s = ui.ais && ui.ais[pr[0]]; if (!s || !s.started) return;
+      code = code || s.code;
+      s.items.forEach(function (x) { n++; list.push({ id: "e" + n, role: pr[0], who: pr[1], topic: x.topic, kind: x.kind, text: x.text, quote: x.quote || x.text, ev: x.ev && x.ev.length ? x.ev : [x.quote || x.text], turn: x.turn }); });
+      AI_T[pr[0]].forEach(function (t) { if ((s.filled[t.id] || []).length < t.slots.length) unc.push(t.id); });
+    });
+    return { list: list, uncovered: unc, code: code };
+  }
+  function aiDraftStart(force) {
+    var e = aiEvidence(), nb = e.list.filter(function (x) { return x.kind === "behaviour"; }).length;
+    if (ui.draft && ui.draft.status === "loading") { go("s13d"); return; }
+    if (!force && ui.draft && ui.draft.status === "ready" && ui.draft.evCount === e.list.length) { go("s13d"); return; }
+    if (!e.code || nb < 3) { ui.draft = { status: "error", err: DR_ERR.too_little_evidence, evCount: e.list.length }; go("s13d"); return; }
+    var d = ui.draft = { status: "loading", t0: Date.now(), evCount: e.list.length, evList: e.list };
+    go("s13d");
+    fetch("/api/draft", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: e.code, job: aiJob(), evidence: e.list.map(function (x) { return { id: x.id, role: x.role, who: x.who, topic: x.topic, kind: x.kind, text: x.text, quote: x.quote }; }), uncovered: e.uncovered }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { st: r.status, j: j }; }); })
+      .then(function (x) {
+        if (ui.draft !== d) return;
+        if (x.st === 200 && x.j.draft) { d.status = "ready"; d.data = x.j.draft; d.at = Date.now(); }
+        else { d.status = "error"; d.err = DR_ERR[x.j.error] || (x.st === 404 || x.st === 405 ? "Server AI tidak ditemukan di alamat ini. Jalankan lewat node server.js atau buka situs yang sudah di-deploy." : "Tidak bisa terhubung ke server AI."); }
+        if (ui.cur === "s13d") render(true);
+      })
+      .catch(function () { if (ui.draft !== d) return; d.status = "error"; d.err = "Tidak bisa terhubung ke server AI."; if (ui.cur === "s13d") render(true); });
+  }
+  function drBeh(b, std) {
+    var ai = b.kind !== "i";
+    return '<li class="dft-b ' + (ai ? "gen" : "frm") + (std ? " stdl" : "") + '"><i class="dft-dot"></i><div><p>' + esc(b.t) + "</p>" +
+      (!ai && b.quote ? '<q title="' + esc(b.quote) + '">' + esc(b.quote) + '</q><span class="dft-who">' + esc(b.who || "") + (b.role === "incumbent" ? " · incumbent" : " · SME") + "</span>" : "") + "</div></li>";
+  }
+  function drAspect(a) {
+    var e = EV[a.ev] || EV.weak, head = '<div class="dft-h"><div><h3 class="h2">' + esc(a.name) + '</h3><p class="sub">' + esc(a.def) + "</p></div></div>";
+    var chips = '<div class="dft-chips"><span class="badge gray">' + esc(a.cluster) + '</span>' + (a.level ? '<span class="badge gray">Level standar ' + a.level + " dari " + a.scale + (a.levelConf === "low" ? " · belum pasti" : "") + "</span>" : "") +
+      (a.ev ? tip(a.evWhy, '<span class="badge ' + e[1] + '">' + e[0] + " evidence</span>", "tip-start") : "") + '<span class="badge orange">Baru di library</span>' + (a.dir === "situational" && a.cond ? '<span class="badge gray">Bila ' + esc(a.cond) + "</span>" : "") + "</div>";
+    if (a.failed) return '<section class="card dft-a">' + head + chips + '<p class="dft-warn">' + I("alert", "sm") + " " + esc(a.flags[0] || "Belum bisa disusun.") + "</p></section>";
+    var cols = "";
+    for (var l = 1; l <= a.scale; l++) {
+      cols += '<div class="dft-col' + (l === a.level ? " stdl" : "") + '"><p class="dft-l">Level ' + l + (l === a.level ? " · standar" : "") + '</p><p class="dft-lt">' + esc(a.levelTexts[l - 1]) + "</p><ul>" + (a.behaviours[l] || []).map(function (b) { return drBeh(b, l === a.level); }).join("") + "</ul></div>";
+    }
+    var fl = a.flags.length ? '<ul class="dft-flags">' + a.flags.map(function (f) { return "<li>" + I("alert", "sm") + esc(f) + "</li>"; }).join("") + "</ul>" : "";
+    return '<section class="card dft-a">' + head + chips + '<div class="dft-grid">' + cols + "</div>" + fl + "</section>";
+  }
+  /* Data Review: contoh (a1–a4) atau hasil draf AI. SK/LVKB/QUOTES diganti di tempat supaya UI Review yang sama bisa dipakai. */
+  var dataMode = "sample", dataTag = null, SAMPLE_SNAP = null;
+  function aiDataOn() { return dataMode === "ai"; }
+  function dataSync() {
+    var d = ui.draft, want = ui.cur === "s13d" && ui.aiOn && ui.mode !== "present" && d && d.status === "ready" && d.data;
+    if (want) { if (dataMode === "ai" && dataTag === d.data) return; dataApplyAI(d.data); }
+    else if (dataMode === "ai") dataRestore();
+  }
+  var AI_SNAP = null;
+  function dataRestore() {
+    if (!SAMPLE_SNAP) return;
+    AI_SNAP = { tag: dataTag, sk: JSON.stringify(SK), lv: JSON.stringify(LVKB) };
+    SK.length = 0; JSON.parse(SAMPLE_SNAP.sk).forEach(function (k) { SK.push(k); });
+    Object.keys(LVKB).forEach(function (k) { delete LVKB[k]; }); var l = JSON.parse(SAMPLE_SNAP.lv); Object.keys(l).forEach(function (k) { LVKB[k] = l[k]; });
+    ui.scale = SAMPLE_SNAP.scale; dataMode = "sample"; dataTag = null; ui.b7 = null; ui.seeded = false;
+  }
+  function drQuote(b, dr) {
+    var idx = {}, out = [], L = ui.draft && ui.draft.data === dr ? ui.draft.evList : null;
+    (L || []).forEach(function (e) { idx[e.id] = e; });
+    (b.evIds || []).forEach(function (id) { var e = idx[id]; if (e) (e.ev || [e.quote]).forEach(function (t) { if (t && out.indexOf(t) < 0) out.push(t); }); });
+    return out.length ? out.join(" \u2026 ") : (b.quote || "");
+  }
+  function dataApplyAI(dr) {
+    if (!SAMPLE_SNAP) SAMPLE_SNAP = { sk: JSON.stringify(SK), lv: JSON.stringify(LVKB), scale: ui.scale };
+    if (AI_SNAP && AI_SNAP.tag === dr) {
+      SK.length = 0; JSON.parse(AI_SNAP.sk).forEach(function (k) { SK.push(k); });
+      Object.keys(LVKB).forEach(function (k) { delete LVKB[k]; }); var lk = JSON.parse(AI_SNAP.lv); Object.keys(lk).forEach(function (k) { LVKB[k] = lk[k]; });
+      ui.scale = 5; ui.b7 = null; ui.seeded = true; dataMode = "ai"; dataTag = dr; return;
+    }
+    SK.length = 0; Object.keys(LVKB).forEach(function (k) { delete LVKB[k]; });
+    ui.scale = 5; ui.b7 = null; ui.seeded = true;
+    dr.aspects.filter(function (a) { return !a.failed; }).forEach(function (a, i) {
+      var id = "d" + (i + 1), std = a.level || 3, arr = a.behaviours[std] || [], map = {};
+      var kb = [], kbs = [];
+      arr.forEach(function (b) { kb.push(b.t); kbs.push([b.kind === "i" ? (b.who || "Iqbal") : "AI"]); if (b.kind === "i" && b.quote) QUOTES[b.t] = [[b.who || "Iqbal", drQuote(b, dr)]]; });
+      SK.push({ id: id, ai: true, freq: a.freq || "daily", name: a.name, cluster: a.cluster || "Teknikal", icon: "bulb", change: "New", level: std, scale: 5, dir: a.dir || "expected", pri: a.pri || "main", cond: a.cond || "", quote: "", def: a.def,
+        low: a.low || "", high: a.high || "", kb: kb, kbs: kbs, ref: "", refOk: false, src: [], hrEdited: false, recLevel: std, recScale: 5, lv: (a.levelTexts || []).slice(), mgr: "pending", hr: "pending", mgrNote: null,
+        ev: a.ev, evWhy: a.evWhy, match: null, link: "new", flags: a.flags || [], levelConf: a.levelConf });
+      LVKB[id] = {};
+      for (var l = 1; l <= 5; l++) LVKB[id][l] = (a.behaviours[l] || []).map(function (b) { return b.kind === "i" ? ["i", b.t, b.who || "Iqbal", drQuote(b, dr)] : ["ai", b.t]; });
+    });
+    dataMode = "ai"; dataTag = dr;
+  }
+  function rS13ai() {
+    var d = ui.draft, cur = aiEvidence().list.length;
+    var top = function (btns) { return '<div class="dft-top"><div><h1 class="h1">Review SME · Draf AI</h1><p class="sub" style="margin-top:4px">Disusun dari jawaban interview. Titik penuh = dari jawaban, titik putus-putus = disusun AI.</p></div><div class="row" style="gap:8px">' + btns + "</div></div>"; };
+    if (!d) return '<div class="stack"><section class="card stack dft-empty">' + top("") + '<p>Belum ada draf. Selesaikan interview dalam mode AI, lalu pilih "Buat draf".</p><div class="row"><button type="button" class="btn primary" data-go="s12">' + I("arrow-left", "sm") + "Ke interview</button></div></section></div>";
+    if (d.status === "loading") return '<div class="stack"><section class="card stack dft-empty">' + top("") + '<div class="dft-load"><span class="dft-spin">' + I("loader") + '</span><div><b>Menyusun draf…</b><p class="sub">AI mengelompokkan aspek, lalu menyusun level dan behaviour tiap aspek. Biasanya 20 sampai 60 detik.</p></div></div></section></div>';
+    if (d.status === "error") return '<div class="stack"><section class="card stack dft-empty">' + top("") + '<p class="ai-err">' + esc(d.err) + '</p><div class="row" style="gap:8px"><button type="button" class="btn gray" data-go="s12">Kembali ke interview</button><button type="button" class="btn primary" data-act="ai-draft-redo">' + I("refresh", "sm") + "Coba lagi</button></div></section></div>";
+    var dt = d.data, nflag = dt.flags.length, nb = dt.aspects.reduce(function (s, a) { return s + (a.failed ? 0 : [1, 2, 3, 4, 5].reduce(function (z, l) { return z + (a.behaviours[l] || []).length; }, 0)); }, 0);
+    var stale = d.evCount !== cur;
+    var banner = stale ? '<div class="dft-stale">' + I("info", "sm") + "<span>Ada jawaban baru sejak draf ini dibuat.</span><button type=\"button\" class=\"btn primary sm\" data-act=\"ai-draft-redo\">Perbarui draf</button></div>" : "";
+    var check = nflag ? '<section class="card dft-check"><h3 class="h2">' + I("alert", "sm") + "Perlu dicek (" + nflag + ')</h3><ul>' + dt.flags.map(function (f) { return "<li>" + esc(f.note) + "</li>"; }).join("") + "</ul></section>" : "";
+    return '<div class="stack"><section class="card stack" style="gap:10px">' + top('<button type="button" class="btn gray" data-act="ai-draft-redo">' + I("refresh", "sm") + 'Buat ulang</button>') +
+      '<div class="dft-chips"><span class="badge gray">' + dt.aspects.length + ' aspek</span><span class="badge gray">' + nb + ' behaviour</span><span class="badge gray">' + dt.stats.behaviours + ' bukti dari interview</span><span class="sub">' + Math.round((dt.stats.ms || 0) / 1000) + ' dtk</span></div>' +
+      '<p class="sub" style="margin:0">Draf ini belum bisa diedit. Tabel Review dengan data simulasi ada di mode contoh (tombol di layar Interview).</p></section>' + banner + check + dt.aspects.map(drAspect).join("") + "</div>";
+  }
   function rS12() {
-    if (ui.aiOn) return rS12ai();
+    if (ui.aiOn && ui.mode !== "present") return rS12ai();
     var m = iqMap(), cov = m.filter(function (x) { return x[2] === "full"; }).length, st = ui.iqState || "idle";
     var crit = iqCrit(m, cov);
     var done = ui.iq >= IQ.length, t = IQ[Math.min(ui.iq, IQ.length - 1)];
     var dots = m.map(function (x, i) { return '<i class="d-' + x[2] + (!done && i === t.s ? " cur" : "") + '" title="' + IQ_ID[i] + '"></i>'; }).join("");
-    var head = '<div class="iq-top"><span class="iq-job">Interview · ' + (ui.cur === "s12b" ? "Incumbent · " : "") + 'Product Designer</span><span class="iq-tools">' + '<button type="button" class="iq-mode" data-act="iq-mode" title="Coba interview dengan AI">' + I("sparkles", "sm") + 'Mode contoh</button><button type="button" class="iq-end" data-act="iq-end" title="Akhiri interview"><i class="rd ' + crit.lvl + '"></i>Akhiri</button>' +
+    var head = '<div class="iq-top"><span class="iq-job">Interview · ' + (ui.cur === "s12b" ? "Incumbent · " : "") + 'Product Designer</span><span class="iq-tools">' + (ui.mode === "present" ? "" : '<button type="button" class="iq-mode" data-act="iq-mode" title="Pindah ke interview dengan AI">' + I("sparkles", "sm") + 'Mode contoh</button>') + '<button type="button" class="iq-end" data-act="iq-end" title="Akhiri interview"><i class="rd ' + crit.lvl + '"></i>Akhiri</button>' +
       '<button type="button" class="iq-btn" data-act="iq-side" data-v="hist" title="Lihat percakapan" aria-pressed="' + (ui.iqSide === "hist") + '">' + I("history", "sm") + '</button></span></div>';
     var live = st === "listening" ? '<p class="iq-live" id="iqLive"><span class="iq-cur"></span></p>' : (ui.typed ? '<p class="iq-live draft">' + esc(IQ_EX) + "</p>" : "");
     var typing = ui.iqType && st === "idle" ? '<div class="iq-type"><textarea id="iqTa" placeholder="Tulis jawaban Anda…" rows="3">' + (ui.typed ? esc(IQ_EX) : "") + '</textarea></div>' : "";
@@ -2760,19 +2965,7 @@ body.dragk .hg-newzone{display:block}
     }, 180);
   }
 
-  document.addEventListener("change", function (e) {
-    var el = e.target; if (!el || (el.id !== "aiVoice" && el.id !== "aiRate")) return;
-    var s = aiSess(); if (el.id === "aiVoice") { ui.aiVoice = el.value; if (s) s.neuralOff = false; } else ui.aiRate = parseFloat(el.value) || 1;
-    if (!s || s.mute || s.busy) return;
-    var wasL = s.listening;
-    if (wasL) { clearTimeout(aiSil); if (aiRec) { aiRec.onend = null; aiRec.onerror = null; aiRec.onresult = null; try { aiRec.abort(); } catch (x) { /* abaikan */ } aiRec = null; } s.listening = false; }
-    aiAudioStop(); try { window.speechSynthesis.cancel(); } catch (x) { /* abaikan */ }
-    s.speaking = true; var tk = s.tok = (s.tok || 0) + 1; render(true);
-    aiSpeak("Halo, ini suara untuk pertanyaan interview. Bagaimana menurut Anda?", function () {
-      if (s.tok !== tk || aiSess() !== s) return;
-      s.speaking = false; if (wasL && !s.busy) aiListen(); else render(true);
-    });
-  });
+  document.addEventListener("click", function (e) { if (ui.aiMenu && !(e.target.closest && e.target.closest(".vp-wrap"))) { ui.aiMenu = false; render(true); } });
   try { if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = function () { if (ui.aiOn && aiSess() && !aiSess().listening) render(true); }; } catch (e) { /* abaikan */ }
   document.addEventListener("input", function (e) { if (e.target && e.target.dataset && e.target.dataset.jc) ui.jc[e.target.dataset.jc] = e.target.value; if (e.target && e.target.id === "aiTa") { var s = aiSess(); if (s) s.draft = e.target.value; } });
 
@@ -2928,6 +3121,7 @@ body.dragk .hg-newzone{display:block}
   function seedDoc() {
     if (ui.seeded) return; ui.seeded = true;
     var a1 = sk("a1"), a3 = sk("a3");
+    if (!a1 || !a3) return;
     if (a1.kb[1]) { ui.edited[a1.kb[1]] = { who: "Rina", what: "mengubah kata", ago: "5 mnt lalu" }; ui.log.push({ who: "Rina", msg: "mengubah kata “" + a1.kb[1] + "”", ago: "5 mnt lalu" }); }
     if (a3.kb[0]) { ui.edited[a3.kb[0]] = { who: "Iqbal", what: "menyetujui", ago: "12 mnt lalu" }; ui.log.push({ who: "Iqbal", msg: "menyetujui “" + a3.kb[0] + "”", ago: "12 mnt lalu" }); }
     ui.log.push({ who: "Agen", msg: "menyusun draf gabungan dari 3 wawancara", ago: "1 jam lalu" });
@@ -2955,10 +3149,10 @@ body.dragk .hg-newzone{display:block}
     if (a1.dup && !a1.dupDone) sugs += '<div class="sug"><span><b>Hal yang sama disebut dua kali.</b> “' + a1.kb[a1.dup.a] + '” (Iqbal, Rina) dan “' + a1.kb[a1.dup.b] + '” (Rina).</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="dup-merge" data-id="a1">Gabungkan</button><button type="button" class="btn outline sm" data-act="dup-keep" data-id="a1">Pertahankan keduanya</button></span></div>';
     var di = a3.kb.indexOf("Menulis spesifikasi handoff yang bisa dipahami developer");
     if (di >= 0 && !ag.doni) sugs += '<div class="sug"><span><b>Hanya satu SME yang menyebut ini.</b> “' + a3.kb[di] + '” berasal dari Doni saja. Pertahankan, atau cek dulu ke Iqbal dan Rina?</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="agent-keep">Pertahankan</button><button type="button" class="btn outline sm" data-act="agent-rm">Hapus</button></span></div>';
-    if (!ag.cov) sugs += '<div class="sug"><span><b>Cakupan tipis.</b> “' + esc(sk("a2").name) + '” belum punya behaviour dari SME kedua. Pertanyaan lanjutan singkat ke Rina bisa memastikannya.</span><span class="row" style="gap:6px"><button type="button" class="btn outline sm" data-act="agent-cov">Tanya Rina</button><button type="button" class="btn subtle sm" data-act="agent-cov">Abaikan</button></span></div>';
+    if (!ag.cov) sugs += '<div class="sug"><span><b>Cakupan tipis.</b> “' + esc((sk("a2") || SK[0]).name) + '” belum punya behaviour dari SME kedua. Pertanyaan lanjutan singkat ke Rina bisa memastikannya.</span><span class="row" style="gap:6px"><button type="button" class="btn outline sm" data-act="agent-cov">Tanya Rina</button><button type="button" class="btn subtle sm" data-act="agent-cov">Abaikan</button></span></div>';
     if (!sugs) sugs = '<p class="sub">Tidak ada saran lagi. Semuanya sudah dicek.</p>';
     var BS = [
-      ["Ide untuk cakupan tipis", "Behaviour yang mungkin cocok untuk “" + sk("a2").name + "”, berdasarkan cerita Iqbal. Sebaiknya dikonfirmasi ke Rina:", ["Mencatat komponen yang belum tersedia untuk diusulkan ke tim design system", "Membandingkan dua opsi desain dengan trade-off tertulis", "Meminta review rekan sebelum menyerahkan desain ke engineering"]],
+      ["Ide untuk cakupan tipis", "Behaviour yang mungkin cocok untuk “" + (sk("a2") || SK[0]).name + "”, berdasarkan cerita Iqbal. Sebaiknya dikonfirmasi ke Rina:", ["Mencatat komponen yang belum tersedia untuk diusulkan ke tim design system", "Membandingkan dua opsi desain dengan trade-off tertulis", "Meminta review rekan sebelum menyerahkan desain ke engineering"]],
       ["Apa yang mungkin terlewat SME?", "Celah yang kulihat saat membandingkan ketiga wawancara dengan peran UI/UX sejenis:", ["Mendokumentasikan keputusan desain supaya bisa ditelusuri", "Menjelaskan dampak desain ke pengguna dengan bahasa yang mudah dipahami tim produk"]]
     ];
     var thread = (ui.chat || []).map(function (m) {
@@ -2982,6 +3176,7 @@ body.dragk .hg-newzone{display:block}
   }
   var DONI_T = "Menulis spesifikasi handoff yang bisa dipahami developer";
   function b7Sugs() {
+    if (aiDataOn()) return [];
     var a1 = sk("a1"), a3 = sk("a3"), a2 = sk("a2"), ag = ui.agent, out = [];
     if (a1.dup && !a1.dupDone) out.push({ id: "dup", rows: [["a1", a1.dup.a], ["a1", a1.dup.b]], last: "a1:" + Math.max(a1.dup.a, a1.dup.b) });
     var di = a3.kb.indexOf(DONI_T);
@@ -3044,13 +3239,27 @@ body.dragk .hg-newzone{display:block}
   var TRX_PRE = ["Saya sudah cukup lama bekerja dengan tim desain di sini.", "Kalau dari pengalaman saya begini.", "Ini yang paling sering saya lihat sehari-hari."];
   var TRX_POST = ["Itu sih yang paling kerasa selisihnya.", "Selebihnya tergantung kebutuhan tim saat itu.", "Kira-kira begitu gambarannya."];
   var TRX_Q = ["Ceritakan posisi Product Designer ini dengan bahasa Anda sendiri.", "Apa bedanya designer yang sangat baik dengan yang sekadar cukup?", "Seperti apa performer yang lebih baru dan yang lebih senior?"];
+  var TRX_PR = { Iqbal: "sme", Doni: "incumbent" };
   function trxQuotes(who) {
     var out = [];
-    Object.keys(QUOTES).forEach(function (k) { QUOTES[k].forEach(function (x) { if (x[0] === who && out.indexOf(x[1]) < 0) out.push(x[1]); }); });
-    Object.keys(LVKB).forEach(function (id) { for (var l in LVKB[id]) LVKB[id][l].forEach(function (d) { if (d[0] === "i" && d[2] === who && out.indexOf(d[3]) < 0) out.push(d[3]); }); });
+    function add(q) { String(q || "").split(" \u2026 ").forEach(function (t) { t = t.trim(); if (t && out.indexOf(t) < 0) out.push(t); }); }
+    if (aiDataOn() && TRX_PR[who] && ui.ais && ui.ais[TRX_PR[who]]) ui.ais[TRX_PR[who]].items.forEach(function (x) { (x.ev || [x.quote]).forEach(add); });
+    Object.keys(QUOTES).forEach(function (k) { QUOTES[k].forEach(function (x) { if (x[0] === who) add(x[1]); }); });
+    Object.keys(LVKB).forEach(function (id) { for (var l in LVKB[id]) LVKB[id][l].forEach(function (d) { if (d[0] === "i" && d[2] === who) add(d[3]); }); });
     return out;
   }
+  function trxRefs() {
+    var m = {};
+    if (!aiDataOn()) return m;
+    function put(q, id) { String(q || "").split(" \u2026 ").forEach(function (t) { t = t.trim().toLowerCase(); if (!t) return; var a = m[t] = m[t] || []; if (a.indexOf(id) < 0) a.push(id); }); }
+    SK.forEach(function (k) {
+      (k.kb || []).forEach(function (t) { (QUOTES[t] || []).forEach(function (x) { put(x[1], k.id); }); });
+      var lv = LVKB[k.id] || {}; for (var l in lv) lv[l].forEach(function (d) { if (d[0] === "i") put(d[3], k.id); });
+    });
+    return m;
+  }
   function trxTurns(who) {
+    if (aiDataOn() && TRX_PR[who] && ui.ais && ui.ais[TRX_PR[who]]) return ui.ais[TRX_PR[who]].turns.map(function (t) { return { q: t.q, a: t.a }; });
     if (who === "Iqbal") return SME_IQ.map(function (t) { return { q: t.q, a: t.a }; });
     var qs = trxQuotes(who), turns = [], k = 0;
     for (var i = 0; i < qs.length; i += 2, k++) {
@@ -3059,7 +3268,7 @@ body.dragk .hg-newzone{display:block}
     }
     return turns;
   }
-  function trxSeg(text, qs, hl, find) {
+  function trxSeg(text, qs, hl, find, refs) {
     var low = text.toLowerCase(), spans = [];
     qs.forEach(function (x) { var i = low.indexOf(x.toLowerCase()); if (i >= 0) spans.push([i, i + x.length, x]); });
     spans.sort(function (a, b) { return a[0] - b[0]; });
@@ -3072,16 +3281,16 @@ body.dragk .hg-newzone{display:block}
     spans.forEach(function (sp) {
       if (sp[0] < pos) return;
       if (sp[0] > pos) out += plain(text.slice(pos, sp[0]), "tx-n");
-      out += '<mark class="tx-u"' + (hl && sp[2] === hl ? ' data-hl="1"' : "") + ">" + (function () { var h = esc(text.slice(sp[0], sp[1])); if (find) { var re = new RegExp("(" + find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"); h = h.replace(re, '<span class="tx-s">$1</span>'); } return h; })() + "</mark>";
+      out += '<mark class="tx-u"' + (hl && (Array.isArray(hl) ? hl.indexOf(sp[2]) >= 0 : sp[2] === hl) ? ' data-hl="1"' : "") + ">" + (function () { var h = esc(text.slice(sp[0], sp[1])); if (find) { var re = new RegExp("(" + find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"); h = h.replace(re, '<span class="tx-s">$1</span>'); } return h; })() + "</mark>" + (function () { var r = refs && refs[sp[2].toLowerCase()]; return r ? r.map(function (id) { var q = sk(id); return q ? '<button type="button" class="tx-rf" data-act="trx-goto" data-id="' + id + '" title="Dipakai di aspek: ' + esc(q.name) + '">\u2197 ' + esc(q.name.length > 22 ? q.name.slice(0, 21) + "\u2026" : q.name) + "</button>" : ""; }).join("") : ""; })();
       pos = sp[1];
     });
     if (pos < text.length) out += plain(text.slice(pos), "tx-n");
     return out;
   }
   function trxBody() {
-    var T = ui.b7.trx, qs = trxQuotes(T.who), find = (T.q || "").trim();
+    var T = ui.b7.trx, qs = trxQuotes(T.who), find = (T.q || "").trim(), refs = trxRefs();
     return trxTurns(T.who).map(function (t) {
-      return '<div class="trx-t"><p class="trx-qq">AI: ' + esc(t.q) + '</p><p class="trx-a">' + trxSeg(t.a, qs, T.hl, find) + "</p></div>";
+      return '<div class="trx-t"><p class="trx-qq">AI: ' + esc(t.q) + '</p><p class="trx-a">' + trxSeg(t.a, qs, T.hl, find, refs) + "</p></div>";
     }).join("") || '<p class="sub">Belum ada transkrip.</p>';
   }
   function trxLvOpts(id, sel) {
@@ -3092,15 +3301,15 @@ body.dragk .hg-newzone{display:block}
   function trxComposer() {
     var T = ui.b7.trx;
     if (!T || !T.sel) return "";
-    var aid = T.aid || ui.b7.focus || "a1", q = sk(aid), lv = T.lv || Math.min(q.level, qsc(q));
+    var aid = T.aid || ui.b7.focus || SK[0].id, q = sk(aid), lv = T.lv || Math.min(q.level, qsc(q));
     var txt = T.draft != null ? T.draft : T.sel.charAt(0).toUpperCase() + T.sel.slice(1);
     return '<div class="trx-c"><p class="cq">Dari <b style="color:' + SMEC[T.who] + '">' + esc(T.who) + '</b>: “' + esc(T.sel) + '”</p><textarea id="trxt" aria-label="Rumusan behaviour">' + esc(txt) + '</textarea><div class="two"><select id="trxa" aria-label="Aspek">' + SK.map(function (x) { return '<option value="' + x.id + '"' + (x.id === aid ? " selected" : "") + ">" + esc(x.name) + "</option>"; }).join("") + '</select><select id="trxl" aria-label="Level">' + trxLvOpts(aid, lv) + '</select></div><div class="row" style="gap:8px;justify-content:flex-end"><button type="button" class="btn subtle sm" data-act="trx-cancel">Batal</button><button type="button" class="btn primary sm" data-act="trx-use">Jadikan key behavior</button></div></div>';
   }
   function trxPanel() {
     var T = ui.b7.trx;
     if (!T) return "";
-    var tabs = ["Iqbal", "Rina", "Doni"].map(function (n) { return '<button type="button" class="trx-tab" data-act="trx-who" data-who="' + n + '" aria-pressed="' + (T.who === n) + '"><i style="background:' + SMEC[n] + '"></i>' + n + "</button>"; }).join("");
-    return '<aside class="trx" aria-label="Transkrip lengkap"><div class="trx-h"><b>Transkrip lengkap</b><button type="button" class="trx-x" data-act="trx-close" aria-label="Tutup">' + I("x", "sm") + '</button></div><div class="trx-tabs">' + tabs + '</div><input class="input" id="trxq" placeholder="Cari di transkrip…" value="' + esc(T.q || "") + '"><p class="trx-hint">Blok kalimat di transkrip untuk menurunkannya jadi key behavior.</p><div class="trx-b" id="trxb">' + trxBody() + '</div><div id="trxc">' + trxComposer() + '</div><div class="trx-f"><span><mark class="tx-u">Biru</mark> dipakai jadi behaviour</span><span>Tanpa warna: belum dipakai</span><span>Data contoh</span></div></aside>';
+    var tabs = (aiDataOn() ? ["Iqbal", "Doni"].filter(function (n) { return ui.ais && ui.ais[TRX_PR[n]] && ui.ais[TRX_PR[n]].started; }) : ["Iqbal", "Rina", "Doni"]).map(function (n) { return '<button type="button" class="trx-tab" data-act="trx-who" data-who="' + n + '" aria-pressed="' + (T.who === n) + '"><i style="background:' + SMEC[n] + '"></i>' + n + "</button>"; }).join("");
+    return '<aside class="trx" aria-label="Transkrip lengkap"><div class="trx-h"><b>Transkrip lengkap</b><button type="button" class="trx-x" data-act="trx-close" aria-label="Tutup">' + I("x", "sm") + '</button></div><div class="trx-tabs">' + tabs + '</div><input class="input" id="trxq" placeholder="Cari di transkrip…" value="' + esc(T.q || "") + '"><p class="trx-hint">Blok kalimat di transkrip untuk menurunkannya jadi key behavior.</p><div class="trx-b" id="trxb">' + trxBody() + '</div><div id="trxc">' + trxComposer() + '</div><div class="trx-f"><span><mark class="tx-u">Biru</mark> dipakai jadi behaviour</span><span>Tanpa warna: belum dipakai</span><span>' + (aiDataOn() ? "Transkrip interview AI" : "Data contoh") + '</span></div></aside>';
   }
   function trxJump() { setTimeout(function () { var m = document.querySelector('.trx mark[data-hl="1"]'); if (m) { m.scrollIntoView({ block: "center" }); m.classList.add("flash"); } }, 30); }
   function isC7() { return ui.cur === "s13c" || ui.cur === "s13d"; }
@@ -3598,13 +3807,21 @@ body.dragk .hg-newzone{display:block}
   }
   var LV_VERB = { 1: ["Menyebutkan konsep dasar", "Mengikuti praktik"], 2: ["Mengerjakan dengan arahan senior", "Mendokumentasikan hasil kerja"], 3: ["Mengerjakan secara mandiri", "Menjelaskan alasan pilihannya"], 4: ["Membimbing rekan dalam", "Memilih pendekatan terbaik untuk"], 5: ["Menetapkan standar untuk", "Mengarahkan praktik lintas tim pada"] };
   function lvIdeas(q, lv) { return (LV_VERB[lv] || LV_VERB[3]).map(function (v) { return v + " " + q.name.toLowerCase(); }); }
+  function aiAgentCards() {
+    var d = ui.draft, out = "";
+    if (d && d.status === "ready" && d.evCount !== aiEvidence().list.length) out += '<div class="sug"><span><b>Ada jawaban baru</b> sejak draf ini dibuat. Memperbarui akan menyusun ulang draf dan menghapus perubahanmu.</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="ai-draft-redo">Perbarui draf</button></span></div>';
+    ((d && d.data && d.data.flags) || []).forEach(function (f) { out += '<div class="sug"><span>' + esc(f.note) + "</span></div>"; });
+    out += '<div class="sug"><span>Draf ini disusun AI dari jawaban interview. Titik berwarna = dari jawaban (kutipan di ikon kutip), titik AI = disusun AI. Semua aspek ditandai baru di library.</span><span class="row" style="gap:6px"><button type="button" class="btn outline sm" data-act="ai-draft-redo">Buat ulang draf</button></span></div>';
+    return out;
+  }
   function c7Agent(sugs) {
-    var a1 = sk("a1"), a3 = sk("a3"), fq = sk(ui.b7.focus || "a1"), cur = b7Lv(fq), cards = "";
+    var a1 = sk("a1"), a3 = sk("a3"), fq = sk(ui.b7.focus || SK[0].id), cur = b7Lv(fq), cards = "";
     sugs.forEach(function (sg) {
       if (sg.id === "dup") cards += '<div class="sug"><span><b>Hal yang sama disebut dua kali.</b> “' + esc(a1.kb[a1.dup.a]) + '” (Iqbal, Rina) dan “' + esc(a1.kb[a1.dup.b]) + '” (Rina).</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="dup-merge" data-id="a1">Gabungkan</button><button type="button" class="btn outline sm" data-act="dup-keep" data-id="a1">Pertahankan keduanya</button></span></div>';
       else if (sg.id === "doni") cards += '<div class="sug"><span><b>Hanya satu SME yang menyebut ini.</b> “' + esc(DONI_T) + '” berasal dari Doni saja. Pertahankan, atau cek dulu ke Iqbal dan Rina?</span><span class="row" style="gap:6px"><button type="button" class="btn primary sm" data-act="agent-keep">Pertahankan</button><button type="button" class="btn outline sm" data-act="agent-rm">Hapus</button></span></div>';
-      else cards += '<div class="sug"><span><b>Cakupan tipis.</b> “' + esc(sk("a2").name) + '” belum punya behaviour dari SME kedua. Pertanyaan lanjutan singkat ke Rina bisa memastikannya.</span><span class="row" style="gap:6px"><button type="button" class="btn outline sm" data-act="agent-cov">Tanya Rina</button><button type="button" class="btn subtle sm" data-act="agent-cov">Abaikan</button></span></div>';
+      else cards += '<div class="sug"><span><b>Cakupan tipis.</b> “' + esc((sk("a2") || SK[0]).name) + '” belum punya behaviour dari SME kedua. Pertanyaan lanjutan singkat ke Rina bisa memastikannya.</span><span class="row" style="gap:6px"><button type="button" class="btn outline sm" data-act="agent-cov">Tanya Rina</button><button type="button" class="btn subtle sm" data-act="agent-cov">Abaikan</button></span></div>';
     });
+    if (aiDataOn()) cards = aiAgentCards();
     if (!cards) cards = '<p class="sub">Tidak ada saran lagi. Semuanya sudah dicek.</p>';
     var thread = (ui.chat || []).map(function (m, mi) {
       if (m.r === "u") return '<div class="msg-u">' + esc(m.t) + "</div>";
@@ -3628,7 +3845,7 @@ body.dragk .hg-newzone{display:block}
       return '<section class="b7-sec"><h2 class="b7-st">' + esc(q.name) + (cov ? '<button type="button" class="b7-dot" data-act="b7-pop" data-v="cov" aria-label="Saran agen" title="Saran agen"></button>' : "") + "</h2>" + (cov && b7.pop === "cov" ? b7Pop(cov) : "") +
         (lvMode ? b7LvBlock(q, rowSug) : q.kb.map(function (t, j) { return b7Row(q, j, rowSug[q.id + ":" + j]); }).join("")) + "</section>";
     }).join("");
-    var BS = [["Ide untuk cakupan tipis", "Behaviour yang mungkin cocok untuk “" + sk("a2").name + "”, berdasarkan cerita Iqbal. Sebaiknya dikonfirmasi ke Rina:", ["Mencatat komponen yang belum tersedia untuk diusulkan ke tim design system", "Membandingkan dua opsi desain dengan trade-off tertulis", "Meminta review rekan sebelum menyerahkan desain ke engineering"]], ["Apa yang mungkin terlewat SME?", "", []]];
+    var BS = [["Ide untuk cakupan tipis", "Behaviour yang mungkin cocok untuk “" + (sk("a2") || SK[0]).name + "”, berdasarkan cerita Iqbal. Sebaiknya dikonfirmasi ke Rina:", ["Mencatat komponen yang belum tersedia untuk diusulkan ke tim design system", "Membandingkan dua opsi desain dengan trade-off tertulis", "Meminta review rekan sebelum menyerahkan desain ke engineering"]], ["Apa yang mungkin terlewat SME?", "", []]];
     var thread = (ui.chat || []).map(function (m) {
       if (m.r === "u") return '<div class="msg-u">' + esc(m.t) + "</div>";
       return '<div class="msg-a"><span>' + m.t + "</span>" + (m.ideas || []).map(function (t) { var on = ui.chatAdded[t]; return '<div class="idea"><span>' + esc(t) + '</span><button type="button" class="btn ' + (on ? "subtle" : "outline") + ' sm" data-act="bs-add" data-t="' + esc(t) + '"' + (on ? " disabled" : "") + ">" + (on ? "Ditambahkan" : "Tambah") + "</button></div>"; }).join("") + "</div>";
@@ -3649,7 +3866,11 @@ body.dragk .hg-newzone{display:block}
     return '<div class="b7">' + head + warn + body + foot + "</div>" + panel + '<button type="button" class="b7-fab" data-act="b7-agent" aria-label="Agen" aria-pressed="' + b7.agent + '">' + I("sparkles") + "</button>";
   }
   function rS13c() { return rS13b(); }
-  function rS13d() { return rS13b(); }
+  function rS13d() {
+    dataSync();
+    if (ui.aiOn && ui.mode !== "present" && !aiDataOn()) return rS13ai();
+    return rS13b();
+  }
   function rS14() {
     return '<div class="stack"><section class="card ok-card"><span class="tile" style="background:var(--ok1);color:var(--ok5)">' + I("check-circle", "lg") + '</span><div class="min0"><h1 class="h1">Terima kasih, Iqbal</h1><p style="margin:6px 0 0;font-size:13px;line-height:1.7;max-width:70ch">Hasil intake tim kamu (2 SME dan 1 incumbent) sudah dikirim ke HR. Kamu tidak perlu melakukan apa-apa lagi kecuali HR punya pertanyaan.</p>' +
       '<ol class="timeline"><li><span class="n">1</span><span><b>HR mereview hasil intake</b> semua orang dan mencocokkannya dengan library perusahaan.</span></li><li><span class="n">2</span><span><b>Spesifikasi job dipublish</b> dan kamu diberi tahu.</span></li><li><span class="n">3</span><span><b>Kalau HR menyiapkan asesmen</b>, kamu mungkin diminta mengecek butir teknis (opsional, sekitar 10 menit).</span></li></ol>' +
@@ -4358,7 +4579,7 @@ body.dragk .hg-newzone{display:block}
     Object.keys(ASSESS).forEach(function (q) { delete ASSESS[q]; });
     Object.keys(o.ASSESS).forEach(function (q) { ASSESS[q] = o.ASSESS[q]; });
     SK.forEach(function (q) { delete q.lvn; }); ui.newJob = false; ui.view = "list"; ui.qopen = {}; ui.qall = false; ui.chat = []; ui.chatAdded = {}; ui.log = []; ui.edited = {}; ui.seeded = false; ui.mv = null; ui.sel = {}; ui.agent = {}; ui.consult = false; ui.taker = { emp: true, cand: false }; ui.sme = {}; ui.smeEdit = {}; ui.pub = { spec: false, bank: false }; ui.hrMode = "quick"; ui.hrOpen = undefined; ui.guide = false; ui.xj = {}; ui.coreEd = null; ui.corePick = null; ui.edit = {}; ui.open = {}; ui.adj = {}; ui.lvo = {}; ui.scale = 5; ui.hrx = {}; ui.kbe = {}; ui.obj = {}; ui.bl = {}; ui.smeSkip = false; ui.smeCheck = false; ui.smeSent = false; ui.smeDone = false;
-    ui.merge = { m1: "L3", m2: "accept" }; ui.allDone = false; ui.confirm = false; ui.example = false; ui.typed = false; ui.b7 = null; ui.aiOn = false; ui.ais = {}; ui.iq = 3; ui.iqS = 3; ui.iqI = 3; ui.iqState = "idle"; ui.iqType = false; ui.iqSide = null; ui.asm = "a1"; ui.doc = 0;
+    ui.merge = { m1: "L3", m2: "accept" }; ui.allDone = false; ui.confirm = false; ui.example = false; ui.typed = false; ui.b7 = null; ui.aiOn = true; ui.ais = {}; ui.draft = null; ui.iq = 3; ui.iqS = 3; ui.iqI = 3; ui.iqState = "idle"; ui.iqType = false; ui.iqSide = null; ui.asm = "a1"; ui.doc = 0;
   }
   function mgrDone() { SK.forEach(function (x) { if (x.mgr === "pending") x.mgr = "approved"; }); }
   function hrReady() { SK.forEach(function (x) { if (!attn(x).length) x.hr = "approved"; }); }
@@ -4474,7 +4695,9 @@ body.dragk .hg-newzone{display:block}
     pop.innerHTML = '<h4>Riwayat perubahan</h4><ul>' + ui.log.slice(0, 20).map(function (e) { return '<li><i style="background:' + SMEC[e.who] + '"></i><span><b>' + e.who + "</b> " + e.msg + "<em>" + e.ago + "</em></span></li>"; }).join("") + "</ul>";
   }
   function render(keep) {
-    if (aiActive && (!ui.aiOn || aiActive !== aiSess())) aiStopAll();
+    if (jdRec && ui.cur !== "s01") { try { jdRec.stop(); } catch (e) { /* abaikan */ } }
+    if (ui.cur !== "s13d") dataSync();
+    if (aiActive && (!ui.aiOn || (ui.cur !== "s12" && ui.cur !== "s12b") || aiActive !== aiSess())) aiStopAll();
     var y = window.scrollY, pres = ui.mode === "present";
     var aed = document.activeElement, edSel = aed && aed.matches && aed.matches(".edwrap textarea") ? [aed.selectionStart, aed.selectionEnd] : null, keepIn = {};
     ["joinName", "inviteMail"].forEach(function (id) { var el = document.getElementById(id); if (el) keepIn[id] = { v: el.value, f: document.activeElement === el }; });
@@ -4580,7 +4803,7 @@ body.dragk .hg-newzone{display:block}
       case "val": ui.ctx.values[v] = !ui.ctx.values[v]; render(true); break;
       case "alt": (function () { var pp = PS[ui.step]; if (!pp || !pp.alt) return; ui.cur = b.dataset.v || (ui.cur === pp.alt ? pp.scr : pp.alt); render(); window.scrollTo(0, 0); })(); break;
       case "bs-lv": (function () {
-        var fq = sk(ui.b7.focus || "a1"), m = b.dataset.m, tgq, rows; ui.chat = ui.chat || [];
+        var fq = sk(ui.b7.focus || SK[0].id), m = b.dataset.m, tgq, rows; ui.chat = ui.chat || [];
         if (m === "re") { var lv = b7Lv(fq), tg = Math.min(fq.level, qsc(fq)); ui.chat.push({ r: "u", t: "Susun ulang L" + lv + " \u00b7 " + fq.name }, { r: "a", t: "Usulan behaviour untuk L" + lv + (lv === tg ? " (level target)" : "") + " pada \u201c" + esc(fq.name) + "\u201d. Kamu yang memilih mana yang dipakai:", ideas: lvIdeas(fq, lv), lv: lv, aid: fq.id }); }
         else {
           var hit = null;
@@ -4590,7 +4813,8 @@ body.dragk .hg-newzone{display:block}
         }
         render(true);
       })(); break;
-      case "trx-open": ui.b7.trx = { who: b.dataset.who || (ui.b7.trx && ui.b7.trx.who) || "Iqbal", q: "", hl: b.dataset.t || null }; render(true); trxJump(); break;
+      case "trx-open": ui.b7.trx = { who: b.dataset.who || (ui.b7.trx && ui.b7.trx.who) || "Iqbal", q: "", hl: b.dataset.t ? b.dataset.t.split(" \u2026 ") : null }; render(true); trxJump(); break;
+      case "trx-goto": (function () { var el = document.querySelector('.d7-an[data-aid="' + b.dataset.id + '"]'); if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 1600); } })(); break;
       case "c7-view": ui.b7.view = b.dataset.v; ui.b7.sel = {}; render(true); break;
       case "c7-mxgo": (function () { var id = b.dataset.id, v = +b.dataset.v, q = sk(id); ui.b7.view = "list"; ui.b7.focus = id; if (v !== Math.min(q.level, qsc(q))) { ui.b7.lvo[id + "@" + v] = true; ui.b7.seen[id + "@" + v] = true; } render(true); var el = document.querySelector('.c7-card[data-aid="' + id + '"]'); if (el) el.scrollIntoView({ block: "start" }); })(); break;
       case "c7-ag": if (ui.cur === "s13d" && ui.b7.trx) { ui.b7.trx = null; ui.b7.agOpen = true; } else ui.b7.agOpen = !ui.b7.agOpen; render(true); break;
@@ -4675,13 +4899,20 @@ body.dragk .hg-newzone{display:block}
       case "b7-warn-off": ui.b7.warn = false; render(true); document.querySelector(".b7-pill") && document.querySelector(".b7-pill").click(); break;
       case "example": ui.example = !ui.example; render(true); break;
       case "iq-mode": ui.aiOn = !ui.aiOn; ui.iqSide = null; render(); break;
-      case "ai-start": (function () { var c = document.getElementById("aiCode"), k = document.getElementById("aiConsent"), code = c ? c.value.trim() : "", p = aiProf(), q0 = p === "incumbent" ? INC[0] : SME_IQ[0];
+      case "jd-mic": jdMic(); break;
+      case "jd-clear": ui.jc.jd = ""; ui.jdErr = ""; render(true); break;
+      case "ai-start": (function () { var c = document.getElementById("aiCode"), k = document.getElementById("aiConsent"), code = c ? c.value.trim() : "", p = aiProf(), q0 = { s: 0, q: aiOpener(p) };
         if (!code || !k || !k.checked) { ui.ais = ui.ais || {}; ui.ais[p] = { gateErr: "Isi kode akses dan centang persetujuan dulu.", gateCode: code, gateOk: !!(k && k.checked) }; render(true); return; }
         try { sessionStorage.setItem("iq_code", code); } catch (e) { /* abaikan */ }
         ui.ais = ui.ais || {}; ui.ais[p] = { started: true, code: code, turns: [], filled: {}, probes: {}, items: [], cur: { topic: AI_T[p][q0.s].id, question: q0.q }, summaryOK: false, busy: false, err: null, last: null, done: false, draft: "" }; render(); aiAsk(); })(); break;
       case "ai-send": aiSend(); break;
-      case "ai-mic": if (aiSess().listening) aiFinish(); else aiListen(); break;
+      case "ai-mic": if (aiSess().listening) aiFinish(true); else aiListen(); break;
+      case "ai-draft": aiDraftStart(); break;
+      case "ai-draft-redo": aiDraftStart(true); break;
+      case "ai-menu": ui.aiMenu = !ui.aiMenu; render(true); break;
       case "ai-mute": (function () { var s = aiSess(); s.mute = !s.mute; if (s.mute) { aiAudioStop(); try { window.speechSynthesis.cancel(); } catch (e) { /* abaikan */ } s.speaking = false; } render(true); })(); break;
+      case "ai-voice": (function () { var s = aiSess(); ui.aiVoice = v; if (s) { s.neuralOff = false; s.mute = false; } aiSample(); })(); break;
+      case "ai-rate": ui.aiRate = parseFloat(v) || 1; aiSample(); break;
       case "ai-yes": (function () { var s = aiSess(); s.summaryOK = true; var c = aiCrit(); if (c.lvl === "red") aiNeed(); else s.done = true; render(true); if (!s.done) aiAsk(); })(); break;
       case "ai-edit": aiSess().edit = true; render(true); break;
       case "ai-skip": (function () { var s = aiSess(), p = aiProf(), L = p === "incumbent" ? INC : SME_IQ, q = L[Math.min(s.turns.length, L.length - 1)]; s.cur = { topic: AI_T[p][q.s].id, question: q.q }; s.err = null; s.last = null; render(true); aiAsk(); })(); break;
@@ -4692,7 +4923,7 @@ body.dragk .hg-newzone{display:block}
       case "use-example": ui.typed = true; ui.example = false; ui.iqType = true; render(true); break;
       case "interim": ui.open.interim = !ui.open.interim; render(true); break;
       case "draft": ui.confirm = true; render(true); break;
-      case "iq-end": iqUse(); (function () { var mm = iqMap(), cc = mm.filter(function (x) { return x[2] === "full"; }).length; if (iqCrit(mm, cc).lvl === "green") { if (ui.mode === "present") pgo(ui.step + 1); else go("s13d"); } else { ui.iqSide = "map"; ui.confirm = true; render(true); } })(); break;
+      case "iq-end": iqUse(); (function () { var mm = iqMap(), cc = mm.filter(function (x) { return x[2] === "full"; }).length; if (iqCrit(mm, cc).lvl === "green") { if (aiLive()) aiDraftStart(); else if (ui.mode === "present") pgo(ui.step + 1); else go("s13d"); } else { ui.iqSide = "map"; ui.confirm = true; render(true); } })(); break;
       case "keep": ui.confirm = false; render(true); break;
       case "approve": k.mgr = "approved"; delete ui.edit[id]; render(true); break;
       case "unapprove": k.mgr = "pending"; render(true); break;
@@ -4731,7 +4962,7 @@ body.dragk .hg-newzone{display:block}
       case "bs":
       case "bs-send":
         var BSD = [
-          ["Ide untuk cakupan tipis", "Behaviour yang mungkin cocok untuk “" + sk("a2").name + "”, berdasarkan cerita Iqbal. Sebaiknya dikonfirmasi ke Rina:", ["Mencatat komponen yang belum tersedia untuk diusulkan ke tim design system", "Membandingkan dua opsi desain dengan trade-off tertulis", "Meminta review rekan sebelum menyerahkan desain ke engineering"]],
+          ["Ide untuk cakupan tipis", "Behaviour yang mungkin cocok untuk “" + (sk("a2") || SK[0]).name + "”, berdasarkan cerita Iqbal. Sebaiknya dikonfirmasi ke Rina:", ["Mencatat komponen yang belum tersedia untuk diusulkan ke tim design system", "Membandingkan dua opsi desain dengan trade-off tertulis", "Meminta review rekan sebelum menyerahkan desain ke engineering"]],
           ["Apa yang mungkin terlewat SME?", "Celah yang kulihat saat membandingkan ketiga wawancara dengan peran UI/UX sejenis:", ["Mendokumentasikan keputusan desain supaya bisa ditelusuri", "Menjelaskan dampak desain ke pengguna dengan bahasa yang mudah dipahami tim produk"]]
         ];
         ui.chat = ui.chat || [];

@@ -21,7 +21,9 @@ function jobOf(j) {
   const parts = [["Perusahaan", j.company], ["Ukuran", j.size], ["Konteks bisnis", j.business], ["Departemen", j.department], ["Level", j.grade], ["Tujuan posisi", j.purpose]]
     .map((p) => [p[0], clean(p[1], 160)]).filter((p) => p[1]).map((p) => p[0] + ": " + p[1]);
   if (vals.length) parts.push("Nilai perusahaan (" + (clean(j.scope, 20) === "company" ? "seluruh perusahaan" : "khusus posisi") + "): " + vals.join(", "));
-  return { title, context: parts.join("; ").slice(0, 700) };
+  const jd = clean(j.jd, 1200);
+  if (jd) parts.push("Job description yang sudah ada (acuan awal, bukan bukti): " + jd);
+  return { title, context: parts.join("; ").slice(0, jd ? 2000 : 700) };
 }
 
 function userMessage(b) {
